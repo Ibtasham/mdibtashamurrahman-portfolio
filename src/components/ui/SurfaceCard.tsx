@@ -19,7 +19,7 @@ export function SurfaceCard({
     variant === 'interactive'
       ? 'ds-surface-card ds-surface-card-interactive'
       : variant === 'accent'
-        ? 'ds-surface-card !border-blue-500/45 dark:!border-blue-500/40'
+        ? 'ds-surface-card !border-blue-600/35 dark:!border-blue-500/35'
         : 'ds-surface-card';
 
   return (

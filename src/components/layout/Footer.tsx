@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Download } from 'lucide-react';
+import { ArrowUpRight, Eye } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
 import { DESIGN_TOKENS } from '../../styles/designSystem';
+import { requestOpenCvModal } from '../../utils/cvDownload';
+import { AssetDownloadButton } from '../ui/CvDownloadActions';
 
 export function Footer() {
   return (
-    <footer className="border-t border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#050914] bg-ipe-machinery pt-12 pb-20 md:pb-16">
+    <footer className="border-t border-wood-subtle dark:border-[#1e2533] bg-wood-canvas dark:bg-[#090b10] bg-ipe-machinery pt-12 pb-20 md:pb-16">
       <div className={DESIGN_TOKENS.spacing.container}>
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5 space-y-3">
@@ -95,14 +97,30 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a
-                  href={PROFILE.links.cvPdf}
-                  download="MD_Ibtashamur_Rahman_CV.pdf"
-                  className="inline-flex min-h-[36px] md:min-h-0 items-center gap-1.5 py-1 md:py-0 font-medium text-blue-700 dark:text-cyan-300 transition-colors duration-150 hover:text-cyan-700 dark:hover:text-cyan-200"
+                <button
+                  type="button"
+                  onClick={requestOpenCvModal}
+                  className="inline-flex min-h-[36px] md:min-h-0 items-center gap-1.5 py-1 md:py-0 font-medium text-blue-700 dark:text-blue-400 transition-colors duration-150 hover:text-blue-800 dark:hover:text-blue-300 cursor-pointer"
                 >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Download CV (PDF)</span>
-                </a>
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Preview Printable CV</span>
+                </button>
+              </li>
+              <li>
+                <AssetDownloadButton
+                  assetPath={PROFILE.links.cvPdf}
+                  filename="MD_Ibtashamur_Rahman_CV.pdf"
+                  label="Download CV (PDF)"
+                  variant="inline"
+                />
+              </li>
+              <li>
+                <AssetDownloadButton
+                  assetPath={PROFILE.links.cvDocx}
+                  filename="MD_Ibtashamur_Rahman_CV.docx"
+                  label="Download CV (Word .docx)"
+                  variant="inline"
+                />
               </li>
               <li>
                 <a

@@ -94,22 +94,10 @@ export const ACHIEVEMENTS: AchievementEntry[] = [
       'Selected among the Top 3 candidates across the entire Shahjalal University of Science and Technology (SUST) campus in the competitive Unilever Sparks Campus Ambassador Program.',
   },
   {
-    id: 'ach-hult',
-    title: 'Hult Prize — SUST Campus Round',
-    placement: 'Semi-Finalist',
-    organization: 'Hult Prize at SUST',
-    organizationCode: 'HULT',
-    year: '2026',
-    category: 'Competition',
-    details:
-      'Reached the campus Semi-Finalist stage in the global student social-entrepreneurship competition.',
-    missingInfo: ['Exact competition date, social venture name, and certificate pending manual completion.'],
-  },
-  {
     id: 'ach-init-volunteer',
     title: 'iNIT 3.0 — Volunteering Certificate of Excellence',
     placement: 'Certificate of Excellence',
-    organization: 'Notre Dame Information Technology Club (at IUB)',
+    organization: 'Notre Dame Information Technology Club (Notre Dame College, Dhaka)',
     organizationCode: 'NDITC',
     year: 'Mar 2024',
     category: 'Recognition & Volunteering',
@@ -241,7 +229,7 @@ export const CERTIFICATES: CertificateAttachment[] = [
     linkedEntryId: 'vol-init-3',
     linkedRoute: '/experience/vol-init-3',
     notes:
-      'Scanned Certificate of Excellence signed by NDITC Moderator Saikat Lawrence Rozario and Notre Dame College Principal Dr. Fr. Hemanto Pius Rozario, CSC for volunteering in IUB Presents init 3.0.',
+      'Scanned Certificate of Excellence signed by NDITC Moderator Saikat Lawrence Rozario and Notre Dame College Principal Dr. Fr. Hemanto Pius Rozario, CSC for volunteering in iNIT 3.0 (presented by IUB) at Notre Dame College, Dhaka.',
   },
   {
     id: 'cert-createx-2',

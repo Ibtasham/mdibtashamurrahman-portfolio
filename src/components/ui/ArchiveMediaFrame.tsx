@@ -86,7 +86,7 @@ export function ArchiveMediaFrame({
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-[6px] border border-cyan-400/50 bg-[#050914]/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-cyan-300 backdrop-blur-sm"
+          className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-[6px] border border-cyan-400/50 bg-[#090b10]/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-cyan-300 backdrop-blur-sm"
         >
           <Play className="h-2.5 w-2.5 fill-current" />
           <span>VIDEO</span>
@@ -128,7 +128,7 @@ export function ArchiveMediaFrame({
   if (isRotatedQuarter) {
     return (
       <div
-        className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-wood-inset dark:bg-[#060b16] ${docPaddingClass} ${className}`}
+        className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-wood-inset dark:bg-[#151a24] ${docPaddingClass} ${className}`}
       >
         <img
           src={resolvedSrc}
@@ -146,7 +146,7 @@ export function ArchiveMediaFrame({
 
   return (
     <div
-      className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-wood-inset dark:bg-[#060b16] ${docPaddingClass} ${className}`}
+      className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-wood-inset dark:bg-[#151a24] ${docPaddingClass} ${className}`}
     >
       <img
         src={resolvedSrc}

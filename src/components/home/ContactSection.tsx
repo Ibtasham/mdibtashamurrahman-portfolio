@@ -4,7 +4,6 @@ import {
   Building2,
   Check,
   Copy,
-  FileDown,
   Lock,
   Mail,
   MapPin,
@@ -18,12 +17,13 @@ import {
   type ContactFormInput,
 } from '../../utils/portfolioFilters';
 import { Button, ExternalLinkButton } from '../ui/Button';
+import { CvActionBar } from '../ui/CvDownloadActions';
 import { SectionHeading } from '../ui/SectionHeading';
 import { SectionReveal } from '../ui/SectionReveal';
 import { SurfaceCard } from '../ui/SurfaceCard';
 
 const INPUT_CLASS =
-  'w-full rounded-[10px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#060b16] px-3.5 py-2.5 text-sm text-wood-ink dark:text-slate-100 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 transition-colors duration-150 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600/40 dark:focus-visible:ring-cyan-400/70';
+  'w-full rounded-[10px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#151a24] px-3.5 py-2.5 text-sm text-wood-ink dark:text-slate-100 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 transition-colors duration-150 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600/40 dark:focus-visible:ring-cyan-400/70';
 
 export function ContactSection() {
   const [form, setForm] = useState<ContactFormInput>({
@@ -98,7 +98,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className={`relative bg-wood-canvas dark:bg-[#050914] ${DESIGN_TOKENS.spacing.sectionY}`}
+      className={`relative bg-wood-canvas dark:bg-[#090b10] ${DESIGN_TOKENS.spacing.sectionY}`}
     >
       <div
         aria-hidden="true"
@@ -216,32 +216,26 @@ export function ContactSection() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-2.5 pt-1">
-                    <ExternalLinkButton
-                      href={PROFILE.links.cvPdf}
-                      download="MD_Ibtashamur_Rahman_CV.pdf"
-                      variant="primary"
-                      size="sm"
-                    >
-                      <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Download CV (PDF)</span>
-                    </ExternalLinkButton>
-                    <ExternalLinkButton
-                      href={PROFILE.links.linkedin}
-                      variant="secondary"
-                      size="sm"
-                    >
-                      <span>LinkedIn</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </ExternalLinkButton>
-                    <ExternalLinkButton
-                      href={PROFILE.links.github}
-                      variant="secondary"
-                      size="sm"
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </ExternalLinkButton>
+                  <div className="space-y-2.5 pt-1">
+                    <CvActionBar showPreview layout="row" />
+                    <div className="flex flex-wrap gap-2.5">
+                      <ExternalLinkButton
+                        href={PROFILE.links.linkedin}
+                        variant="secondary"
+                        size="sm"
+                      >
+                        <span>LinkedIn</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </ExternalLinkButton>
+                      <ExternalLinkButton
+                        href={PROFILE.links.github}
+                        variant="secondary"
+                        size="sm"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </ExternalLinkButton>
+                    </div>
                   </div>
                 </div>
               </SurfaceCard>

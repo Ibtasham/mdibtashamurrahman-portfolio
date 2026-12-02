@@ -88,7 +88,7 @@ export function StudioPreviewSection({
           {viewportMounted ? (
             <Suspense
               fallback={
-                <div className="flex h-[470px] sm:h-[540px] w-full flex-col items-center justify-center gap-3 rounded-[16px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#050914] p-6 text-center">
+                <div className="flex h-[470px] sm:h-[540px] w-full flex-col items-center justify-center gap-3 rounded-[16px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#090b10] p-6 text-center">
                   <Cpu className="h-7 w-7 animate-pulse motion-reduce:animate-none text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
                   <p className="font-mono text-xs text-wood-walnut dark:text-slate-300">
                     Initializing 3D Engineering Viewport · {activeSpec.title}
@@ -103,7 +103,7 @@ export function StudioPreviewSection({
               />
             </Suspense>
           ) : (
-            <div className="flex h-[470px] sm:h-[540px] w-full flex-col items-center justify-center gap-4 rounded-[16px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#050914] bg-blueprint-grid p-6 text-center">
+            <div className="flex h-[470px] sm:h-[540px] w-full flex-col items-center justify-center gap-4 rounded-[16px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#090b10] bg-blueprint-grid p-6 text-center">
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-[12px] border border-cyan-600/35 bg-wood-surface dark:bg-[#0c1426] text-cyan-700 dark:text-cyan-400">
                 <Box className="h-6 w-6" aria-hidden="true" />
               </div>
@@ -144,7 +144,7 @@ export function StudioPreviewSection({
                 className={`flex flex-col justify-between rounded-[12px] border p-3.5 transition-colors ${
                   active
                     ? 'border-blue-600/80 dark:border-cyan-400/70 bg-blue-50/80 dark:bg-cyan-500/10'
-                    : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] hover:border-wood-default dark:hover:border-slate-700'
+                    : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] hover:border-wood-default dark:hover:border-slate-700'
                 }`}
               >
                 <button
@@ -212,7 +212,7 @@ export function StudioPreviewSection({
   return (
     <section
       id="studio-3d"
-      className={`border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#080e1c] ${DESIGN_TOKENS.spacing.sectionY}`}
+      className={`border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#0e121a] ${DESIGN_TOKENS.spacing.sectionY}`}
     >
       <div className={`${DESIGN_TOKENS.spacing.container} space-y-8`}>
         {innerContent}

@@ -79,10 +79,10 @@ export function IndustrialMachinesOverlay({
         <svg
           viewBox="0 0 1440 260"
           preserveAspectRatio="xMidYMid slice"
-          className="h-full w-full opacity-[0.26] dark:opacity-[0.28]"
+          className="h-full w-full opacity-[0.10] dark:opacity-[0.13]"
         >
           {/* Meshing Spur & Pinion Reduction Train (Right Field) */}
-          <g className="text-[#4a3219] dark:text-cyan-400">
+          <g className="text-slate-800 dark:text-slate-300">
             <path
               d={gearPaths.bannerGear}
               fill="none"
@@ -121,7 +121,7 @@ export function IndustrialMachinesOverlay({
             />
           </g>
 
-          <g className="text-[#0e7490] dark:text-blue-400">
+          <g className="text-blue-700 dark:text-blue-400">
             <circle
               cx="1260"
               cy="128"
@@ -161,7 +161,7 @@ export function IndustrialMachinesOverlay({
           </g>
 
           {/* CNC Tooling Silhouette & Machined Workpiece (Center-Right Field) */}
-          <g className="text-[#4a3219] dark:text-cyan-400" transform="translate(880 28)">
+          <g className="text-slate-800 dark:text-slate-300" transform="translate(880 28)">
             <rect
               x="44"
               y="0"
@@ -187,7 +187,7 @@ export function IndustrialMachinesOverlay({
           </g>
 
           {/* Roller Conveyor & Totes (Bottom Left Edge) */}
-          <g className="text-[#4a3219] dark:text-sky-400" transform="translate(36 164)">
+          <g className="text-slate-800 dark:text-blue-300" transform="translate(36 164)">
             <rect
               x="0"
               y="30"
@@ -218,10 +218,10 @@ export function IndustrialMachinesOverlay({
       <svg
         viewBox="0 0 1440 820"
         preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full opacity-[0.26] dark:opacity-[0.28]"
+        className="h-full w-full opacity-[0.045] sm:opacity-[0.08] dark:opacity-[0.06] dark:sm:opacity-[0.11]"
       >
         {/* 1. UPPER-CENTER-RIGHT: CNC Vertical Milling Spindle & Clamped Workpiece */}
-        <g className="text-[#4a3219] dark:text-cyan-400" transform="translate(650 38)">
+        <g className="text-slate-800 dark:text-slate-300" transform="translate(650 38)">
           <rect x="40" y="0" width="96" height="44" rx="4" fill="none" stroke="currentColor" strokeWidth="1.25" />
           <path
             d="M52 44 L56 84 L120 84 L124 44"
@@ -249,12 +249,12 @@ export function IndustrialMachinesOverlay({
             stroke="currentColor"
             strokeWidth="0.85"
             strokeDasharray="10 4 2 4"
-            className="text-[#0e7490] dark:text-blue-400"
+            className="text-blue-700 dark:text-blue-400"
           />
         </g>
 
         {/* 2. TOP-RIGHT: Meshing Spur & Helical Gear Train */}
-        <g className="text-[#4a3219] dark:text-cyan-400">
+        <g className="text-slate-800 dark:text-slate-300">
           <g>
             <path d={gearPaths.bullGear} fill="none" stroke="currentColor" strokeWidth="1.35" />
             <circle cx="1220" cy="175" r="46" fill="none" stroke="currentColor" strokeWidth="1.1" />
@@ -272,7 +272,7 @@ export function IndustrialMachinesOverlay({
             <circle cx="1338" cy="250" r="10" fill="none" stroke="currentColor" strokeWidth="1.2" />
           </g>
 
-          <g className="text-[#0e7490] dark:text-blue-400">
+          <g className="text-blue-700 dark:text-blue-400">
             <circle
               cx="1220"
               cy="175"
@@ -297,7 +297,7 @@ export function IndustrialMachinesOverlay({
         </g>
 
         {/* 3. BOTTOM-RIGHT: 6-Axis Articulated Industrial Robotic Arm & Conveyor Cell */}
-        <g className="text-[#4a3219] dark:text-cyan-400" transform="translate(970 490)">
+        <g className="text-slate-800 dark:text-slate-300" transform="translate(970 490)">
           <path
             d="M210 278 L350 278 L342 254 L218 254 Z M234 254 L234 228 L326 228 L326 254"
             fill="none"
@@ -334,7 +334,7 @@ export function IndustrialMachinesOverlay({
             stroke="currentColor"
             strokeWidth="0.95"
             strokeDasharray="6 5"
-            className="text-[#0e7490] dark:text-blue-400"
+            className="text-blue-700 dark:text-blue-400"
           />
           <rect x="-250" y="232" width="410" height="32" rx="16" fill="none" stroke="currentColor" strokeWidth="1.25" />
           <circle cx="-234" cy="248" r="9" fill="none" stroke="currentColor" strokeWidth="1.1" />
@@ -349,7 +349,7 @@ export function IndustrialMachinesOverlay({
         </g>
 
         {/* 4. LOWER-LEFT PERIMETER: Twin Spur Gears + Vernier Caliper */}
-        <g className="text-[#4a3219] dark:text-cyan-400">
+        <g className="text-slate-800 dark:text-slate-300">
           <g>
             <path d={gearPaths.leftGear} fill="none" stroke="currentColor" strokeWidth="1.25" />
             <circle cx="84" cy="595" r="28" fill="none" stroke="currentColor" strokeWidth="1.05" />
@@ -384,7 +384,7 @@ export function IndustrialMachinesOverlay({
         </g>
 
         {/* 5. TOP-LEFT EDGE: Orthographic Roller Bearing Section */}
-        <g className="text-[#4a3219] dark:text-sky-400" transform="translate(46 28)">
+        <g className="text-slate-800 dark:text-blue-300" transform="translate(46 28)">
           <circle cx="36" cy="36" r="32" fill="none" stroke="currentColor" strokeWidth="1.15" />
           <circle cx="36" cy="36" r="24" fill="none" stroke="currentColor" strokeWidth="0.95" />
           <circle cx="36" cy="36" r="14" fill="none" stroke="currentColor" strokeWidth="1.15" />

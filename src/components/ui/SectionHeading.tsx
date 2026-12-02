@@ -22,7 +22,7 @@ export function SectionHeading({
   return (
     <div className="flex flex-col gap-4 border-b border-wood-subtle dark:border-slate-800/80 pb-6 md:flex-row md:items-end md:justify-between">
       <div className="space-y-2.5 max-w-2xl">
-        <div className="flex items-center gap-2 font-mono text-xs text-cyan-700 dark:text-cyan-400">
+        <div className="flex items-center gap-2 font-mono text-xs text-blue-700 dark:text-blue-400">
           <span>{index}.</span>
           <span aria-hidden="true" className="text-wood-default dark:text-slate-600">/</span>
           <span className="text-wood-muted dark:text-slate-400">{eyebrow}</span>
@@ -40,7 +40,7 @@ export function SectionHeading({
       {actionLabel && actionTo && (
         <Link
           to={actionTo}
-          className="group inline-flex min-h-[40px] sm:min-h-[36px] items-center gap-2 self-start py-1.5 sm:py-1 text-sm font-medium text-blue-700 dark:text-blue-400 transition-colors duration-150 hover:text-cyan-700 dark:hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 rounded-[4px] whitespace-nowrap shrink-0 md:self-auto"
+          className="group inline-flex min-h-[40px] sm:min-h-[36px] items-center gap-2 self-start py-1.5 sm:py-1 text-sm font-medium text-blue-700 dark:text-blue-400 transition-colors duration-150 hover:text-blue-800 dark:hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 rounded-[4px] whitespace-nowrap shrink-0 md:self-auto"
         >
           <span>{actionLabel}</span>
           <ArrowRight

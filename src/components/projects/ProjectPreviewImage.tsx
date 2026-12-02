@@ -54,7 +54,7 @@ export function ProjectPreviewImage({
 
   return (
     <div
-      className={`overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#060b16] ${className}`}
+      className={`overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#151a24] ${className}`}
     >
       {onZoom ? (
         <button
@@ -72,7 +72,7 @@ export function ProjectPreviewImage({
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-2 border-t border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#060b16] px-3 py-1.5 font-mono text-[10.5px]">
+      <div className="flex items-center justify-between gap-2 border-t border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#151a24] px-3 py-1.5 font-mono text-[10.5px]">
         <span
           className={`whitespace-nowrap truncate ${
             isVerifiedScreenshot

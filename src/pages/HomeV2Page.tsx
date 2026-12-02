@@ -45,7 +45,7 @@ function SectionBandFallback({ id }: { id: string }) {
     <div
       id={id}
       aria-hidden="true"
-      className="min-h-[320px] border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#050914]"
+      className="min-h-[320px] border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#090b10]"
     />
   );
 }

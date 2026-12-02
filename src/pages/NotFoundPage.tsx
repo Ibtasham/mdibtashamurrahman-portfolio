@@ -13,7 +13,7 @@ export function NotFoundPage() {
   });
 
   return (
-    <section className="relative overflow-hidden bg-wood-canvas dark:bg-[#050914] bg-blueprint-grid py-20 sm:py-28">
+    <section className="relative overflow-hidden bg-wood-canvas dark:bg-[#090b10] bg-blueprint-grid py-20 sm:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 ambient-hero-light"

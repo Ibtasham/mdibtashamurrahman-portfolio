@@ -7,62 +7,62 @@
   --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-abyss: #050914;
-  --color-navy: #0b1222;
-  --color-charcoal: #101a30;
+  --color-abyss: #090b10;
+  --color-navy: #0e121b;
+  --color-charcoal: #151b28;
   --color-electric: #3b82f6;
-  --color-cyan-accent: #22d3ee;
+  --color-cyan-accent: #60a5fa;
 
-  --color-wood-canvas: #e8dac4;
-  --color-wood-alt: #dfceb4;
-  --color-wood-surface: #f4ebe0;
-  --color-wood-hover: #eee2d1;
-  --color-wood-inset: #dac7aa;
-  --color-wood-input: #f8f1e7;
-  --color-wood-subtle: #cbb89d;
-  --color-wood-default: #b8a080;
-  --color-wood-ink: #1c140d;
-  --color-wood-walnut: #35281c;
-  --color-wood-muted: #574330;
+  --color-wood-canvas: #f5f2eb;
+  --color-wood-alt: #ece7dc;
+  --color-wood-surface: #fcfaf5;
+  --color-wood-hover: #f2ede3;
+  --color-wood-inset: #e5dfd1;
+  --color-wood-input: #ffffff;
+  --color-wood-subtle: #dbd4c4;
+  --color-wood-default: #c5bca8;
+  --color-wood-ink: #13161c;
+  --color-wood-walnut: #2b313e;
+  --color-wood-muted: #555d6e;
 }
 
 :root {
-  /* Light Warm Wooden-Industrial Drafting Studio Palette */
-  --ds-bg-canvas: #e8dac4;
-  --ds-bg-canvas-alt: #dfceb4;
-  --ds-surface-1: #f4ebe0;
-  --ds-surface-2: #eee2d1;
-  --ds-surface-inset: #dac7aa;
-  --ds-surface-overlay: #f4ebe0;
+  /* Light Architectural Drafting Vellum & Carbon Ink Palette (60-30-10) */
+  --ds-bg-canvas: #f5f2eb;
+  --ds-bg-canvas-alt: #ece7dc;
+  --ds-surface-1: #fcfaf5;
+  --ds-surface-2: #f2ede3;
+  --ds-surface-inset: #e5dfd1;
+  --ds-surface-overlay: #fcfaf5;
 
   /* Borders */
-  --ds-border-subtle: rgba(74, 52, 33, 0.2);
-  --ds-border-default: rgba(74, 52, 33, 0.3);
-  --ds-border-accent: rgba(37, 99, 235, 0.45);
-  --ds-border-cyan: rgba(14, 116, 144, 0.42);
+  --ds-border-subtle: rgba(19, 22, 28, 0.10);
+  --ds-border-default: rgba(19, 22, 28, 0.18);
+  --ds-border-accent: rgba(29, 78, 216, 0.36);
+  --ds-border-cyan: rgba(29, 78, 216, 0.32);
 
   /* Text */
-  --ds-text-primary: #1c140d;
-  --ds-text-secondary: #35281c;
-  --ds-text-muted: #574330;
-  --ds-text-dim: #6d5742;
+  --ds-text-primary: #13161c;
+  --ds-text-secondary: #2b313e;
+  --ds-text-muted: #555d6e;
+  --ds-text-dim: #6f7787;
 
   /* Brand Accents */
-  --ds-accent-blue: #2563eb;
-  --ds-accent-blue-hover: #1d4ed8;
-  --ds-accent-cyan: #0e7490;
+  --ds-accent-blue: #1d4ed8;
+  --ds-accent-blue-hover: #1e40af;
+  --ds-accent-cyan: #0369a1;
 
   /* SVG Schematic Tokens (Light) */
-  --ds-svg-canvas: #e8dac4;
-  --ds-svg-node: #f4ebe0;
-  --ds-svg-node-alt: #e9dccb;
-  --ds-svg-text: #1c140d;
-  --ds-svg-subtext: #574330;
-  --ds-svg-accent: #0369a1;
-  --ds-svg-border-muted: #b8a080;
+  --ds-svg-canvas: #f5f2eb;
+  --ds-svg-node: #fcfaf5;
+  --ds-svg-node-alt: #ece7dc;
+  --ds-svg-text: #13161c;
+  --ds-svg-subtext: #555d6e;
+  --ds-svg-accent: #1d4ed8;
+  --ds-svg-border-muted: #c5bca8;
 
-  /* Seamless IPE Machinery Drafting Pattern (Light Wooden Studio) */
-  --ds-ipe-machine-bg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='rgba(74,50,24,0.125)' stroke-width='1.2'><rect x='46' y='28' width='64' height='28' rx='3'/><path d='M54 56 L58 84 L98 84 L102 56 M66 84 L70 112 L86 112 L90 84 M73 112 L73 148 L83 148 L83 112 M73 122 L83 129 M73 134 L83 141'/><path d='M32 174 L124 174 L124 192 L32 192 Z M46 174 L46 152 L110 152 L110 174'/><circle cx='392' cy='102' r='44' stroke-dasharray='7 6'/><circle cx='392' cy='102' r='31'/><circle cx='392' cy='102' r='12'/><path d='M392 48 V58 M392 146 V156 M338 102 H348 M436 102 H446 M354 64 L361 71 M423 133 L430 140 M430 64 L423 71 M361 133 L354 140 M369 53 L373 62 M411 142 L415 151 M415 53 L411 62 M373 142 L369 151'/><circle cx='468' cy='154' r='26' stroke-dasharray='6 5'/><circle cx='468' cy='154' r='17'/><circle cx='468' cy='154' r='7'/><path d='M468 122 V130 M468 178 V186 M436 154 H444 M492 154 H500 M446 132 L452 138 M484 170 L490 176 M490 132 L484 138 M452 170 L446 176'/><path d='M132 428 L224 428 L218 412 L138 412 Z M150 412 L150 394 L206 394 L206 412'/><circle cx='178' cy='378' r='16'/><circle cx='178' cy='378' r='6'/><path d='M165 368 L112 302 L134 290 L189 362'/><circle cx='120' cy='296' r='13'/><circle cx='120' cy='296' r='5'/><path d='M109 288 L46 312 L52 328 L116 306'/><circle cx='42' cy='320' r='8'/><path d='M34 316 H18 V309 M34 324 H18 V331'/><rect x='294' y='354' width='220' height='24' rx='12'/><circle cx='306' cy='366' r='6'/><circle cx='366' cy='366' r='4.5'/><circle cx='432' cy='366' r='4.5'/><circle cx='502' cy='366' r='6'/><rect x='324' y='330' width='34' height='24' rx='2'/><rect x='392' y='324' width='38' height='30' rx='2'/><path d='M382 354 V304 H440 V354'/><rect x='458' y='334' width='30' height='20' rx='2'/><circle cx='248' cy='230' r='26'/><circle cx='248' cy='230' r='19'/><circle cx='248' cy='230' r='10'/><circle cx='248' cy='209' r='3'/><circle cx='269' cy='230' r='3'/><circle cx='248' cy='251' r='3'/><circle cx='227' cy='230' r='3'/><path d='M48 486 H220 V498 H66 V526 L54 514 L48 486 Z M66 486 V470 L55 480 V486 M102 482 H134 V502 H102 V526 L112 514 V502'/><path d='M144 486 V492 M156 486 V491 M168 486 V493 M180 486 V491 M192 486 V492 M204 486 V491'/></g><g stroke='rgba(14,116,144,0.105)' stroke-width='0.95' stroke-dasharray='8 4 2 4'><line x1='78' y1='18' x2='78' y2='206'/><line x1='328' y1='102' x2='456' y2='102'/><line x1='392' y1='38' x2='392' y2='166'/><path d='M52 268 A 140 140 0 0 1 190 250'/><line x1='280' y1='366' x2='528' y2='366'/><path d='M266 508 H332 M272 503 L266 508 L272 513 M326 503 L332 508 L326 513'/></g></g></svg>");
+  /* Quiet Architectural IPE CAD Drafting Pattern (Light Vellum) */
+  --ds-ipe-machine-bg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='rgba(30,41,59,0.095)' stroke-width='1.15'><rect x='46' y='28' width='64' height='28' rx='3'/><path d='M54 56 L58 84 L98 84 L102 56 M66 84 L70 112 L86 112 L90 84 M73 112 L73 148 L83 148 L83 112 M73 122 L83 129 M73 134 L83 141'/><path d='M32 174 L124 174 L124 192 L32 192 Z M46 174 L46 152 L110 152 L110 174'/><circle cx='392' cy='102' r='44' stroke-dasharray='7 6'/><circle cx='392' cy='102' r='31'/><circle cx='392' cy='102' r='12'/><path d='M392 48 V58 M392 146 V156 M338 102 H348 M436 102 H446 M354 64 L361 71 M423 133 L430 140 M430 64 L423 71 M361 133 L354 140 M369 53 L373 62 M411 142 L415 151 M415 53 L411 62 M373 142 L369 151'/><circle cx='468' cy='154' r='26' stroke-dasharray='6 5'/><circle cx='468' cy='154' r='17'/><circle cx='468' cy='154' r='7'/><path d='M468 122 V130 M468 178 V186 M436 154 H444 M492 154 H500 M446 132 L452 138 M484 170 L490 176 M490 132 L484 138 M452 170 L446 176'/><path d='M132 428 L224 428 L218 412 L138 412 Z M150 412 L150 394 L206 394 L206 412'/><circle cx='178' cy='378' r='16'/><circle cx='178' cy='378' r='6'/><path d='M165 368 L112 302 L134 290 L189 362'/><circle cx='120' cy='296' r='13'/><circle cx='120' cy='296' r='5'/><path d='M109 288 L46 312 L52 328 L116 306'/><circle cx='42' cy='320' r='8'/><path d='M34 316 H18 V309 M34 324 H18 V331'/><rect x='294' y='354' width='220' height='24' rx='12'/><circle cx='306' cy='366' r='6'/><circle cx='366' cy='366' r='4.5'/><circle cx='432' cy='366' r='4.5'/><circle cx='502' cy='366' r='6'/><rect x='324' y='330' width='34' height='24' rx='2'/><rect x='392' y='324' width='38' height='30' rx='2'/><path d='M382 354 V304 H440 V354'/><rect x='458' y='334' width='30' height='20' rx='2'/><circle cx='248' cy='230' r='26'/><circle cx='248' cy='230' r='19'/><circle cx='248' cy='230' r='10'/><circle cx='248' cy='209' r='3'/><circle cx='269' cy='230' r='3'/><circle cx='248' cy='251' r='3'/><circle cx='227' cy='230' r='3'/><path d='M48 486 H220 V498 H66 V526 L54 514 L48 486 Z M66 486 V470 L55 480 V486 M102 482 H134 V502 H102 V526 L112 514 V502'/><path d='M144 486 V492 M156 486 V491 M168 486 V493 M180 486 V491 M192 486 V492 M204 486 V491'/></g><g stroke='rgba(14,116,144,0.11)' stroke-width='1.0' stroke-dasharray='8 4 2 4'><line x1='78' y1='18' x2='78' y2='206'/><line x1='328' y1='102' x2='456' y2='102'/><line x1='392' y1='38' x2='392' y2='166'/><path d='M52 268 A 140 140 0 0 1 190 250'/><line x1='280' y1='366' x2='528' y2='366'/><path d='M266 508 H332 M272 503 L266 508 L272 513 M326 503 L332 508 L326 513'/></g></g></svg>");
 
   /* Radii */
   --ds-radius-sm: 6px;
@@ -71,9 +71,9 @@
   --ds-radius-xl: 18px;
 
   /* Shadows */
-  --ds-shadow-surface: 0 1px 3px rgba(45, 28, 12, 0.08), 0 1px 2px rgba(45, 28, 12, 0.05);
-  --ds-shadow-elevated: 0 12px 28px -10px rgba(45, 28, 12, 0.16), 0 0 0 1px rgba(37, 99, 235, 0.18);
-  --ds-shadow-modal: 0 24px 56px -16px rgba(45, 28, 12, 0.28), 0 0 0 1px rgba(74, 52, 33, 0.14);
+  --ds-shadow-surface: 0 1px 2px rgba(19, 22, 28, 0.05), 0 1px 1px rgba(19, 22, 28, 0.03);
+  --ds-shadow-elevated: 0 10px 24px -10px rgba(19, 22, 28, 0.12), 0 0 0 1px rgba(29, 78, 216, 0.14);
+  --ds-shadow-modal: 0 24px 56px -16px rgba(19, 22, 28, 0.22), 0 0 0 1px rgba(19, 22, 28, 0.10);
 
   /* Timing */
   --ds-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -82,47 +82,47 @@
 }
 
 .dark {
-  /* Deep Navy Futuristic Editorial Palette (Default) */
-  --ds-bg-canvas: #050914;
-  --ds-bg-canvas-alt: #080e1c;
-  --ds-surface-1: #0b1222;
-  --ds-surface-2: #101a30;
-  --ds-surface-inset: #060b16;
-  --ds-surface-overlay: #0c1426;
+  /* Obsidian Graphite & Steel Cobalt Editorial Palette (60-30-10) */
+  --ds-bg-canvas: #090b10;
+  --ds-bg-canvas-alt: #0d1018;
+  --ds-surface-1: #11151f;
+  --ds-surface-2: #171c29;
+  --ds-surface-inset: #0c0f17;
+  --ds-surface-overlay: #141925;
 
   /* Borders */
-  --ds-border-subtle: rgba(148, 163, 184, 0.14);
-  --ds-border-default: rgba(148, 163, 184, 0.22);
-  --ds-border-accent: rgba(59, 130, 246, 0.45);
-  --ds-border-cyan: rgba(34, 211, 238, 0.36);
+  --ds-border-subtle: rgba(148, 163, 184, 0.12);
+  --ds-border-default: rgba(148, 163, 184, 0.20);
+  --ds-border-accent: rgba(59, 130, 246, 0.42);
+  --ds-border-cyan: rgba(96, 165, 250, 0.35);
 
   /* Text */
-  --ds-text-primary: #f8fafc;
-  --ds-text-secondary: #cbd5e1;
-  --ds-text-muted: #94a3b8;
-  --ds-text-dim: #64748b;
+  --ds-text-primary: #f3f4f6;
+  --ds-text-secondary: #d1d5db;
+  --ds-text-muted: #9ca3af;
+  --ds-text-dim: #6b7280;
 
   /* Brand Accents */
   --ds-accent-blue: #2563eb;
   --ds-accent-blue-hover: #3b82f6;
-  --ds-accent-cyan: #22d3ee;
+  --ds-accent-cyan: #60a5fa;
 
   /* SVG Schematic Tokens (Dark) */
-  --ds-svg-canvas: #050914;
-  --ds-svg-node: #0b1222;
-  --ds-svg-node-alt: #101a30;
-  --ds-svg-text: #f8fafc;
-  --ds-svg-subtext: #94a3b8;
-  --ds-svg-accent: #22d3ee;
+  --ds-svg-canvas: #090b10;
+  --ds-svg-node: #11151f;
+  --ds-svg-node-alt: #171c29;
+  --ds-svg-text: #f3f4f6;
+  --ds-svg-subtext: #9ca3af;
+  --ds-svg-accent: #60a5fa;
   --ds-svg-border-muted: #334155;
 
-  /* Seamless IPE Machinery Drafting Pattern (Dark Precision Blueprint) */
-  --ds-ipe-machine-bg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='rgba(56,189,248,0.13)' stroke-width='1.2'><rect x='46' y='28' width='64' height='28' rx='3'/><path d='M54 56 L58 84 L98 84 L102 56 M66 84 L70 112 L86 112 L90 84 M73 112 L73 148 L83 148 L83 112 M73 122 L83 129 M73 134 L83 141'/><path d='M32 174 L124 174 L124 192 L32 192 Z M46 174 L46 152 L110 152 L110 174'/><circle cx='392' cy='102' r='44' stroke-dasharray='7 6'/><circle cx='392' cy='102' r='31'/><circle cx='392' cy='102' r='12'/><path d='M392 48 V58 M392 146 V156 M338 102 H348 M436 102 H446 M354 64 L361 71 M423 133 L430 140 M430 64 L423 71 M361 133 L354 140 M369 53 L373 62 M411 142 L415 151 M415 53 L411 62 M373 142 L369 151'/><circle cx='468' cy='154' r='26' stroke-dasharray='6 5'/><circle cx='468' cy='154' r='17'/><circle cx='468' cy='154' r='7'/><path d='M468 122 V130 M468 178 V186 M436 154 H444 M492 154 H500 M446 132 L452 138 M484 170 L490 176 M490 132 L484 138 M452 170 L446 176'/><path d='M132 428 L224 428 L218 412 L138 412 Z M150 412 L150 394 L206 394 L206 412'/><circle cx='178' cy='378' r='16'/><circle cx='178' cy='378' r='6'/><path d='M165 368 L112 302 L134 290 L189 362'/><circle cx='120' cy='296' r='13'/><circle cx='120' cy='296' r='5'/><path d='M109 288 L46 312 L52 328 L116 306'/><circle cx='42' cy='320' r='8'/><path d='M34 316 H18 V309 M34 324 H18 V331'/><rect x='294' y='354' width='220' height='24' rx='12'/><circle cx='306' cy='366' r='6'/><circle cx='366' cy='366' r='4.5'/><circle cx='432' cy='366' r='4.5'/><circle cx='502' cy='366' r='6'/><rect x='324' y='330' width='34' height='24' rx='2'/><rect x='392' y='324' width='38' height='30' rx='2'/><path d='M382 354 V304 H440 V354'/><rect x='458' y='334' width='30' height='20' rx='2'/><circle cx='248' cy='230' r='26'/><circle cx='248' cy='230' r='19'/><circle cx='248' cy='230' r='10'/><circle cx='248' cy='209' r='3'/><circle cx='269' cy='230' r='3'/><circle cx='248' cy='251' r='3'/><circle cx='227' cy='230' r='3'/><path d='M48 486 H220 V498 H66 V526 L54 514 L48 486 Z M66 486 V470 L55 480 V486 M102 482 H134 V502 H102 V526 L112 514 V502'/><path d='M144 486 V492 M156 486 V491 M168 486 V493 M180 486 V491 M192 486 V492 M204 486 V491'/></g><g stroke='rgba(59,130,246,0.14)' stroke-width='0.95' stroke-dasharray='8 4 2 4'><line x1='78' y1='18' x2='78' y2='206'/><line x1='328' y1='102' x2='456' y2='102'/><line x1='392' y1='38' x2='392' y2='166'/><path d='M52 268 A 140 140 0 0 1 190 250'/><line x1='280' y1='366' x2='528' y2='366'/><path d='M266 508 H332 M272 503 L266 508 L272 513 M326 503 L332 508 L326 513'/></g></g></svg>");
+  /* Quiet Architectural IPE CAD Drafting Pattern (Dark Graphite) */
+  --ds-ipe-machine-bg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='rgba(148,163,184,0.105)' stroke-width='1.15'><rect x='46' y='28' width='64' height='28' rx='3'/><path d='M54 56 L58 84 L98 84 L102 56 M66 84 L70 112 L86 112 L90 84 M73 112 L73 148 L83 148 L83 112 M73 122 L83 129 M73 134 L83 141'/><path d='M32 174 L124 174 L124 192 L32 192 Z M46 174 L46 152 L110 152 L110 174'/><circle cx='392' cy='102' r='44' stroke-dasharray='7 6'/><circle cx='392' cy='102' r='31'/><circle cx='392' cy='102' r='12'/><path d='M392 48 V58 M392 146 V156 M338 102 H348 M436 102 H446 M354 64 L361 71 M423 133 L430 140 M430 64 L423 71 M361 133 L354 140 M369 53 L373 62 M411 142 L415 151 M415 53 L411 62 M373 142 L369 151'/><circle cx='468' cy='154' r='26' stroke-dasharray='6 5'/><circle cx='468' cy='154' r='17'/><circle cx='468' cy='154' r='7'/><path d='M468 122 V130 M468 178 V186 M436 154 H444 M492 154 H500 M446 132 L452 138 M484 170 L490 176 M490 132 L484 138 M452 170 L446 176'/><path d='M132 428 L224 428 L218 412 L138 412 Z M150 412 L150 394 L206 394 L206 412'/><circle cx='178' cy='378' r='16'/><circle cx='178' cy='378' r='6'/><path d='M165 368 L112 302 L134 290 L189 362'/><circle cx='120' cy='296' r='13'/><circle cx='120' cy='296' r='5'/><path d='M109 288 L46 312 L52 328 L116 306'/><circle cx='42' cy='320' r='8'/><path d='M34 316 H18 V309 M34 324 H18 V331'/><rect x='294' y='354' width='220' height='24' rx='12'/><circle cx='306' cy='366' r='6'/><circle cx='366' cy='366' r='4.5'/><circle cx='432' cy='366' r='4.5'/><circle cx='502' cy='366' r='6'/><rect x='324' y='330' width='34' height='24' rx='2'/><rect x='392' y='324' width='38' height='30' rx='2'/><path d='M382 354 V304 H440 V354'/><rect x='458' y='334' width='30' height='20' rx='2'/><circle cx='248' cy='230' r='26'/><circle cx='248' cy='230' r='19'/><circle cx='248' cy='230' r='10'/><circle cx='248' cy='209' r='3'/><circle cx='269' cy='230' r='3'/><circle cx='248' cy='251' r='3'/><circle cx='227' cy='230' r='3'/><path d='M48 486 H220 V498 H66 V526 L54 514 L48 486 Z M66 486 V470 L55 480 V486 M102 482 H134 V502 H102 V526 L112 514 V502'/><path d='M144 486 V492 M156 486 V491 M168 486 V493 M180 486 V491 M192 486 V492 M204 486 V491'/></g><g stroke='rgba(56,189,248,0.125)' stroke-width='1.0' stroke-dasharray='8 4 2 4'><line x1='78' y1='18' x2='78' y2='206'/><line x1='328' y1='102' x2='456' y2='102'/><line x1='392' y1='38' x2='392' y2='166'/><path d='M52 268 A 140 140 0 0 1 190 250'/><line x1='280' y1='366' x2='528' y2='366'/><path d='M266 508 H332 M272 503 L266 508 L272 513 M326 503 L332 508 L326 513'/></g></g></svg>");
 
   /* Shadows */
-  --ds-shadow-surface: 0 1px 2px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.03);
-  --ds-shadow-elevated: 0 14px 36px -14px rgba(2, 6, 23, 0.72), 0 0 0 1px rgba(59, 130, 246, 0.12);
-  --ds-shadow-modal: 0 28px 64px -16px rgba(2, 6, 23, 0.88), 0 0 0 1px rgba(148, 163, 184, 0.14);
+  --ds-shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --ds-shadow-elevated: 0 12px 30px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(59, 130, 246, 0.18);
+  --ds-shadow-modal: 0 28px 64px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(148, 163, 184, 0.14);
 }
 
 @layer base {
@@ -152,37 +152,25 @@
 
 html:not(.dark) body {
   background-color: var(--ds-bg-canvas);
-  background-image:
-    repeating-linear-gradient(
-      92deg,
-      rgba(92, 60, 28, 0.022) 0px,
-      rgba(92, 60, 28, 0.022) 2px,
-      transparent 2px,
-      transparent 11px,
-      rgba(255, 246, 232, 0.03) 11px,
-      rgba(255, 246, 232, 0.03) 14px,
-      transparent 14px,
-      transparent 28px
-    );
 }
 
 /* Precision Architectural Grid */
 .bg-blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(92, 60, 28, 0.085) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(92, 60, 28, 0.085) 1px, transparent 1px);
+    linear-gradient(to right, rgba(30, 41, 59, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .dark .bg-blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
 }
 
 /* Industrial & Production Engineering (IPE) CAD Machinery Wallpaper */
 .bg-ipe-machinery,
-#main-content > div > section:not(#hero-v2):not(#studio-canvas) {
+#main-content > div > section:not(#studio-canvas) {
   background-image: var(--ds-ipe-machine-bg);
   background-size: 560px 560px;
   background-position: center top;
@@ -191,24 +179,24 @@ html:not(.dark) body {
 /* Restrained Ambient Lighting */
 .ambient-hero-light {
   background:
-    radial-gradient(65% 55% at 78% 12%, rgba(180, 108, 42, 0.12) 0%, rgba(180, 108, 42, 0) 70%),
-    radial-gradient(45% 40% at 18% 85%, rgba(37, 99, 235, 0.05) 0%, rgba(37, 99, 235, 0) 70%);
+    radial-gradient(60% 50% at 75% 15%, rgba(29, 78, 216, 0.055) 0%, rgba(29, 78, 216, 0) 70%),
+    radial-gradient(45% 40% at 15% 85%, rgba(180, 83, 9, 0.035) 0%, rgba(180, 83, 9, 0) 70%);
 }
 
 .dark .ambient-hero-light {
   background:
-    radial-gradient(65% 55% at 78% 12%, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0) 70%),
-    radial-gradient(45% 40% at 18% 85%, rgba(34, 211, 238, 0.05) 0%, rgba(34, 211, 238, 0) 70%);
+    radial-gradient(60% 50% at 75% 15%, rgba(59, 130, 246, 0.10) 0%, rgba(59, 130, 246, 0) 70%),
+    radial-gradient(45% 40% at 15% 85%, rgba(29, 78, 216, 0.05) 0%, rgba(29, 78, 216, 0) 70%);
 }
 
 .ambient-section-light {
   background:
-    radial-gradient(50% 45% at 50% 0%, rgba(168, 102, 42, 0.09) 0%, rgba(168, 102, 42, 0) 75%);
+    radial-gradient(50% 45% at 50% 0%, rgba(29, 78, 216, 0.03) 0%, rgba(29, 78, 216, 0) 75%);
 }
 
 .dark .ambient-section-light {
   background:
-    radial-gradient(50% 45% at 50% 0%, rgba(37, 99, 235, 0.07) 0%, rgba(37, 99, 235, 0) 75%);
+    radial-gradient(50% 45% at 50% 0%, rgba(59, 130, 246, 0.05) 0%, rgba(59, 130, 246, 0) 75%);
 }
 
 .ds-surface-card {
@@ -533,107 +521,113 @@ html:not(.dark) body {
 
 .hero-25d-stage {
   transform-style: preserve-3d;
-  transform: perspective(950px) rotateX(var(--hero-rx, 0deg)) rotateY(var(--hero-ry, 0deg));
-  transition: transform 240ms var(--ds-ease);
+  transform:
+    translate3d(var(--hero-dx, 0px), var(--hero-dy, 0px), 0)
+    perspective(920px)
+    rotateX(var(--hero-rx, 0deg))
+    rotateY(var(--hero-ry, 0deg));
+  will-change: transform;
 }
 
 .hero-25d-aura {
   transform: translate3d(
-    calc(var(--hero-px, 0) * -18px),
-    calc(var(--hero-py, 0) * -15px),
-    -44px
+    calc(var(--hero-px, 0) * -26px),
+    calc(var(--hero-py, 0) * -20px),
+    -56px
   );
-  transition: transform 320ms var(--ds-ease);
+  will-change: transform;
 }
 
 .hero-25d-rings {
+  transform-style: preserve-3d;
   transform: translate3d(
-    calc(var(--hero-px, 0) * -12px),
-    calc(var(--hero-py, 0) * -10px),
-    -28px
+    calc(var(--hero-px, 0) * -17px),
+    calc(var(--hero-py, 0) * -13px),
+    -34px
   );
-  transition: transform 300ms var(--ds-ease);
+  will-change: transform;
 }
 
 .hero-25d-backplate {
   transform: translate3d(
-    calc(var(--hero-px, 0) * -9px),
-    calc(var(--hero-py, 0) * -8px),
+    calc(var(--hero-px, 0) * -11px),
+    calc(var(--hero-py, 0) * -9px),
     -24px
   ) scale(1.03);
-  transition: transform 280ms var(--ds-ease);
 }
 
 .hero-25d-cast-shadow {
   transform: translate3d(
-    calc(var(--hero-px, 0) * -14px + 4px),
-    calc(var(--hero-py, 0) * -12px + 12px),
-    -4px
+    calc(var(--hero-px, 0) * -18px + 4px),
+    calc(var(--hero-py, 0) * -14px + 12px),
+    -8px
   ) scale(0.97);
-  opacity: 0.58;
-  transition: transform 280ms var(--ds-ease), opacity 280ms var(--ds-ease);
+  opacity: 0.65;
+  transition: opacity 260ms var(--ds-ease);
 }
 
 .hero-25d-stage[data-hovered="true"] .hero-25d-cast-shadow {
   transform: translate3d(
-    calc(var(--hero-px, 0) * -16px + 6px),
-    calc(var(--hero-py, 0) * -14px + 18px),
-    -6px
+    calc(var(--hero-px, 0) * -22px + 6px),
+    calc(var(--hero-py, 0) * -16px + 18px),
+    -10px
   ) scale(0.94);
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .hero-25d-card {
+  transform-style: preserve-3d;
   transform: translate3d(
-    calc(var(--hero-px, 0) * 6px),
-    calc(var(--hero-py, 0) * 5px),
-    22px
-  ) scale(1);
-  transition: transform 280ms var(--ds-ease), box-shadow 280ms var(--ds-ease);
+    calc(var(--hero-px, 0) * 14px),
+    calc(var(--hero-py, 0) * 11px),
+    34px
+  ) scale(1.015);
+  will-change: transform;
 }
 
 .hero-25d-stage[data-hovered="true"] .hero-25d-card {
   transform: translate3d(
-    calc(var(--hero-px, 0) * 8px),
-    calc(var(--hero-py, 0) * 6px - 7px),
-    42px
-  ) scale(1.024);
+    calc(var(--hero-px, 0) * 17px),
+    calc(var(--hero-py, 0) * 13px - 6px),
+    50px
+  ) scale(1.035);
 }
 
 .hero-25d-cursor-light {
   background: radial-gradient(
-    260px circle at var(--hero-lx, 50%) var(--hero-ly, 32%),
-    rgba(56, 189, 248, 0.3) 0%,
-    rgba(37, 99, 235, 0.11) 42%,
+    250px circle at var(--hero-lx, 50%) var(--hero-ly, 32%),
+    rgba(96, 165, 250, 0.24) 0%,
+    rgba(37, 99, 235, 0.08) 46%,
     transparent 74%
   );
-  opacity: 0.48;
-  transition: opacity 260ms var(--ds-ease);
+  opacity: 0.45;
+  transition: opacity 240ms var(--ds-ease);
 }
 
 .hero-25d-stage[data-hovered="true"] .hero-25d-cursor-light {
-  opacity: 0.95;
+  opacity: 0.85;
 }
 
 .hero-25d-foreground {
+  transform-style: preserve-3d;
   transform: translate3d(
-    calc(var(--hero-px, 0) * 11px),
-    calc(var(--hero-py, 0) * 9px),
-    48px
+    calc(var(--hero-px, 0) * 20px),
+    calc(var(--hero-py, 0) * 16px),
+    60px
   );
-  transition: transform 260ms var(--ds-ease);
+  will-change: transform;
 }
 
 .hero-25d-stage[data-hovered="true"] .hero-25d-foreground {
   transform: translate3d(
-    calc(var(--hero-px, 0) * 13px),
-    calc(var(--hero-py, 0) * 11px - 8px),
-    62px
+    calc(var(--hero-px, 0) * 24px),
+    calc(var(--hero-py, 0) * 18px - 6px),
+    74px
   );
 }
 
 .hero-25d-bracket {
-  transition: transform 280ms var(--ds-ease), border-color 280ms var(--ds-ease);
+  transition: transform 240ms var(--ds-ease), border-color 240ms var(--ds-ease);
 }
 
 .hero-25d-stage[data-hovered="true"] .hero-25d-bracket-tl {
@@ -653,20 +647,40 @@ html:not(.dark) body {
 }
 
 .hero-holo-mask-radial {
-  -webkit-mask-image: radial-gradient(
-    ellipse 50% 56% at 50% 45%,
-    #000000 54%,
-    rgba(0, 0, 0, 0.8) 72%,
-    rgba(0, 0, 0, 0.22) 86%,
-    transparent 99%
-  );
-  mask-image: radial-gradient(
-    ellipse 50% 56% at 50% 45%,
-    #000000 54%,
-    rgba(0, 0, 0, 0.8) 72%,
-    rgba(0, 0, 0, 0.22) 86%,
-    transparent 99%
-  );
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 38% 58% at 50% 42%,
+      #000000 64%,
+      rgba(0, 0, 0, 0.88) 77%,
+      rgba(0, 0, 0, 0.28) 90%,
+      transparent 98%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000000 5%,
+      #000000 64%,
+      rgba(0, 0, 0, 0.35) 75%,
+      transparent 84%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(
+      ellipse 38% 58% at 50% 42%,
+      #000000 64%,
+      rgba(0, 0, 0, 0.88) 77%,
+      rgba(0, 0, 0, 0.28) 90%,
+      transparent 98%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000000 5%,
+      #000000 64%,
+      rgba(0, 0, 0, 0.35) 75%,
+      transparent 84%
+    );
+  mask-composite: intersect;
 }
 
 .hero-holo-mask-base {
@@ -771,16 +785,16 @@ html:not(.dark) body {
 
 .guide-tour-highlight {
   position: relative;
-  outline: 2px solid rgba(37, 99, 235, 0.55);
+  outline: 2px solid rgba(29, 78, 216, 0.55);
   outline-offset: -2px;
-  box-shadow: inset 0 0 0 1px rgba(14, 116, 144, 0.25), 0 0 0 4px rgba(37, 99, 235, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(29, 78, 216, 0.2), 0 0 0 4px rgba(29, 78, 216, 0.07);
   transition: outline-color 220ms var(--ds-ease), box-shadow 220ms var(--ds-ease);
 }
 
 .dark .guide-tour-highlight {
-  outline: 2px solid rgba(34, 211, 238, 0.62);
+  outline: 2px solid rgba(96, 165, 250, 0.58);
   outline-offset: -2px;
-  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.3), 0 0 36px -8px rgba(34, 211, 238, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.26), 0 0 28px -8px rgba(59, 130, 246, 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -840,7 +854,8 @@ html:not(.dark) body {
   header,
   footer,
   button[aria-label="Back to top"],
-  [data-virtual-guide="true"] {
+  [data-virtual-guide="true"],
+  [data-hero-talk-btn="true"] {
     display: none !important;
   }
 
@@ -860,5 +875,21 @@ html:not(.dark) body {
     border-color: #cbd5e1 !important;
     box-shadow: none !important;
     break-inside: avoid;
+  }
+
+  html[data-cv-print="true"] .portfolio-app-shell {
+    display: none !important;
+  }
+
+  .cv-print-sheet {
+    position: static !important;
+    max-height: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
   }
 }

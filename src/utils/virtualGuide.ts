@@ -66,7 +66,7 @@ export const VIRTUAL_GUIDE_TOUR_STEPS: readonly VirtualGuideStep[] = [
     routeLabel: 'Open Full Projects Lab',
     title: 'Engineering Systems & Software',
     speech:
-      'In the Projects Laboratory, you can inspect FactoryMind—an open-source Python and OR-Tools production suite—alongside ForgeMind AI for NASA C-MAPSS prognostics and TikaTrack for digital public-health records, with interactive architecture diagrams and transparent scope labels.',
+      'In the Projects Laboratory, you can inspect FactoryMind—an open-source TypeScript, Operations Research, Discrete-Event Simulation, and Three.js production suite—alongside ForgeMind AI for NASA C-MAPSS prognostics and TikaTrack for offline-first public-health records, with interactive architecture diagrams and transparent scope labels.',
   },
   {
     id: 'research',
@@ -99,7 +99,7 @@ export const VIRTUAL_GUIDE_TOUR_STEPS: readonly VirtualGuideStep[] = [
     routeLabel: 'Inspect All Leadership Roles',
     title: 'Executive Governance & Outreach',
     speech:
-      'Alongside coursework and research, I serve in five active executive and committee roles at SUST—including SUST Science Arena, GDN-SUST, and the Noakhali Association—serve as Campus Lead for Linked Community Bangladesh starting November 2026, and represent platforms including CaraLox, MyTravaly Bangladesh, Elevetr AI, and STechNest.',
+      'Alongside coursework and research, I serve in five active executive and committee roles at SUST—including SUST Science Arena, GDN-SUST, and the Noakhali Association—represent Huawei Bangladesh as Official Campus Ambassador alongside Campus Lead at Linked Community Bangladesh, and work with platforms including CaraLox, MyTravaly Bangladesh, Elevetr AI, and STechNest.',
   },
   {
     id: 'awards',
@@ -108,9 +108,9 @@ export const VIRTUAL_GUIDE_TOUR_STEPS: readonly VirtualGuideStep[] = [
     label: 'Achievements',
     route: '/awards',
     routeLabel: 'Browse Certificates & Honors',
-    title: 'Verified Awards & Visual Proof',
+    title: 'Awards, Honors & Visual Proof',
     speech:
-      'Every academic scholarship, 1st Place IT Olympiad win at iNIT 3.0, Speak Up 2026 extempore distinction, Top 3 candidate placement across whole SUST in the Unilever Sparks Campus Ambassador Program, and verified certificate is organized here with interactive preview modals and documentary photographs.',
+      'Every academic scholarship, 1st Place IT Olympiad win at iNIT 3.0, Speak Up 2026 extempore distinction, Top 3 candidate placement across whole SUST in the Unilever Sparks Campus Ambassador Program, and certificate is organized here with interactive preview modals and documentary photographs.',
   },
   {
     id: 'skills',
@@ -121,7 +121,7 @@ export const VIRTUAL_GUIDE_TOUR_STEPS: readonly VirtualGuideStep[] = [
     routeLabel: 'Inspect Technical Stack & Evidence',
     title: 'Evidence-Linked Technical Capabilities',
     speech:
-      'Rather than arbitrary percentage bars, each engineering, optimization, ML, and CAD capability here links directly to the verified repositories, case studies, manuscripts, or leadership records that demonstrate it.',
+      'Rather than arbitrary percentage bars, each engineering, optimization, ML, and CAD capability here links directly to the repositories, case studies, manuscripts, or leadership records that demonstrate it.',
   },
   {
     id: 'contact',
@@ -132,7 +132,7 @@ export const VIRTUAL_GUIDE_TOUR_STEPS: readonly VirtualGuideStep[] = [
     routeLabel: 'Open Contact Page',
     title: 'Direct Collaboration & CV',
     speech:
-      'Thank you for taking the tour! You can reach me directly at ibtarahman@gmail.com, download my verified PDF CV, connect on LinkedIn or GitHub, or compose a structured inquiry right here.',
+      'Thank you for taking the tour! You can reach me directly at ibtarahman@gmail.com, download my PDF or Word CV, connect on LinkedIn or GitHub, or compose a structured inquiry right here.',
   },
 ] as const;
 
@@ -205,9 +205,9 @@ export interface HeroPortrait25DParallax {
 }
 
 /**
- * Computes conservative 3D perspective tilt, normalized layer parallax shift,
+ * Computes subtle 3D perspective tilt, normalized layer parallax shift,
  * and cursor-following optical rim-light origin for the homepage hero portrait.
- * Returns static neutral values when reduced motion or touch-only mode is active.
+ * Returns static neutral values when reduced motion is active.
  */
 export function computeHeroPortrait25DParallax(
   normX: number,
@@ -233,6 +233,25 @@ export function computeHeroPortrait25DParallax(
     parallaxY: Number(clampedY.toFixed(3)),
     lightXPercent: Number((50 + clampedX * 38).toFixed(1)),
     lightYPercent: Number((45 + clampedY * 34).toFixed(1)),
+  };
+}
+
+/**
+ * Generates a continuous smooth figure-8 ambient 2.5D tilt wave so both
+ * desktop (at rest) and mobile visitors see unmistakable multi-layer depth parallax.
+ */
+export function computeAmbientHero25DWave(
+  phaseSeconds: number,
+  reducedMotion: boolean,
+): { normX: number; normY: number } {
+  if (reducedMotion || !Number.isFinite(phaseSeconds)) {
+    return { normX: 0, normY: 0 };
+  }
+  const normX = Math.sin(phaseSeconds * 1.15) * 0.44;
+  const normY = Math.cos(phaseSeconds * 0.85) * 0.34;
+  return {
+    normX: Number(normX.toFixed(4)),
+    normY: Number(normY.toFixed(4)),
   };
 }
 
@@ -427,7 +446,37 @@ export function splitNarrationIntoChunks(text: string): string[] {
 
   const tail = normalized.slice(start).trim();
   if (tail) chunks.push(tail);
-  return chunks.length > 0 ? chunks : [normalized];
+  const rawChunks = chunks.length > 0 ? chunks : [normalized];
+
+  // Subdivide extra-long (>240 char) single sentences at clause delimiters for mobile TTS engines
+  const safeChunks: string[] = [];
+  for (const chunk of rawChunks) {
+    if (chunk.length <= 240) {
+      safeChunks.push(chunk);
+      continue;
+    }
+    const mid = Math.floor(chunk.length / 2);
+    const clausePattern = /[,;—]\s+/g;
+    let bestSplit = -1;
+    let bestDist = Infinity;
+    let match: RegExpExecArray | null;
+    while ((match = clausePattern.exec(chunk)) !== null) {
+      const splitPos = match.index + match[0].length;
+      const dist = Math.abs(splitPos - mid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestSplit = splitPos;
+      }
+    }
+    if (bestSplit > 40 && bestSplit < chunk.length - 40) {
+      safeChunks.push(chunk.slice(0, bestSplit).trim());
+      safeChunks.push(chunk.slice(bestSplit).trim());
+    } else {
+      safeChunks.push(chunk);
+    }
+  }
+
+  return safeChunks;
 }
 
 export function getActiveGuideNarrationText(

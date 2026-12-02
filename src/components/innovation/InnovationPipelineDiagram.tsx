@@ -59,7 +59,7 @@ export function InnovationPipelineDiagram({
   counts,
 }: InnovationPipelineDiagramProps) {
   return (
-    <figure className="space-y-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset/80 dark:bg-[#060b16] p-4 sm:p-6">
+    <figure className="space-y-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset/80 dark:bg-[#151a24] p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-wood-subtle dark:border-slate-800/80 pb-3">
         <figcaption className="font-mono text-xs font-medium text-wood-ink dark:text-slate-200">
           Venture Maturity Pipeline · Ideas vs. Prototypes vs. Validation &amp; Launch
@@ -226,7 +226,7 @@ export function InnovationPipelineDiagram({
                 className={`min-h-[40px] sm:min-h-[34px] rounded-[8px] border px-3 py-1.5 sm:py-1 font-mono text-[11px] text-left sm:text-center transition-colors duration-150 sm:whitespace-nowrap sm:shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 ${
                   isSelected
                     ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-cyan-400/70 dark:bg-blue-600/20 dark:text-cyan-200'
-                    : 'border-wood-subtle bg-wood-surface text-wood-walnut hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#0b1222] dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white'
+                    : 'border-wood-subtle bg-wood-surface text-wood-walnut hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#11151f] dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white'
                 }`}
               >
                 {node.title} ({counts[node.stage]})

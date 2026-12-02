@@ -126,7 +126,7 @@ export function ProjectArchitectureDiagram({
         id={`${diagramUid}-panel`}
         role="tabpanel"
         aria-labelledby={`${diagramUid}-tab-${activeLayer.id}`}
-        className="rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset/80 dark:bg-[#050914] p-4 space-y-3"
+        className="rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset/80 dark:bg-[#090b10] p-4 space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-wood-subtle dark:border-slate-800/80 pb-2.5">
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
@@ -190,7 +190,7 @@ export function ProjectArchitectureDiagram({
     const isUiActive = activeLayer?.id === 'fm-ui';
 
     return (
-      <figure className="space-y-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#060b16] p-4 sm:p-6">
+      <figure className="space-y-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#151a24] p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-wood-subtle dark:border-slate-800/80 pb-3">
           <figcaption className="font-mono text-xs font-medium text-wood-ink dark:text-slate-200">
             FactoryMind · Pure TypeScript Engine &amp; React 19 Workbench Topology
@@ -223,7 +223,7 @@ export function ProjectArchitectureDiagram({
                   className={`min-h-[32px] rounded-[8px] border px-2.5 py-1 font-mono text-[11px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 ${
                     selected
                       ? 'border-blue-600/80 dark:border-cyan-400/70 bg-blue-50 dark:bg-blue-600/20 text-blue-900 dark:text-cyan-200'
-                      : 'border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#0b1222] text-wood-muted dark:text-slate-400 hover:text-wood-ink dark:hover:text-slate-200'
+                      : 'border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#11151f] text-wood-muted dark:text-slate-400 hover:text-wood-ink dark:hover:text-slate-200'
                   }`}
                 >
                   {layer.stage} · {layer.title.split(',')[0]?.split(' ')[0]}
@@ -421,7 +421,7 @@ export function ProjectArchitectureDiagram({
     const isSel = (id: string) => activeLayer?.id === id;
 
     return (
-      <figure className="space-y-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#060b16] p-4 sm:p-6">
+      <figure className="space-y-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#151a24] p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-wood-subtle dark:border-slate-800/80 pb-3">
           <figcaption className="font-mono text-xs font-medium text-wood-ink dark:text-slate-200">
             ForgeMind AI · Implemented Baselines vs. Experimental &amp; Proposed Tracks
@@ -454,7 +454,7 @@ export function ProjectArchitectureDiagram({
                   className={`min-h-[32px] rounded-[8px] border px-2.5 py-1 font-mono text-[11px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 ${
                     selected
                       ? 'border-blue-600/80 dark:border-cyan-400/70 bg-blue-50 dark:bg-blue-600/20 text-blue-900 dark:text-cyan-200'
-                      : 'border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#0b1222] text-wood-muted dark:text-slate-400 hover:text-wood-ink dark:hover:text-slate-200'
+                      : 'border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#11151f] text-wood-muted dark:text-slate-400 hover:text-wood-ink dark:hover:text-slate-200'
                   }`}
                 >
                   {layer.stage} · {layer.state}
@@ -660,7 +660,7 @@ export function ProjectArchitectureDiagram({
   const isTikaSel = (id: string) => activeLayer?.id === id;
 
   return (
-    <figure className="space-y-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#060b16] p-4 sm:p-6">
+    <figure className="space-y-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#151a24] p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-wood-subtle dark:border-slate-800/80 pb-3">
         <figcaption className="font-mono text-xs font-medium text-wood-ink dark:text-slate-200">
           TikaTrack · Offline-First Bilingual Clinical PWA &amp; Optional Cloud Architecture
@@ -693,7 +693,7 @@ export function ProjectArchitectureDiagram({
                 className={`min-h-[32px] rounded-[8px] border px-2.5 py-1 font-mono text-[11px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 ${
                   selected
                     ? 'border-teal-700/80 dark:border-emerald-400/70 bg-emerald-50 dark:bg-emerald-500/15 text-teal-900 dark:text-emerald-200'
-                    : 'border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#0b1222] text-wood-muted dark:text-slate-400 hover:text-wood-ink dark:hover:text-slate-200'
+                    : 'border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#11151f] text-wood-muted dark:text-slate-400 hover:text-wood-ink dark:hover:text-slate-200'
                 }`}
               >
                 {layer.stage} · {layer.state}

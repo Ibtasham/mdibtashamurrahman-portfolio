@@ -1,14 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { ChevronDown, Download, Eye, FileText, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { PROFILE } from '../../data/portfolio';
 import { useTheme } from '../../context/ThemeContext';
 import { mapSectionIdToNavRoute, useActiveSection } from '../../hooks/useActiveSection';
 import { DESIGN_TOKENS } from '../../styles/designSystem';
-import { LinkButton } from '../ui/Button';
+import { requestOpenCvModal, triggerAssetDownload } from '../../utils/cvDownload';
+import { CvActionBar } from '../ui/CvDownloadActions';
+import { requestOpenCommandPalette } from '../ui/PortfolioCommandPalette';
 
-const NAV_ITEMS = [
+const PRIMARY_ITEMS = [
+  { label: 'Home', to: '/' },
+  { label: 'Projects', to: '/projects' },
+  { label: 'Research', to: '/research' },
+  { label: 'Experience', to: '/experience' },
+  { label: 'Archive', to: '/archive' },
+  { label: 'Contact', to: '/contact' },
+];
+
+const MORE_ITEMS = [
+  { label: 'About & Academics', to: '/about' },
+  { label: 'Innovation', to: '/innovation' },
+  { label: 'Awards & Honors', to: '/awards' },
+  { label: 'Skills & Certificates', to: '/skills' },
+  { label: '3D Engineering Lab', to: '/studio' },
+];
+
+const ALL_ITEMS = [
+  { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
-  { label: '3D Lab', to: '/studio' },
   { label: 'Projects', to: '/projects' },
   { label: 'Research', to: '/research' },
   { label: 'Innovation', to: '/innovation' },
@@ -16,75 +36,93 @@ const NAV_ITEMS = [
   { label: 'Awards', to: '/awards' },
   { label: 'Archive', to: '/archive' },
   { label: 'Skills', to: '/skills' },
+  { label: '3D Lab', to: '/studio' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [cvMenuOpen, setCvMenuOpen] = useState(false);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const moreRef = useRef<HTMLDivElement>(null);
+  const cvMenuRef = useRef<HTMLDivElement>(null);
+
   const { pathname } = useLocation();
   const { theme, toggleTheme } = useTheme();
   const activeSectionId = useActiveSection(pathname === '/');
   const activeHomeRoute = mapSectionIdToNavRoute(activeSectionId);
 
-  const isContactActive =
-    pathname === '/contact' || (pathname === '/' && activeHomeRoute === '/contact');
-
   useEffect(() => {
     setMobileOpen(false);
+    setMoreOpen(false);
+    setCvMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!mobileOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        setMobileOpen(false);
-        window.requestAnimationFrame(() => {
-          mobileToggleRef.current?.focus();
-        });
+    const handleOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (moreRef.current && !moreRef.current.contains(target)) {
+        setMoreOpen(false);
+      }
+      if (cvMenuRef.current && !cvMenuRef.current.contains(target)) {
+        setCvMenuOpen(false);
       }
     };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMoreOpen(false);
+        setCvMenuOpen(false);
+        if (mobileOpen) {
+          e.preventDefault();
+          setMobileOpen(false);
+          window.requestAnimationFrame(() => {
+            mobileToggleRef.current?.focus();
+          });
+        }
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutside);
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [mobileOpen]);
 
+  const isMoreActive = MORE_ITEMS.some(
+    (item) => pathname === item.to || (pathname === '/' && activeHomeRoute === item.to),
+  );
+
   return (
-    <header className="sticky top-0 z-40 border-b border-wood-subtle/90 dark:border-slate-800/80 bg-wood-surface/92 dark:bg-[#050914]/92 backdrop-blur-md">
-      <div className={`${DESIGN_TOKENS.spacing.container} flex items-center justify-between gap-4 py-4`}>
+    <header className="sticky top-0 z-40 border-b border-wood-subtle dark:border-[#1e2533] bg-wood-surface/94 dark:bg-[#090b10]/92 backdrop-blur-md">
+      <div className={`${DESIGN_TOKENS.spacing.container} flex items-center justify-between gap-4 py-3.5`}>
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="font-display text-base font-semibold tracking-normal text-wood-ink dark:text-slate-50 transition-colors duration-150 hover:text-cyan-700 dark:hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 rounded-[6px] whitespace-nowrap shrink-0"
+          className="font-display text-[15px] sm:text-base font-semibold tracking-tight text-wood-ink dark:text-slate-50 transition-colors duration-150 hover:text-blue-700 dark:hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 rounded-[6px] whitespace-nowrap shrink-0"
         >
-          MD Ibtashamur Rahman
+          {PROFILE.name}
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-2.5 xl:gap-4">
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) => {
-              const active = isActive && activeHomeRoute === null;
-              return `relative py-1 text-[13px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 rounded-[4px] ${
-                active
-                  ? 'text-blue-700 dark:text-cyan-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-blue-600 dark:after:bg-cyan-400'
-                  : 'text-wood-muted dark:text-slate-300 hover:text-wood-ink dark:hover:text-white'
-              }`;
-            }}
-          >
-            Home
-          </NavLink>
-          {NAV_ITEMS.map((item) => {
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
+          {PRIMARY_ITEMS.map((item) => {
             const isSectionActive = pathname === '/' && activeHomeRoute === item.to;
             return (
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.to === '/'}
                 className={({ isActive }) => {
-                  const active = isActive || isSectionActive;
-                  return `relative py-1 text-[13px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 rounded-[4px] ${
+                  const active =
+                    item.to === '/'
+                      ? isActive && activeHomeRoute === null
+                      : isActive || isSectionActive;
+                  return `relative py-1 text-[13.5px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 rounded-[4px] ${
                     active
-                      ? 'text-blue-700 dark:text-cyan-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-blue-600 dark:after:bg-cyan-400'
+                      ? 'text-blue-700 dark:text-blue-400 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-blue-700 dark:after:bg-blue-400'
                       : 'text-wood-muted dark:text-slate-300 hover:text-wood-ink dark:hover:text-white'
                   }`;
                 }}
@@ -93,15 +131,136 @@ export function Navbar() {
               </NavLink>
             );
           })}
+
+          <div ref={moreRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setMoreOpen((prev) => !prev)}
+              aria-expanded={moreOpen}
+              aria-haspopup="menu"
+              className={`inline-flex items-center gap-1 py-1 text-[13.5px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 rounded-[4px] cursor-pointer ${
+                isMoreActive || moreOpen
+                  ? 'text-blue-700 dark:text-blue-400'
+                  : 'text-wood-muted dark:text-slate-300 hover:text-wood-ink dark:hover:text-white'
+              }`}
+            >
+              <span>More</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-150 ${moreOpen ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {moreOpen && (
+              <div
+                role="menu"
+                aria-label="More portfolio pages"
+                className="absolute left-0 top-full mt-2 w-56 rounded-[12px] border border-wood-default dark:border-[#242c3d] bg-wood-surface dark:bg-[#11151f] p-1.5 shadow-xl"
+              >
+                {MORE_ITEMS.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    role="menuitem"
+                    onClick={() => setMoreOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-center rounded-[8px] px-3 py-2 text-xs font-medium transition-colors ${
+                        isActive
+                          ? 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'
+                          : 'text-wood-walnut hover:bg-wood-hover hover:text-wood-ink dark:text-slate-300 dark:hover:bg-[#171c29] dark:hover:text-white'
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={requestOpenCommandPalette}
+            aria-label="Quick search portfolio (Command+K)"
+            title="Quick search (⌘K)"
+            className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-wood-default dark:border-[#242c3d] bg-wood-inset/65 dark:bg-[#11151f] px-2.5 text-xs font-medium text-wood-walnut dark:text-slate-300 transition-colors hover:border-blue-600/60 hover:text-wood-ink dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 cursor-pointer"
+          >
+            <Search className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden xl:inline font-mono text-[10.5px] text-wood-muted dark:text-slate-400">
+              ⌘K
+            </span>
+          </button>
+
+          <div ref={cvMenuRef} className="relative hidden sm:block">
+            <button
+              type="button"
+              onClick={() => setCvMenuOpen((prev) => !prev)}
+              aria-expanded={cvMenuOpen}
+              aria-haspopup="menu"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-blue-700/35 dark:border-blue-500/45 bg-blue-50/75 dark:bg-blue-500/10 px-3 text-xs font-semibold text-blue-800 dark:text-blue-200 transition-colors hover:border-blue-700/65 hover:bg-blue-100/80 dark:hover:border-blue-400 dark:hover:bg-blue-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <FileText className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+              <span>CV</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-150 ${cvMenuOpen ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {cvMenuOpen && (
+              <div
+                role="menu"
+                aria-label="Curriculum Vitae actions"
+                className="absolute right-0 top-full mt-2 w-60 rounded-[12px] border border-wood-default dark:border-[#242c3d] bg-wood-surface dark:bg-[#11151f] p-1.5 shadow-xl"
+              >
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setCvMenuOpen(false);
+                    requestOpenCvModal();
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-[8px] px-3 py-2 text-left text-xs font-medium text-wood-ink dark:text-slate-100 transition-colors hover:bg-wood-hover dark:hover:bg-[#171c29] cursor-pointer"
+                >
+                  <Eye className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                  <span>Preview &amp; Print CV</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setCvMenuOpen(false);
+                    void triggerAssetDownload(PROFILE.links.cvPdf, 'MD_Ibtashamur_Rahman_CV.pdf');
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-[8px] px-3 py-2 text-left text-xs font-medium text-wood-ink dark:text-slate-100 transition-colors hover:bg-wood-hover dark:hover:bg-[#171c29] cursor-pointer"
+                >
+                  <Download className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                  <span>Download CV (PDF)</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setCvMenuOpen(false);
+                    void triggerAssetDownload(PROFILE.links.cvDocx, 'MD_Ibtashamur_Rahman_CV.docx');
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-[8px] px-3 py-2 text-left text-xs font-medium text-wood-ink dark:text-slate-100 transition-colors hover:bg-wood-hover dark:hover:bg-[#171c29] cursor-pointer"
+                >
+                  <Download className="h-3.5 w-3.5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                  <span>Download CV (Word .docx)</span>
+                </button>
+              </div>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#0b1222] text-wood-walnut dark:text-slate-200 transition-colors duration-150 hover:border-blue-500/60 hover:text-blue-700 dark:hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-wood-default dark:border-[#242c3d] bg-wood-inset/65 dark:bg-[#11151f] text-wood-walnut dark:text-slate-200 transition-colors duration-150 hover:border-blue-600/60 hover:text-blue-700 dark:hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 cursor-pointer"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -110,21 +269,6 @@ export function Navbar() {
             )}
           </button>
 
-          <div className="hidden lg:block">
-            <LinkButton
-              to="/contact"
-              variant="primary"
-              size="sm"
-              className={
-                isContactActive
-                  ? 'ring-2 ring-cyan-500/70 dark:ring-cyan-400/70'
-                  : ''
-              }
-            >
-              Contact
-            </LinkButton>
-          </div>
-
           <button
             ref={mobileToggleRef}
             type="button"
@@ -132,7 +276,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#0b1222] text-wood-walnut dark:text-slate-200 transition-colors duration-150 hover:border-blue-500/50 hover:text-wood-ink dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 lg:hidden cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-wood-default dark:border-[#242c3d] bg-wood-inset/65 dark:bg-[#11151f] text-wood-walnut dark:text-slate-200 transition-colors duration-150 hover:border-blue-600/50 hover:text-wood-ink dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 lg:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -143,35 +287,22 @@ export function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-b border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] px-6 py-4 shadow-[0_20px_40px_-12px_rgba(28,20,13,0.18)] dark:shadow-[0_24px_48px_-12px_rgba(2,6,23,0.9)] lg:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain border-b border-wood-subtle dark:border-[#1e2533] bg-wood-surface dark:bg-[#0e121b] px-6 py-4 shadow-xl lg:hidden"
         >
           <div className="flex flex-col gap-1">
-            <NavLink
-              to="/"
-              end
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `flex min-h-[44px] items-center rounded-[10px] px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 ${
-                  isActive
-                    ? 'bg-blue-50 dark:bg-blue-600/15 text-blue-700 dark:text-cyan-300'
-                    : 'text-wood-walnut dark:text-slate-300 hover:bg-wood-hover dark:hover:bg-[#101a30] hover:text-wood-ink dark:hover:text-white'
-                }`
-              }
-            >
-              Home
-            </NavLink>
-            {NAV_ITEMS.map((item) => {
+            {ALL_ITEMS.map((item) => {
               const isSectionActive = pathname === '/' && activeHomeRoute === item.to;
               return (
                 <NavLink
                   key={item.to}
                   to={item.to}
+                  end={item.to === '/'}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
-                    `flex min-h-[44px] items-center rounded-[10px] px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 ${
+                    `flex min-h-[44px] items-center rounded-[10px] px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 ${
                       isActive || isSectionActive
-                        ? 'bg-blue-50 dark:bg-blue-600/15 text-blue-700 dark:text-cyan-300'
-                        : 'text-wood-walnut dark:text-slate-300 hover:bg-wood-hover dark:hover:bg-[#101a30] hover:text-wood-ink dark:hover:text-white'
+                        ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                        : 'text-wood-walnut dark:text-slate-300 hover:bg-wood-hover dark:hover:bg-[#171c29] hover:text-wood-ink dark:hover:text-white'
                     }`
                   }
                 >
@@ -179,15 +310,9 @@ export function Navbar() {
                 </NavLink>
               );
             })}
-            <LinkButton
-              to="/contact"
-              variant="primary"
-              size="md"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 w-full"
-            >
-              Contact
-            </LinkButton>
+            <div className="mt-3 border-t border-wood-subtle pt-3 dark:border-[#1e2533]">
+              <CvActionBar layout="grid" />
+            </div>
           </div>
         </nav>
       )}

@@ -53,7 +53,7 @@ export function LoadingState({ label = 'Loading view...' }: { label?: string }) 
         {[0, 1, 2].map((slot) => (
           <div
             key={slot}
-            className="h-44 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#0b1222] p-5 space-y-3"
+            className="h-44 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#11151f] p-5 space-y-3"
           >
             <div className="h-3 w-28 rounded-[6px] bg-wood-inset dark:bg-slate-800/80 animate-pulse motion-reduce:animate-none" />
             <div className="h-5 w-48 rounded-[6px] bg-wood-inset dark:bg-slate-800/80 animate-pulse motion-reduce:animate-none" />

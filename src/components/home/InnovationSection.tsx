@@ -128,16 +128,11 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
   return (
     <section
       id="innovation"
-      className={`relative border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#050914] ${
+      className={`relative border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#090b10] ${
         expanded ? 'py-10 sm:py-14' : DESIGN_TOKENS.spacing.sectionY
       }`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 ambient-section-light"
-      />
-
-      <div className={`relative ${DESIGN_TOKENS.spacing.container} space-y-12`}>
+      <div className={`relative ${DESIGN_TOKENS.spacing.container} space-y-8`}>
         {!expanded && (
           <SectionHeading
             index="04"
@@ -179,7 +174,7 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
           ].map((item) => (
             <div
               key={item.stage}
-              className="rounded-[12px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#0b1222] p-4 space-y-1"
+              className="rounded-[12px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#11151f] p-4 space-y-1"
             >
               <p className="font-mono text-[11px] text-wood-muted dark:text-slate-400">
                 {item.label}
@@ -202,7 +197,7 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
         />
 
         {/* Band 01 / Main Entries: 7-Point Innovation & Prototype Dossiers */}
-        <div className="space-y-6 border-t border-wood-subtle dark:border-slate-800/80 pt-10">
+        <div className="space-y-5 border-t border-wood-subtle dark:border-slate-800/80 pt-8">
           <div className="space-y-4">
             <div className="space-y-1">
               <p className="font-mono text-xs text-cyan-700 dark:text-cyan-400">
@@ -235,7 +230,7 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
                       className={`min-h-[40px] sm:min-h-[38px] rounded-[10px] border px-3 py-2 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap shrink-0 cursor-pointer ${
                         active
                           ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500/80 dark:bg-blue-600/20 dark:text-cyan-200'
-                          : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#0b1222] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                          : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#11151f] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
                       {tab.label} ({stageCounts[tab.id]})
@@ -259,7 +254,7 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Filter ideas, users, prototypes..."
-                    className="h-[38px] w-full rounded-[10px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#0b1222] pl-9 pr-3 text-xs text-wood-ink dark:text-slate-200 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 focus:border-blue-600 dark:focus:border-blue-500/70 focus:outline-none focus:ring-2 focus:ring-cyan-600/30 dark:focus:ring-cyan-400/40"
+                    className="h-[38px] w-full rounded-[10px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#11151f] pl-9 pr-3 text-xs text-wood-ink dark:text-slate-200 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 focus:border-blue-600 dark:focus:border-blue-500/70 focus:outline-none focus:ring-2 focus:ring-cyan-600/30 dark:focus:ring-cyan-400/40"
                   />
                 </div>
               )}
@@ -268,7 +263,7 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
 
           <div
             id="innovation-entries-panel"
-            className={`grid ${DESIGN_TOKENS.spacing.gridGap} lg:grid-cols-2`}
+            className={`grid ${DESIGN_TOKENS.spacing.gridGap} lg:grid-cols-2 items-stretch`}
           >
             {displayEntries.length > 0 ? (
               displayEntries.map((entry) => (
@@ -415,8 +410,8 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
           </div>
 
           {!expanded && (
-            <div className="space-y-12">
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-[12px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#0b1222] px-5 py-4">
+            <div className="space-y-8">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-[12px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#11151f] px-5 py-4">
                 <p className="text-xs text-wood-muted dark:text-slate-400">
                   Explore the interactive innovation timeline, 5-step problem-solving framework, competition records, team collaborations, and future startup hypotheses.
                 </p>
@@ -478,7 +473,7 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
                         className={`min-h-[40px] sm:min-h-[36px] rounded-[10px] border px-3 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 ${
                           active
                             ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500/80 dark:bg-blue-600/20 dark:text-cyan-200'
-                            : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#0b1222] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                            : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#11151f] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
                         }`}
                       >
                         {tab.label}
@@ -501,8 +496,8 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
                         aria-pressed={isActive}
                         className={`w-full rounded-[12px] border p-4 text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 ${
                           isActive
-                            ? 'border-blue-600/75 bg-blue-50 dark:border-blue-500/75 dark:bg-[#101a30]'
-                            : 'border-wood-subtle bg-wood-surface hover:border-wood-default dark:border-slate-800/80 dark:bg-[#0b1222] dark:hover:border-slate-700'
+                            ? 'border-blue-600/75 bg-blue-50 dark:border-blue-500/75 dark:bg-[#171c29]'
+                            : 'border-wood-subtle bg-wood-surface hover:border-wood-default dark:border-slate-800/80 dark:bg-[#11151f] dark:hover:border-slate-700'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
@@ -757,7 +752,7 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
               Team / Context: {activeDossier.teamContext}
             </p>
 
-            <div className="space-y-3 border-t border-wood-subtle dark:border-slate-800/80 pt-4">
+            <div className="divide-y divide-wood-subtle dark:divide-slate-800/80 border-y border-wood-subtle dark:border-slate-800/80">
               {[
                 { num: '1', label: 'Problem Identified', value: activeDossier.problemIdentified },
                 { num: '2', label: 'Target Users', value: activeDossier.targetUsers },
@@ -773,7 +768,7 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
               ].map((field) => (
                 <div
                   key={field.num}
-                  className="rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset/80 dark:bg-[#080e1c] p-3.5 space-y-1"
+                  className="py-3 space-y-1"
                 >
                   <p className="font-mono text-[11px] text-cyan-700 dark:text-cyan-400">
                     {field.num}. {field.label}
@@ -786,7 +781,7 @@ export function InnovationSection({ expanded = false }: InnovationSectionProps) 
             </div>
 
             {activeDossier.missingInfo && activeDossier.missingInfo.length > 0 && (
-              <div className="rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#060b16] p-3.5 space-y-1">
+              <div className="rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#151a24] p-3.5 space-y-1">
                 <p className="font-mono text-[11px] text-wood-muted dark:text-slate-400">
                   Records Ready for Manual Completion
                 </p>

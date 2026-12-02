@@ -1174,6 +1174,76 @@ export function projectNdcPointToViewport(
   };
 }
 
+export interface ScreenAnnotationPoint {
+  id: string;
+  x: number;
+  y: number;
+  visible: boolean;
+}
+
+export function resolveAnnotationCollisions<T extends ScreenAnnotationPoint>(
+  annotations: T[],
+  width: number,
+  height: number,
+): T[] {
+  if (annotations.length <= 1 || width <= 0 || height <= 0) {
+    return annotations;
+  }
+
+  const padX = Math.min(84, width * 0.14);
+  const padTop = Math.min(138, Math.max(92, height * 0.18));
+  const padBottom = Math.min(148, Math.max(96, height * 0.22));
+  const minW = 114;
+  const minH = 34;
+
+  const working = annotations.map((ann) => ({ ...ann }));
+  const visibleIndices = working
+    .map((ann, idx) => (ann.visible ? idx : -1))
+    .filter((idx) => idx >= 0);
+
+  for (let pass = 0; pass < 6; pass += 1) {
+    let moved = false;
+    for (let a = 0; a < visibleIndices.length; a += 1) {
+      for (let b = a + 1; b < visibleIndices.length; b += 1) {
+        const i = visibleIndices[a];
+        const j = visibleIndices[b];
+        const first = working[i];
+        const second = working[j];
+        const dx = second.x - first.x;
+        const dy = second.y - first.y;
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+
+        if (absX < minW && absY < minH) {
+          moved = true;
+          const overlapY = (minH - absY) * 0.56 + 2;
+          const dirY = dy === 0 ? (i < j ? 1 : -1) : Math.sign(dy);
+          first.y -= dirY * overlapY;
+          second.y += dirY * overlapY;
+
+          if (absX < minW * 0.72) {
+            const nudgeX = Math.min(18, (minW - absX) * 0.18);
+            const dirX = dx === 0 ? (i < j ? -1 : 1) : Math.sign(dx);
+            first.x -= dirX * nudgeX;
+            second.x += dirX * nudgeX;
+          }
+        }
+      }
+    }
+
+    for (const idx of visibleIndices) {
+      const item = working[idx];
+      item.x = Math.round(Math.max(padX, Math.min(width - padX, item.x)) * 10) / 10;
+      item.y =
+        Math.round(Math.max(padTop, Math.min(height - padBottom, item.y)) * 10) / 10;
+    }
+
+    if (!moved) break;
+  }
+
+  return working;
+}
+
 export function resolveStudioModelId(raw: string | null | undefined): StudioModelId {
   if (
     raw === 'forgemind-turbofan' ||

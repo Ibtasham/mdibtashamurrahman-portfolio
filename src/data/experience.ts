@@ -161,7 +161,30 @@ export const EXPERIENCES: ExperienceEntry[] = [
     missingInfo: ['Group name/number and certificate or verification record optional for completion.'],
   },
 
-  // Campus Ambassador / Lead / Director / Associate Roles (17 total: 10 Current, 7 Former)
+  // Campus Ambassador / Lead / Director / Associate Roles (18 total: 11 Current, 7 Former)
+  {
+    id: 'huawei-ca',
+    role: 'Official Campus Ambassador',
+    organization: 'Huawei Bangladesh',
+    organizationCode: 'HUAWEI',
+    category: 'ambassador',
+    subCategory: 'Organizations',
+    period: '2026 – Present',
+    isCurrent: true,
+    location: 'SUST, Sylhet · Hybrid',
+    responsibility:
+      'Represent Huawei Bangladesh student and ICT talent initiatives across Shahjalal University of Science and Technology (SUST), Department of Industrial and Production Engineering.',
+    actualContribution:
+      'Listed as Official Campus Ambassador for Huawei Bangladesh representing Shahjalal University of Science and Technology (Department of Industrial and Production Engineering).',
+    summary:
+      'Official Campus Ambassador for Huawei Bangladesh representing the Department of Industrial and Production Engineering at Shahjalal University of Science and Technology (SUST).',
+    highlights: [
+      'Listed on the official Huawei Bangladesh Campus Ambassador directory representing SUST IPE.',
+      'Connecting SUST engineering students with Huawei Bangladesh campus technology initiatives, learning tracks, and competitions.',
+    ],
+    evidenceUrl: 'https://huaweibd.com/campus/ambassadors.php?q=md+ibtashamur+&area=',
+    evidenceLabel: 'View Huawei Official Ambassador Profile',
+  },
   {
     id: 'linked-community-bd',
     role: 'Campus Lead',
@@ -196,7 +219,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
     responsibility:
       'Represent CaraLox across the Shahjalal University of Science and Technology (SUST) campus and coordinate student outreach initiatives.',
     actualContribution:
-      'Welcomed as official CaraLox Campus Ambassador representing SUST (verified welcome graphic on record).',
+      'Welcomed as official CaraLox Campus Ambassador representing SUST (welcome graphic on record).',
     summary:
       'Serving as Campus Ambassador for CaraLox at Shahjalal University of Science and Technology (SUST), connecting campus communities with brand and student outreach programs.',
     highlights: [
@@ -263,7 +286,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
     responsibility:
       'Mobilize SUST students into applied data and career-readiness programs (including P2E Passport to Earning / THE UNBOUND track) in coordination with Data Solution-360.',
     actualContribution:
-      'Created and helped build a student community of 200+ members for THE UNBOUND, a free learning course offered by Data Solution-360 (verified P2E Campus Lead graphic on record).',
+      'Created and helped build a student community of 200+ members for THE UNBOUND, a free learning course offered by Data Solution-360 (P2E Campus Lead graphic on record).',
     summary:
       'Representing Data Solution-360 on campus to connect students with applied skill development and data-focused learning programs.',
     highlights: [
@@ -333,7 +356,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
     responsibility:
       'Facilitate campus awareness around international higher-education pathways and advisory sessions offered by Macron Worldwide.',
     actualContribution:
-      'Serving as official SUST Campus Ambassador (verified ambassador poster on record) connecting interested students with study-abroad information.',
+      'Serving as official SUST Campus Ambassador (ambassador poster on record) connecting interested students with study-abroad information.',
     summary:
       'Supporting student outreach for Dhaka-based education consultancy Macron Worldwide on international higher-education pathways.',
     highlights: [
@@ -544,7 +567,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
     evidenceLabel: 'Watch Round-02 Bold Moments Video Submission',
   },
 
-  // Event Organization & Volunteering (4 total: 3 Event Organization, 1 Volunteering)
+  // Event Organization & Volunteering (6 total: 3 Event Organization, 3 Volunteering)
   {
     id: 'ev-ndc-alumni-2026',
     role: 'Organizer',
@@ -596,28 +619,77 @@ export const EXPERIENCES: ExperienceEntry[] = [
     responsibility:
       'Coordinate joint event logistics and reception staging across both district student associations at SUST.',
     actualContribution:
-      'Co-organized the joint Freshers’ Reception (2025–26 Session) / Noakhali Orientation held at SUST Auditorium on 23 August 2026 (stage group photograph verified in visual archive).',
+      'Co-organized the joint Freshers’ Reception (2025–26 Session) / Noakhali Orientation held at SUST Auditorium on 23 August 2026 (stage group photograph included in visual archive).',
     summary:
       'Former organizing role jointly coordinating the welcome reception for first-year students from Noakhali and Laxmipur districts at SUST.',
     highlights: ['Coordinated cross-association logistics and program execution.'],
   },
   {
+    id: 'vol-zrf-future-scientists',
+    role: 'Volunteer',
+    organization: 'Ziaur Rahman Foundation & PRAN — "ভবিষ্যৎ বিজ্ঞানীর খোঁজে" (In Search of Future Scientists)',
+    organizationCode: 'ZRF',
+    category: 'events_volunteering',
+    subCategory: 'Volunteering',
+    period: '14 Nov 2026',
+    isCurrent: false,
+    location: 'Central Auditorium, SUST, Sylhet · On-site',
+    responsibility:
+      'Support on-site event coordination, participant guidance, and auditorium logistics during the Ziaur Rahman Foundation & PRAN youth science program at SUST.',
+    actualContribution:
+      'Served as an on-site SUST volunteer wearing official volunteer credentials at "ভবিষ্যৎ বিজ্ঞানীর খোঁজে" (In Search of Future Scientists) at Central Auditorium, SUST on 14 November 2026.',
+    summary:
+      'Event volunteer supporting participant flow and program operations for the Ziaur Rahman Foundation & PRAN science program held at Central Auditorium, SUST.',
+    highlights: [
+      'Supported attendee guidance and auditorium coordination across the 10:00 AM – 4:00 PM program at Central Auditorium, SUST.',
+      'Photographically documented on-site beside the official "ভবিষ্যৎ বিজ্ঞানীর খোঁজে" standees.',
+    ],
+    evidenceUrl: '/assets/aistudio/FB_IMG_1794828431823_031f58c7.jpg',
+    evidenceLabel: 'View Ziaur Rahman Foundation Program Volunteer Photo',
+  },
+  {
+    id: 'vol-ieb-election',
+    role: 'Sector Volunteer',
+    organization: 'Institution of Engineers, Bangladesh (IEB) Election — Sylhet Centre & Habiganj Sub-Centre',
+    organizationCode: 'IEB',
+    category: 'events_volunteering',
+    subCategory: 'Volunteering',
+    period: '11 Nov 2026',
+    isCurrent: false,
+    location: 'Sylhet Centre · On-site (From SUST)',
+    responsibility:
+      'Serve as a Sector Volunteer from SUST supporting polling sector order, voter guidance, and booth-area coordination during the IEB Election 2026.',
+    actualContribution:
+      'Served across the 9:00 AM – 5:00 PM polling window as a Sector Volunteer from SUST with an official election ID badge at the IEB Sylhet Centre & Habiganj Sub-Centre venue on 11 November 2026.',
+    summary:
+      'Sector Volunteer representing SUST engineering students at the Institution of Engineers, Bangladesh (IEB) Election 2026 polling centre in Sylhet.',
+    highlights: [
+      'Supported sector-level venue coordination and voter movement from 9:00 AM to 5:00 PM during IEB Election 2026.',
+      'Documented wearing official SUST Sector Volunteer ID credentials beside the IEB Sylhet Centre election banner.',
+    ],
+    evidenceUrl: '/assets/aistudio/FB_IMG_1794828434950_efdd165a.jpg',
+    evidenceLabel: 'View IEB Election Sector Volunteer Photo',
+  },
+  {
     id: 'vol-init-3',
     role: 'Event Volunteer',
-    organization: 'iNIT 3.0 — Notre Dame Information Technology Club (Hosted at IUB)',
+    organization: 'iNIT 3.0 — Notre Dame Information Technology Club (Notre Dame College, Dhaka)',
     organizationCode: 'NDITC',
     category: 'events_volunteering',
     subCategory: 'Volunteering',
     period: 'Mar 2024',
     isCurrent: false,
-    location: 'Dhaka, Bangladesh',
+    location: 'Notre Dame College, Dhaka · On-site',
     responsibility:
-      'Assist on-site competition logistics and participant support during the inter-college technology festival hosted at Independent University, Bangladesh (IUB).',
+      'Assist on-site competition logistics and participant support during the iNIT 3.0 inter-college technology festival held at Notre Dame College, Dhaka (presented by IUB, conducted by NDITC).',
     actualContribution:
-      'Awarded a signed Certificate of Excellence (signed by NDITC Moderator Saikat Lawrence Rozario and Notre Dame College Principal Dr. Fr. Hemanto Pius Rozario, CSC) for volunteering service at iNIT 3.0.',
+      'Awarded a signed Certificate of Excellence (signed by NDITC Moderator Saikat Lawrence Rozario and Notre Dame College Principal Dr. Fr. Hemanto Pius Rozario, CSC) for volunteering service at iNIT 3.0 in Notre Dame College, Dhaka.',
     summary:
-      'Former volunteer assisting event management and coordination for the inter-college technology competition hosted at Independent University, Bangladesh.',
-    highlights: ['Awarded Certificate of Excellence for volunteering at iNIT 3.0.'],
+      'Former event volunteer assisting management and coordination for iNIT 3.0 (presented by IUB), conducted by Notre Dame Information Technology Club at Notre Dame College, Dhaka.',
+    highlights: [
+      'Supported on-site competition logistics and participant coordination at Notre Dame College, Dhaka.',
+      'Awarded Certificate of Excellence for volunteering service at iNIT 3.0.',
+    ],
     evidenceUrl: '/assets/aistudio/1789367702778_6063110f.jpeg',
     evidenceLabel: 'View Volunteer Certificate of Excellence',
     certificateId: 'cert-init-volunteer',

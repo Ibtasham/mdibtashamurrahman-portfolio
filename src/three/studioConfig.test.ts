@@ -10,6 +10,7 @@ import {
   MATERIAL_FINISH_ORDER,
   MATERIAL_FINISHES,
   projectNdcPointToViewport,
+  resolveAnnotationCollisions,
   resolveStudioModelId,
   resolveWalkthroughStep,
   STUDIO_MODEL_ORDER,
@@ -109,6 +110,30 @@ test('projectNdcPointToViewport clamps screen pins safely inside safe bounds', (
 
   const behindCam = projectNdcPointToViewport(0, 0, 1.5, 1000, 600);
   assert.equal(behindCam.visible, false);
+});
+
+test('resolveAnnotationCollisions separates overlapping 3D pins while leaving distant pins untouched', () => {
+  const resolved = resolveAnnotationCollisions(
+    [
+      { id: 'hpc', x: 520, y: 310, visible: true },
+      { id: 'hot', x: 530, y: 315, visible: true },
+      { id: 'fan', x: 240, y: 260, visible: true },
+      { id: 'hidden', x: 520, y: 310, visible: false },
+    ],
+    1000,
+    700,
+  );
+
+  const hpc = resolved[0]!;
+  const hot = resolved[1]!;
+  const fan = resolved[2]!;
+  const hidden = resolved[3]!;
+
+  assert.ok(Math.abs(hpc.y - hot.y) >= 32 || Math.abs(hpc.x - hot.x) >= 110);
+  assert.equal(fan.x, 240);
+  assert.equal(fan.y, 260);
+  assert.equal(hidden.visible, false);
+  assert.equal(hidden.x, 520);
 });
 
 test('computeModelNormalizeTransform scales custom CAD meshes and grounds minY at 0', () => {

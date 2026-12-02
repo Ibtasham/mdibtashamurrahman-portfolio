@@ -1,14 +1,14 @@
 export const DESIGN_TOKENS = {
   colors: {
-    canvas: '#050914',
-    canvasAlt: '#080e1c',
-    surface1: '#0b1222',
-    surface2: '#101a30',
-    surfaceInset: '#060b16',
-    borderSubtle: 'rgba(148, 163, 184, 0.14)',
-    borderAccent: 'rgba(59, 130, 246, 0.45)',
-    electricBlue: '#2563eb',
-    cyanHighlight: '#22d3ee',
+    canvas: '#090b10',
+    canvasAlt: '#0d1018',
+    surface1: '#11151f',
+    surface2: '#171c29',
+    surfaceInset: '#0c0f17',
+    borderSubtle: 'rgba(148, 163, 184, 0.12)',
+    borderAccent: 'rgba(59, 130, 246, 0.42)',
+    electricBlue: '#1d4ed8',
+    cyanHighlight: '#3b82f6',
   },
   typography: {
     heroDisplay:
@@ -32,10 +32,10 @@ export const DESIGN_TOKENS = {
     monoMicro: 'font-mono text-[11px] text-wood-muted dark:text-slate-400 tabular-nums',
   },
   spacing: {
-    container: 'mx-auto max-w-6xl px-6',
-    sectionY: 'py-16 sm:py-20',
-    sectionStack: 'space-y-10 sm:space-y-12',
-    gridGap: 'gap-5 sm:gap-6',
+    container: 'mx-auto max-w-6xl px-5 sm:px-6',
+    sectionY: 'py-12 sm:py-16',
+    sectionStack: 'space-y-8 sm:space-y-9',
+    gridGap: 'gap-4 sm:gap-5',
   },
   radii: {
     sm: 'rounded-[6px]',

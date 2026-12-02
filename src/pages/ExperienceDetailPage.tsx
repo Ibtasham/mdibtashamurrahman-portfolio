@@ -10,10 +10,13 @@ import {
   Expand,
   FileCheck2,
   FileClock,
+  Film,
   Images,
   MapPin,
+  Play,
 } from 'lucide-react';
 import { CERTIFICATES, EXPERIENCES, VISUAL_ARCHIVE } from '../data/portfolio';
+import { resolvePublicAssetUrl } from '../utils/virtualGuide';
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import { DESIGN_TOKENS } from '../styles/designSystem';
 import type { CertificateAttachment, VisualArchiveItem } from '../types/portfolio';
@@ -65,9 +68,14 @@ export function ExperienceDetailPage() {
     return getVisualArchiveForExperience(VISUAL_ARCHIVE, entry.id);
   }, [entry]);
 
+  const videoMedia = useMemo(
+    () => roleMedia.filter((item) => item.mediaType === 'video'),
+    [roleMedia],
+  );
+
   if (!entry) {
     return (
-      <section className={`bg-wood-canvas dark:bg-[#050914] ${DESIGN_TOKENS.spacing.sectionY}`}>
+      <section className={`bg-wood-canvas dark:bg-[#090b10] ${DESIGN_TOKENS.spacing.sectionY}`}>
         <div className={DESIGN_TOKENS.spacing.container}>
           <SurfaceCard className="mx-auto max-w-xl p-8 text-center space-y-4">
             <p className="font-mono text-xs text-cyan-700 dark:text-cyan-400">
@@ -93,7 +101,7 @@ export function ExperienceDetailPage() {
 
   return (
     <>
-      <div className="relative overflow-hidden border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#050914] bg-blueprint-grid py-12 sm:py-16">
+      <div className="relative overflow-hidden border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#090b10] bg-blueprint-grid py-12 sm:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 ambient-hero-light"
@@ -151,7 +159,7 @@ export function ExperienceDetailPage() {
       </div>
 
       <section
-        className={`border-b border-wood-subtle dark:border-slate-800/80 bg-wood-alt dark:bg-[#080e1c] ${DESIGN_TOKENS.spacing.sectionY}`}
+        className={`border-b border-wood-subtle dark:border-slate-800/80 bg-wood-alt dark:bg-[#0e121a] ${DESIGN_TOKENS.spacing.sectionY}`}
       >
         <div className={`${DESIGN_TOKENS.spacing.container} space-y-10`}>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -185,13 +193,52 @@ export function ExperienceDetailPage() {
                 </dl>
               </SurfaceCard>
 
+              {videoMedia.length > 0 &&
+                videoMedia.map((vid) => (
+                  <SurfaceCard
+                    key={`spotlight-${vid.id}`}
+                    variant="accent"
+                    className="overflow-hidden border-cyan-600/35 dark:border-cyan-400/35 p-5 sm:p-6 space-y-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-cyan-700 dark:text-cyan-300">
+                        <Film className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Featured Self-Produced Video Showcase</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setActiveMedia(vid)}
+                        className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[8px] border border-cyan-600/35 bg-cyan-50 px-2.5 py-1 text-xs font-medium text-cyan-800 transition-colors hover:bg-cyan-100 dark:border-cyan-400/40 dark:bg-cyan-500/15 dark:text-cyan-200 dark:hover:bg-cyan-500/25 cursor-pointer"
+                      >
+                        <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+                        <span>Theater Mode</span>
+                      </button>
+                    </div>
+                    <div className="overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-700/80 bg-slate-950">
+                      <video
+                        src={resolvePublicAssetUrl(vid.src)}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        aria-label={vid.alt}
+                        className="aspect-video w-full object-contain bg-slate-950"
+                      >
+                        Your browser does not support embedded video playback.
+                      </video>
+                    </div>
+                    <p className="text-xs leading-relaxed text-wood-walnut dark:text-slate-300">
+                      {vid.caption}
+                    </p>
+                  </SurfaceCard>
+                ))}
+
               <SurfaceCard className="p-6 space-y-4">
                 <div className="flex items-center justify-between border-b border-wood-subtle dark:border-slate-800/80 pb-3">
                   <h2 className="font-mono text-xs text-blue-700 dark:text-blue-400">
-                    Verified Responsibilities &amp; Scope
+                    Key Responsibilities &amp; Scope
                   </h2>
                   <span className={DESIGN_TOKENS.typography.monoMicro}>
-                    CV &amp; LinkedIn Verified
+                    Portfolio &amp; CV Record
                   </span>
                 </div>
                 <ul className="space-y-2.5">
@@ -224,8 +271,13 @@ export function ExperienceDetailPage() {
                         : 'neutral'
                     }
                   >
-                    {linkedCertificate?.status ??
-                      (entry.evidenceUrl ? 'Verified Attachment' : 'Pending Upload')}
+                    {linkedCertificate
+                      ? linkedCertificate.status === 'Verified Attachment'
+                        ? 'Certificate Attached'
+                        : 'Pending Upload'
+                      : entry.evidenceUrl
+                        ? 'Supporting Link Attached'
+                        : 'Pending Upload'}
                   </Badge>
                 </div>
 
@@ -287,7 +339,7 @@ export function ExperienceDetailPage() {
                   </a>
                 ) : (
                   <p className="text-xs leading-relaxed text-wood-muted dark:text-slate-400">
-                    No certificate or appointment scan has been published for this tenure yet. Verification details can be provided upon direct inquiry.
+                    No certificate or appointment scan has been published for this tenure yet. Supporting records can be shared upon direct inquiry.
                   </p>
                 )}
               </SurfaceCard>
@@ -314,7 +366,7 @@ export function ExperienceDetailPage() {
                         key={media.id}
                         type="button"
                         onClick={() => setActiveMedia(media)}
-                        className="group flex flex-col overflow-hidden rounded-[12px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] text-left transition-colors hover:border-blue-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
+                        className="group flex flex-col overflow-hidden rounded-[12px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] text-left transition-colors hover:border-blue-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
                       >
                         <div className="relative w-full border-b border-wood-subtle dark:border-slate-800">
                           <ArchiveMediaFrame
@@ -328,7 +380,7 @@ export function ExperienceDetailPage() {
                           />
                           <span
                             aria-hidden="true"
-                            className="absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-[7px] border border-wood-default/80 dark:border-slate-700/80 bg-wood-surface/90 dark:bg-[#050914]/90 text-wood-walnut dark:text-slate-200 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                            className="absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-[7px] border border-wood-default/80 dark:border-slate-700/80 bg-wood-surface/90 dark:bg-[#090b10]/90 text-wood-walnut dark:text-slate-200 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
                           >
                             <Expand className="h-3.5 w-3.5" />
                           </span>

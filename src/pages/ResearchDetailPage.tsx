@@ -70,8 +70,8 @@ export function ResearchDetailPage() {
   }
 
   return (
-    <article className="bg-wood-canvas dark:bg-[#050914]">
-      <header className="relative overflow-hidden border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#050914] bg-blueprint-grid py-12 sm:py-16">
+    <article className="bg-wood-canvas dark:bg-[#090b10]">
+      <header className="relative overflow-hidden border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#090b10] bg-blueprint-grid py-12 sm:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 ambient-hero-light"
@@ -110,7 +110,7 @@ export function ResearchDetailPage() {
               {study.methods.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-[6px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] px-2.5 py-1 font-mono text-[11px] text-wood-walnut dark:text-slate-300"
+                  className="rounded-[6px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] px-2.5 py-1 font-mono text-[11px] text-wood-walnut dark:text-slate-300"
                 >
                   {tag}
                 </span>
@@ -142,7 +142,7 @@ export function ResearchDetailPage() {
                 type="button"
                 onClick={() => setShowBibtex((prev) => !prev)}
                 aria-expanded={showBibtex}
-                className="inline-flex min-h-[38px] items-center gap-2 rounded-[10px] border border-wood-default dark:border-slate-700/80 bg-wood-surface dark:bg-[#0b1222] px-3.5 py-2 text-xs font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-500/60 hover:bg-wood-hover hover:text-blue-700 dark:hover:text-white cursor-pointer"
+                className="inline-flex min-h-[38px] items-center gap-2 rounded-[10px] border border-wood-default dark:border-slate-700/80 bg-wood-surface dark:bg-[#11151f] px-3.5 py-2 text-xs font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-500/60 hover:bg-wood-hover hover:text-blue-700 dark:hover:text-white cursor-pointer"
               >
                 <FileCode2 className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
                 <span>{showBibtex ? 'Hide BibTeX Reference' : 'Unpublished BibTeX'}</span>
@@ -152,7 +152,7 @@ export function ResearchDetailPage() {
                 href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(
                   `Research Inquiry: ${study.title}`,
                 )}`}
-                className="inline-flex min-h-[38px] items-center gap-2 rounded-[10px] border border-wood-default dark:border-slate-700/80 bg-wood-surface dark:bg-[#0b1222] px-4 py-2 text-xs font-semibold text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-500/60 hover:bg-wood-hover hover:text-blue-700 dark:hover:text-white"
+                className="inline-flex min-h-[38px] items-center gap-2 rounded-[10px] border border-wood-default dark:border-slate-700/80 bg-wood-surface dark:bg-[#11151f] px-4 py-2 text-xs font-semibold text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-500/60 hover:bg-wood-hover hover:text-blue-700 dark:hover:text-white"
               >
                 <span>Research Inquiry</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -185,7 +185,7 @@ export function ResearchDetailPage() {
                     )}
                   </button>
                 </div>
-                <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#050914] p-3 font-mono text-[11px] leading-relaxed text-wood-walnut dark:text-slate-300">
+                <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#090b10] p-3 font-mono text-[11px] leading-relaxed text-wood-walnut dark:text-slate-300">
                   {buildManuscriptBibTeX(study, PROFILE.name)}
                 </pre>
               </SurfaceCard>
@@ -197,7 +197,7 @@ export function ResearchDetailPage() {
       <div className={`${DESIGN_TOKENS.spacing.container} divide-y divide-wood-subtle dark:divide-slate-800/80`}>
         {/* Academic Integrity & Confidentiality Note */}
         <section className="py-6">
-          <div className="flex items-start gap-2.5 rounded-[12px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] px-4 py-3 text-xs text-wood-muted dark:text-slate-400">
+          <div className="flex items-start gap-2.5 rounded-[12px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] px-4 py-3 text-xs text-wood-muted dark:text-slate-400">
             <ShieldCheck
               className="mt-0.5 h-4 w-4 shrink-0 text-cyan-700 dark:text-cyan-400"
               aria-hidden="true"

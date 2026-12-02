@@ -63,9 +63,7 @@ export function PortfolioVirtualGuide() {
 
   const isOnHome = isGuideHomePath(location.pathname);
 
-  const [mode, setMode] = useState<GuideMode>(() =>
-    isGuideHomePath(location.pathname) || hasSeenVirtualGuide() ? 'minimized' : 'intro',
-  );
+  const [mode, setMode] = useState<GuideMode>('minimized');
   const [hasCollapsedInSession, setHasCollapsedInSession] = useState(false);
   const [resumeTarget, setResumeTarget] = useState<'intro' | 'tour'>('intro');
   const [stepIndex, setStepIndex] = useState(0);
@@ -90,10 +88,12 @@ export function PortfolioVirtualGuide() {
   selectedVoiceUriRef.current = selectedVoiceUri;
 
   const userMutedRef = useRef(false);
+  const userActivatedVoiceRef = useRef(false);
   const utteranceIdRef = useRef(0);
   const activeUtterancesRef = useRef<Set<SpeechSynthesisUtterance>>(new Set());
   const chromeRetryTimerRef = useRef<number | null>(null);
   const watchdogTimerRef = useRef<number | null>(null);
+  const keepAliveIntervalRef = useRef<number | null>(null);
   const lastSpokenSyncKeyRef = useRef<string | null>(null);
   const launcherBtnRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
@@ -103,9 +103,23 @@ export function PortfolioVirtualGuide() {
   const safeStepIndex = clampGuideStepIndex(stepIndex);
   const currentStep = VIRTUAL_GUIDE_TOUR_STEPS[safeStepIndex];
   const portraitAssetSrc = resolvePublicAssetUrl(GUIDE_PORTRAIT_ASSET);
-  const [isPortraitReady, setIsPortraitReady] = useState<boolean>(() =>
-    isPortraitPreloaded(portraitAssetSrc),
-  );
+  const isPortraitReadyRef = isPortraitPreloaded(portraitAssetSrc);
+  const [isPortraitReady, setIsPortraitReady] = useState<boolean>(() => isPortraitReadyRef);
+
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    const isOpen = mode !== 'minimized';
+    document.documentElement.dataset.guideOpen = isOpen ? 'true' : 'false';
+    window.dispatchEvent(
+      new CustomEvent('portfolio-virtual-guide:state', { detail: { open: isOpen } }),
+    );
+    return () => {
+      document.documentElement.dataset.guideOpen = 'false';
+      window.dispatchEvent(
+        new CustomEvent('portfolio-virtual-guide:state', { detail: { open: false } }),
+      );
+    };
+  }, [mode]);
 
   useEffect(() => {
     if (isPortraitReady) return;
@@ -146,6 +160,10 @@ export function PortfolioVirtualGuide() {
     if (watchdogTimerRef.current !== null) {
       window.clearTimeout(watchdogTimerRef.current);
       watchdogTimerRef.current = null;
+    }
+    if (keepAliveIntervalRef.current !== null) {
+      window.clearInterval(keepAliveIntervalRef.current);
+      keepAliveIntervalRef.current = null;
     }
   }, []);
 
@@ -286,9 +304,13 @@ export function PortfolioVirtualGuide() {
             }
 
             setIsSpeaking(false);
-            setVoiceNotice(
-              'No sound detected — turn up media volume, disable Silent Mode, or choose System Default and tap Replay.',
-            );
+            if (prioritizedVoicesRef.current.length > 0) {
+              setVoiceNotice(
+                'No sound detected — turn up media volume, disable Silent Mode, or choose System Default and tap Replay.',
+              );
+            } else {
+              setVoiceNotice(null);
+            }
           };
 
           utterance.onstart = () => {
@@ -297,6 +319,21 @@ export function PortfolioVirtualGuide() {
             clearSpeechTimers();
             setVoiceNotice(null);
             setIsSpeaking(true);
+            // Guard against desktop Chromium pausing long utterances after ~14s
+            keepAliveIntervalRef.current = window.setInterval(() => {
+              if (utteranceIdRef.current !== myUtteranceId || chunkSettled) {
+                clearSpeechTimers();
+                return;
+              }
+              try {
+                if (synth.speaking && !synth.paused) {
+                  synth.pause();
+                  synth.resume();
+                }
+              } catch {
+                // Ignore unsupported pause/resume engines cleanly
+              }
+            }, 9500);
           };
 
           utterance.onend = () => {
@@ -384,14 +421,13 @@ export function PortfolioVirtualGuide() {
         const available = synth.getVoices();
         if (available.length === 0) return;
         setVoices(available);
+        // Never overwrite or trigger state churn after voice playback has already started
+        if (userActivatedVoiceRef.current || synth.speaking || synth.pending) {
+          return;
+        }
         const currentOrSaved = selectedVoiceUriRef.current || getSessionSelectedVoiceUri();
         const resolved = selectPreferredVoiceUri(available, currentOrSaved);
-        if (
-          resolved &&
-          resolved !== selectedVoiceUriRef.current &&
-          !synth.speaking &&
-          !synth.pending
-        ) {
+        if (resolved && resolved !== selectedVoiceUriRef.current) {
           setSelectedVoiceUri(resolved);
           setSessionSelectedVoiceUri(resolved);
         }
@@ -432,7 +468,7 @@ export function PortfolioVirtualGuide() {
       return;
     }
 
-    const syncKey = `${mode}:${currentStep.id}:${selectedVoiceUri}:${narrationTriggerNonce}`;
+    const syncKey = `${mode}:${currentStep.id}:${narrationTriggerNonce}`;
     if (lastSpokenSyncKeyRef.current === syncKey) {
       return;
     }
@@ -443,7 +479,6 @@ export function PortfolioVirtualGuide() {
     currentStep.id,
     mode,
     narrationTriggerNonce,
-    selectedVoiceUri,
     speakText,
     stopSpeech,
     voiceEnabled,
@@ -554,12 +589,13 @@ export function PortfolioVirtualGuide() {
     setMode('tour');
 
     if (shouldSpeak && speechSupported && firstStep) {
+      userActivatedVoiceRef.current = true;
       primeBrowserAudioOutput();
       if (!voiceEnabled) {
         setVoiceEnabled(true);
       }
       speakText(firstStep.speech, {
-        syncKey: `tour:${firstStep.id}:${selectedVoiceUri}:${nextNonce}`,
+        syncKey: `tour:${firstStep.id}:${nextNonce}`,
       });
     } else {
       stopSpeech();
@@ -575,7 +611,6 @@ export function PortfolioVirtualGuide() {
     location.pathname,
     narrationTriggerNonce,
     navigate,
-    selectedVoiceUri,
     speakText,
     speechSupported,
     stopSpeech,
@@ -595,12 +630,13 @@ export function PortfolioVirtualGuide() {
     setMode('tour');
 
     if (shouldSpeak && speechSupported && firstStep) {
+      userActivatedVoiceRef.current = true;
       primeBrowserAudioOutput();
       if (!voiceEnabled) {
         setVoiceEnabled(true);
       }
       speakText(firstStep.speech, {
-        syncKey: `tour:${firstStep.id}:${selectedVoiceUri}:${nextNonce}`,
+        syncKey: `tour:${firstStep.id}:${nextNonce}`,
       });
     } else {
       stopSpeech();
@@ -656,12 +692,13 @@ export function PortfolioVirtualGuide() {
     setStepIndex(clamped);
     setScrollTriggerNonce((n) => n + 1);
     if (shouldSpeak && speechSupported && nextStep) {
+      userActivatedVoiceRef.current = true;
       primeBrowserAudioOutput();
       if (!voiceEnabled) {
         setVoiceEnabled(true);
       }
       speakText(nextStep.speech, {
-        syncKey: `tour:${nextStep.id}:${selectedVoiceUri}:${narrationTriggerNonce}`,
+        syncKey: `tour:${nextStep.id}:${narrationTriggerNonce}`,
       });
     } else {
       stopSpeech();
@@ -679,12 +716,13 @@ export function PortfolioVirtualGuide() {
     setStepIndex(nextIdx);
     setScrollTriggerNonce((n) => n + 1);
     if (shouldSpeak && speechSupported && nextStep) {
+      userActivatedVoiceRef.current = true;
       primeBrowserAudioOutput();
       if (!voiceEnabled) {
         setVoiceEnabled(true);
       }
       speakText(nextStep.speech, {
-        syncKey: `tour:${nextStep.id}:${selectedVoiceUri}:${narrationTriggerNonce}`,
+        syncKey: `tour:${nextStep.id}:${narrationTriggerNonce}`,
       });
     } else {
       stopSpeech();
@@ -698,12 +736,13 @@ export function PortfolioVirtualGuide() {
     setStepIndex(prevIdx);
     setScrollTriggerNonce((n) => n + 1);
     if (shouldSpeak && speechSupported && prevStep) {
+      userActivatedVoiceRef.current = true;
       primeBrowserAudioOutput();
       if (!voiceEnabled) {
         setVoiceEnabled(true);
       }
       speakText(prevStep.speech, {
-        syncKey: `tour:${prevStep.id}:${selectedVoiceUri}:${narrationTriggerNonce}`,
+        syncKey: `tour:${prevStep.id}:${narrationTriggerNonce}`,
       });
     } else {
       stopSpeech();
@@ -721,6 +760,7 @@ export function PortfolioVirtualGuide() {
     }
     setMode(targetMode);
     if (shouldSpeak && speechSupported) {
+      userActivatedVoiceRef.current = true;
       primeBrowserAudioOutput();
       if (!voiceEnabled) {
         setVoiceEnabled(true);
@@ -728,7 +768,7 @@ export function PortfolioVirtualGuide() {
       const targetText =
         targetMode === 'intro' ? GUIDE_INTRO_MESSAGE : currentStep.speech;
       speakText(targetText, {
-        syncKey: `${targetMode}:${currentStep.id}:${selectedVoiceUri}:${narrationTriggerNonce}`,
+        syncKey: `${targetMode}:${currentStep.id}:${narrationTriggerNonce}`,
       });
     }
     window.requestAnimationFrame(() => {
@@ -741,7 +781,6 @@ export function PortfolioVirtualGuide() {
     narrationTriggerNonce,
     navigate,
     resumeTarget,
-    selectedVoiceUri,
     speakText,
     speechSupported,
     voiceEnabled,
@@ -752,6 +791,7 @@ export function PortfolioVirtualGuide() {
       const detail = (event as CustomEvent<OpenVirtualGuideDetail>).detail;
       // Clicking "Talk to Me" / "Start Virtual Tour" always indicates intent to hear the guide
       userMutedRef.current = false;
+      userActivatedVoiceRef.current = true;
       if (detail?.mode === 'tour') {
         handleStartTour();
         return;
@@ -765,7 +805,7 @@ export function PortfolioVirtualGuide() {
             setVoiceEnabled(true);
           }
           speakText(GUIDE_INTRO_MESSAGE, {
-            syncKey: `intro:${currentStep.id}:${selectedVoiceUri}:${narrationTriggerNonce}`,
+            syncKey: `intro:${currentStep.id}:${narrationTriggerNonce}`,
           });
         }
         window.requestAnimationFrame(() => {
@@ -785,7 +825,6 @@ export function PortfolioVirtualGuide() {
     handleReopenGuide,
     handleStartTour,
     narrationTriggerNonce,
-    selectedVoiceUri,
     speakText,
     speechSupported,
     voiceEnabled,
@@ -800,6 +839,7 @@ export function PortfolioVirtualGuide() {
       stopSpeech();
     } else {
       userMutedRef.current = false;
+      userActivatedVoiceRef.current = true;
       const nextNonce = narrationTriggerNonce + 1;
       primeBrowserAudioOutput();
       setVoiceEnabled(true);
@@ -807,7 +847,7 @@ export function PortfolioVirtualGuide() {
       setNarrationTriggerNonce(nextNonce);
       if (activeNarrationText) {
         speakText(activeNarrationText, {
-          syncKey: `${mode}:${currentStep.id}:${selectedVoiceUri}:${nextNonce}`,
+          syncKey: `${mode}:${currentStep.id}:${nextNonce}`,
         });
       }
     }
@@ -816,6 +856,7 @@ export function PortfolioVirtualGuide() {
   const handleReplaySpeech = () => {
     if (!speechSupported) return;
     userMutedRef.current = false;
+    userActivatedVoiceRef.current = true;
     const nextNonce = narrationTriggerNonce + 1;
     primeBrowserAudioOutput();
     if (!voiceEnabled) {
@@ -825,13 +866,14 @@ export function PortfolioVirtualGuide() {
     setNarrationTriggerNonce(nextNonce);
     if (activeNarrationText) {
       speakText(activeNarrationText, {
-        syncKey: `${mode}:${currentStep.id}:${selectedVoiceUri}:${nextNonce}`,
+        syncKey: `${mode}:${currentStep.id}:${nextNonce}`,
       });
     }
   };
 
   const handleVoiceChange = (nextUri: string) => {
     userMutedRef.current = false;
+    userActivatedVoiceRef.current = true;
     primeBrowserAudioOutput();
     setSelectedVoiceUri(nextUri);
     setSessionSelectedVoiceUri(nextUri);
@@ -842,7 +884,7 @@ export function PortfolioVirtualGuide() {
     if (activeNarrationText) {
       speakText(activeNarrationText, {
         voiceUriOverride: nextUri,
-        syncKey: `${mode}:${currentStep.id}:${nextUri}:${narrationTriggerNonce}`,
+        syncKey: `${mode}:${currentStep.id}:${narrationTriggerNonce}`,
       });
     }
   };
@@ -920,9 +962,9 @@ export function PortfolioVirtualGuide() {
                       ? `Open interactive virtual guide, resume section ${currentStep.indexLabel} of ${VIRTUAL_GUIDE_TOUR_STEPS.length}`
                       : 'Open interactive virtual guide'
                   }
-                  className="group relative flex h-[50px] w-[50px] sm:h-[58px] sm:w-[58px] items-center justify-center rounded-[15px] border border-wood-default/95 bg-wood-surface/95 p-1 shadow-[0_14px_30px_-8px_rgba(44,30,15,0.28)] backdrop-blur-md transition-colors duration-200 hover:border-blue-500/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:border-cyan-400/45 dark:bg-[#0b1222]/95 dark:shadow-[0_18px_36px_-8px_rgba(2,6,23,0.92)] dark:hover:border-cyan-300 dark:focus-visible:ring-cyan-400 cursor-pointer"
+                  className="group relative flex h-[50px] w-[50px] sm:h-[58px] sm:w-[58px] items-center justify-center rounded-[15px] border border-wood-default/95 bg-wood-surface/95 p-1 shadow-[0_14px_30px_-8px_rgba(44,30,15,0.28)] backdrop-blur-md transition-colors duration-200 hover:border-blue-500/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:border-cyan-400/45 dark:bg-[#11151f]/95 dark:shadow-[0_18px_36px_-8px_rgba(2,6,23,0.92)] dark:hover:border-cyan-300 dark:focus-visible:ring-cyan-400 cursor-pointer"
                 >
-                  <span className="relative h-full w-full overflow-hidden rounded-[11px] border border-wood-default/75 bg-wood-inset dark:border-slate-600/80 dark:bg-[#0b1222]">
+                  <span className="relative h-full w-full overflow-hidden rounded-[11px] border border-wood-default/75 bg-wood-inset dark:border-slate-600/80 dark:bg-[#11151f]">
                     <img
                       src={portraitAssetSrc}
                       alt="Ibtashamur Rahman"
@@ -934,15 +976,14 @@ export function PortfolioVirtualGuide() {
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover object-top"
                     />
-                  </span>
-
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-1.5 -top-1.5 inline-flex h-5 items-center justify-center rounded-full border border-wood-surface bg-[#2563eb] px-1.5 font-mono text-[9.5px] font-bold tracking-tight text-white shadow-sm dark:border-[#050914] dark:bg-cyan-500 dark:text-slate-950"
-                  >
-                    {resumeTarget === 'tour'
-                      ? `${safeStepIndex + 1}/${VIRTUAL_GUIDE_TOUR_STEPS.length}`
-                      : 'Guide'}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 bg-[#1d4ed8]/90 dark:bg-[#090b10]/90 py-[1.5px] text-center font-mono text-[8.5px] font-semibold tracking-tight text-white"
+                    >
+                      {resumeTarget === 'tour'
+                        ? `${safeStepIndex + 1}/${VIRTUAL_GUIDE_TOUR_STEPS.length}`
+                        : 'Guide'}
+                    </span>
                   </span>
                 </button>
               </div>
@@ -954,13 +995,15 @@ export function PortfolioVirtualGuide() {
             ref={panelRef}
             tabIndex={-1}
             data-virtual-guide="true"
+            data-voice-enabled={voiceEnabled ? 'true' : 'false'}
+            data-speaking={voiceEnabled && isSpeaking ? 'true' : 'false'}
             aria-label="Interactive Portfolio Virtual Guide"
             onKeyDown={handlePanelKeyDown}
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-            className="fixed left-3 right-3 bottom-3 sm:right-auto sm:left-6 sm:bottom-5 z-[45] sm:w-[492px] max-h-[min(66dvh,480px)] sm:max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-[16px] border border-wood-default/95 bg-wood-surface/95 p-2.5 sm:p-4 text-wood-ink shadow-[0_24px_56px_-16px_rgba(44,30,15,0.28)] backdrop-blur-xl focus:outline-none dark:border-slate-700/90 dark:bg-[#0b1222]/95 dark:text-slate-100 dark:shadow-[0_28px_64px_-16px_rgba(2,6,23,0.92)]"
+            className="fixed left-3 right-3 bottom-3 sm:right-auto sm:left-6 sm:bottom-5 z-[45] sm:w-[492px] max-h-[min(66dvh,480px)] sm:max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-[16px] border border-wood-default/95 bg-wood-surface/95 p-2.5 sm:p-4 text-wood-ink shadow-[0_24px_56px_-16px_rgba(44,30,15,0.28)] backdrop-blur-xl focus:outline-none dark:border-slate-700/90 dark:bg-[#11151f]/95 dark:text-slate-100 dark:shadow-[0_28px_64px_-16px_rgba(2,6,23,0.92)]"
           >
             {/* Top utility header */}
             <div className="mb-2 sm:mb-2.5 flex items-center justify-between gap-2 border-b border-wood-subtle/90 pb-2 dark:border-slate-800/90">
@@ -974,6 +1017,14 @@ export function PortfolioVirtualGuide() {
                     ? 'Virtual Guide'
                     : `Tour · ${currentStep.indexLabel} / 0${VIRTUAL_GUIDE_TOUR_STEPS.length}`}
                 </span>
+                {voiceEnabled && isSpeaking && (
+                  <span
+                    aria-live="off"
+                    className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] font-medium text-blue-700 dark:text-blue-300"
+                  >
+                    <span>Voice active</span>
+                  </span>
+                )}
               </div>
 
               <div className="flex items-center gap-1 shrink-0">
@@ -982,13 +1033,13 @@ export function PortfolioVirtualGuide() {
                     <button
                       type="button"
                       onClick={handleToggleVoice}
-                      aria-pressed={!voiceEnabled}
-                      aria-label={voiceEnabled ? 'Mute voice narration' : 'Unmute voice narration'}
-                      title={voiceEnabled ? 'Mute voice narration' : 'Unmute voice narration'}
+                      aria-pressed={voiceEnabled}
+                      aria-label={voiceEnabled ? 'Mute voice narration' : 'Enable voice narration'}
+                      title={voiceEnabled ? 'Mute voice narration' : 'Enable voice narration'}
                       className={`inline-flex min-h-[38px] sm:min-h-[34px] items-center gap-1 rounded-[8px] border px-2 text-[11px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 ${
                         voiceEnabled
                           ? 'border-blue-600/40 bg-blue-50 text-blue-800 dark:border-cyan-400/40 dark:bg-cyan-950/50 dark:text-cyan-200'
-                          : 'border-wood-default bg-wood-inset text-wood-walnut hover:border-wood-ink/40 dark:border-slate-700 dark:bg-[#101a30] dark:text-slate-300 dark:hover:border-slate-500'
+                          : 'border-wood-default bg-wood-inset text-wood-walnut hover:border-blue-500/50 hover:text-blue-700 dark:border-slate-700 dark:bg-[#171c29] dark:text-slate-200 dark:hover:border-cyan-400/50'
                       }`}
                     >
                       {voiceEnabled ? (
@@ -996,7 +1047,7 @@ export function PortfolioVirtualGuide() {
                       ) : (
                         <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
                       )}
-                      <span>{voiceEnabled ? 'Mute' : 'Unmute'}</span>
+                      <span>{voiceEnabled ? 'Voice On' : 'Voice Off'}</span>
                     </button>
 
                     <button
@@ -1004,7 +1055,7 @@ export function PortfolioVirtualGuide() {
                       onClick={handleReplaySpeech}
                       aria-label="Replay narration"
                       title="Replay narration"
-                      className="inline-flex min-h-[38px] sm:min-h-[34px] items-center justify-center gap-1 rounded-[8px] border border-wood-default bg-wood-inset px-2.5 sm:px-2 text-[11px] font-medium text-wood-walnut transition-colors hover:border-blue-500/60 hover:text-blue-700 dark:border-slate-700 dark:bg-[#101a30] dark:text-slate-300 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
+                      className="inline-flex min-h-[38px] sm:min-h-[34px] items-center justify-center gap-1 rounded-[8px] border border-wood-default bg-wood-inset px-2.5 sm:px-2 text-[11px] font-medium text-wood-walnut transition-colors hover:border-blue-500/60 hover:text-blue-700 dark:border-slate-700 dark:bg-[#171c29] dark:text-slate-300 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span className="hidden sm:inline">Replay</span>
@@ -1017,7 +1068,7 @@ export function PortfolioVirtualGuide() {
                   onClick={handleMinimize}
                   aria-label="Collapse virtual guide to floating portrait button"
                   title="Collapse"
-                  className="inline-flex min-h-[38px] min-w-[38px] sm:min-h-[34px] sm:min-w-[34px] items-center justify-center rounded-[8px] border border-transparent text-wood-muted hover:border-wood-default hover:bg-wood-hover hover:text-wood-ink dark:text-slate-400 dark:hover:border-slate-700 dark:hover:bg-[#101a30] dark:hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
+                  className="inline-flex min-h-[38px] min-w-[38px] sm:min-h-[34px] sm:min-w-[34px] items-center justify-center rounded-[8px] border border-transparent text-wood-muted hover:border-wood-default hover:bg-wood-hover hover:text-wood-ink dark:text-slate-400 dark:hover:border-slate-700 dark:hover:bg-[#171c29] dark:hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -1032,7 +1083,7 @@ export function PortfolioVirtualGuide() {
               >
                 <div
                   style={{ width: `${progressPercent}%` }}
-                  className={`h-full rounded-full bg-gradient-to-r from-blue-600 to-cyan-400 ${
+                  className={`h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400 ${
                     prefersReducedMotion ? '' : 'transition-[width] duration-300 ease-out'
                   }`}
                 />
@@ -1072,7 +1123,7 @@ export function PortfolioVirtualGuide() {
 
                       <div
                         aria-live="polite"
-                        className="max-h-[96px] sm:max-h-none overflow-y-auto rounded-[12px] border border-wood-subtle/90 bg-wood-inset/80 p-2 sm:p-3 text-xs sm:text-[13px] leading-relaxed text-wood-walnut dark:border-slate-800 dark:bg-[#070d1b] dark:text-slate-200"
+                        className="max-h-[96px] sm:max-h-none overflow-y-auto rounded-[12px] border border-wood-subtle/90 bg-wood-inset/80 p-2 sm:p-3 text-xs sm:text-[13px] leading-relaxed text-wood-walnut dark:border-slate-800 dark:bg-[#151a24] dark:text-slate-200"
                       >
                         “{activeNarrationText}”
                       </div>
@@ -1089,7 +1140,7 @@ export function PortfolioVirtualGuide() {
                         <button
                           type="button"
                           onClick={handleExploreYourself}
-                          className="inline-flex min-h-[38px] sm:min-h-[40px] flex-1 items-center justify-center whitespace-nowrap rounded-[10px] border border-wood-default bg-wood-surface px-3 sm:px-3.5 py-2 text-xs font-semibold text-wood-ink transition-colors hover:border-wood-ink/40 hover:bg-wood-hover dark:border-slate-700 dark:bg-[#101a30] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-[#16233d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
+                          className="inline-flex min-h-[38px] sm:min-h-[40px] flex-1 items-center justify-center whitespace-nowrap rounded-[10px] border border-wood-default bg-wood-surface px-3 sm:px-3.5 py-2 text-xs font-semibold text-wood-ink transition-colors hover:border-wood-ink/40 hover:bg-wood-hover dark:border-slate-700 dark:bg-[#171c29] dark:text-slate-100 dark:hover:border-slate-500 dark:hover:bg-[#16233d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
                         >
                           Explore Yourself
                         </button>
@@ -1115,7 +1166,7 @@ export function PortfolioVirtualGuide() {
 
                       <div
                         aria-live="polite"
-                        className="max-h-[92px] sm:max-h-none overflow-y-auto rounded-[12px] border border-wood-subtle/90 bg-wood-inset/80 p-2 sm:p-3 text-[11.5px] sm:text-xs leading-relaxed text-wood-walnut dark:border-slate-800 dark:bg-[#070d1b] dark:text-slate-200"
+                        className="max-h-[92px] sm:max-h-none overflow-y-auto rounded-[12px] border border-wood-subtle/90 bg-wood-inset/80 p-2 sm:p-3 text-[11.5px] sm:text-xs leading-relaxed text-wood-walnut dark:border-slate-800 dark:bg-[#151a24] dark:text-slate-200"
                       >
                         {activeNarrationText}
                       </div>
@@ -1139,7 +1190,7 @@ export function PortfolioVirtualGuide() {
             {/* Session-persisted Voice selector & mobile audio status */}
             {voiceEnabled && speechSupported && (
               <div className="mt-2.5 space-y-1.5">
-                <div className="flex items-center justify-between gap-2 rounded-[10px] border border-wood-subtle bg-wood-inset px-2.5 py-1.5 dark:border-slate-800 dark:bg-[#070d1b]">
+                <div className="flex items-center justify-between gap-2 rounded-[10px] border border-wood-subtle bg-wood-inset px-2.5 py-1.5 dark:border-slate-800 dark:bg-[#151a24]">
                   <label
                     htmlFor="virtual-guide-voice-select"
                     className="font-mono text-[10px] uppercase tracking-[0.06em] text-wood-muted dark:text-slate-400 shrink-0"
@@ -1150,7 +1201,7 @@ export function PortfolioVirtualGuide() {
                     id="virtual-guide-voice-select"
                     value={selectedVoiceUri || SYSTEM_DEFAULT_VOICE_URI}
                     onChange={(e) => handleVoiceChange(e.target.value)}
-                    className="min-h-[38px] sm:min-h-0 min-w-0 flex-1 truncate rounded-[6px] border border-wood-default bg-wood-input px-2 py-1 text-base sm:text-[11px] text-wood-ink dark:border-slate-700 dark:bg-[#101a30] dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
+                    className="min-h-[38px] sm:min-h-0 min-w-0 flex-1 truncate rounded-[6px] border border-wood-default bg-wood-input px-2 py-1 text-base sm:text-[11px] text-wood-ink dark:border-slate-700 dark:bg-[#171c29] dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
                   >
                     <option value={SYSTEM_DEFAULT_VOICE_URI}>
                       System Default (Recommended for Mobile)
@@ -1200,7 +1251,7 @@ export function PortfolioVirtualGuide() {
                         className={`min-h-[36px] sm:min-h-[32px] shrink-0 whitespace-nowrap sm:truncate rounded-[7px] border px-2.5 sm:px-2 py-1 text-[10.5px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 ${
                           active
                             ? 'border-blue-600 bg-blue-600 text-white dark:border-cyan-400 dark:bg-cyan-500/20 dark:text-cyan-200'
-                            : 'border-wood-subtle bg-wood-inset text-wood-walnut hover:border-wood-default hover:bg-wood-hover dark:border-slate-800 dark:bg-[#080f1f] dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-[#101a30] dark:hover:text-white'
+                            : 'border-wood-subtle bg-wood-inset text-wood-walnut hover:border-wood-default hover:bg-wood-hover dark:border-slate-800 dark:bg-[#11151f] dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-[#171c29] dark:hover:text-white'
                         }`}
                       >
                         {step.indexLabel} · {step.label}
@@ -1215,7 +1266,7 @@ export function PortfolioVirtualGuide() {
                       type="button"
                       onClick={handlePrevStep}
                       disabled={safeStepIndex === 0}
-                      className="inline-flex min-h-[40px] sm:min-h-[38px] items-center gap-1 rounded-[9px] border border-wood-default bg-wood-surface px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-wood-ink transition-colors hover:bg-wood-hover disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:bg-[#101a30] dark:text-slate-100 dark:hover:bg-[#16233d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
+                      className="inline-flex min-h-[40px] sm:min-h-[38px] items-center gap-1 rounded-[9px] border border-wood-default bg-wood-surface px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-wood-ink transition-colors hover:bg-wood-hover disabled:cursor-not-allowed disabled:opacity-45 dark:border-slate-700 dark:bg-[#171c29] dark:text-slate-100 dark:hover:bg-[#16233d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Previous</span>
@@ -1237,7 +1288,7 @@ export function PortfolioVirtualGuide() {
                       onClick={handleRestartTour}
                       aria-label="Restart guided tour"
                       title="Restart Tour"
-                      className="inline-flex min-h-[40px] sm:min-h-[38px] items-center gap-1 rounded-[9px] border border-wood-default/80 bg-wood-inset px-2.5 py-1.5 text-xs font-medium text-wood-walnut transition-colors hover:border-blue-500/60 hover:text-blue-700 dark:border-slate-700/80 dark:bg-[#101a30] dark:text-slate-300 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
+                      className="inline-flex min-h-[40px] sm:min-h-[38px] items-center gap-1 rounded-[9px] border border-wood-default/80 bg-wood-inset px-2.5 py-1.5 text-xs font-medium text-wood-walnut transition-colors hover:border-blue-500/60 hover:text-blue-700 dark:border-slate-700/80 dark:bg-[#171c29] dark:text-slate-300 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
                     >
                       <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Restart</span>

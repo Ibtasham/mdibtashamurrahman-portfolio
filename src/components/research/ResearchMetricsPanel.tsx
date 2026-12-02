@@ -76,7 +76,7 @@ export function ResearchMetricsPanel() {
                     </span>
                   </div>
                   <div
-                    className="h-2.5 w-full overflow-hidden rounded-[4px] bg-wood-inset dark:bg-[#060b16]"
+                    className="h-2.5 w-full overflow-hidden rounded-[4px] bg-wood-inset dark:bg-[#151a24]"
                     role="progressbar"
                     aria-valuenow={pct}
                     aria-valuemin={0}
@@ -141,7 +141,7 @@ export function ResearchMetricsPanel() {
                     </span>
                   </div>
 
-                  <div className="flex h-2.5 w-full overflow-hidden rounded-[4px] bg-wood-inset dark:bg-[#060b16] gap-px">
+                  <div className="flex h-2.5 w-full overflow-hidden rounded-[4px] bg-wood-inset dark:bg-[#151a24] gap-px">
                     {row.completedCount > 0 && (
                       <div
                         className="h-full bg-cyan-600 dark:bg-cyan-400"
@@ -169,7 +169,7 @@ export function ResearchMetricsPanel() {
             })}
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#060b16] p-3 text-xs text-wood-muted dark:text-slate-400">
+          <div className="flex items-start gap-2.5 rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#151a24] p-3 text-xs text-wood-muted dark:text-slate-400">
             <Info
               className="mt-0.5 h-4 w-4 shrink-0 text-cyan-700 dark:text-cyan-400"
               aria-hidden="true"

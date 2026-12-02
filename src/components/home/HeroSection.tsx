@@ -1,9 +1,7 @@
 import { motion } from 'motion/react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Download,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Eye } from 'lucide-react';
+import { requestOpenCvModal } from '../../utils/cvDownload';
+import { AssetDownloadButton } from '../ui/CvDownloadActions';
 import {
   EXPERIENCES,
   PROFILE,
@@ -71,7 +69,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#050914] bg-blueprint-grid"
+      className="relative overflow-hidden border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#090b10] bg-blueprint-grid"
     >
       <div
         aria-hidden="true"
@@ -158,14 +156,32 @@ export function HeroSection() {
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-wood-muted dark:text-slate-400 sm:text-sm">
-                <a
-                  href={PROFILE.links.cvPdf}
-                  download="MD_Ibtashamur_Rahman_CV.pdf"
-                  className="inline-flex items-center gap-1.5 font-medium text-blue-700 dark:text-cyan-300 transition-colors duration-150 hover:text-cyan-700 dark:hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 rounded-[4px]"
+                <button
+                  type="button"
+                  onClick={requestOpenCvModal}
+                  className="inline-flex min-h-[36px] sm:min-h-0 items-center gap-1.5 py-1 sm:py-0 font-medium text-blue-700 dark:text-blue-400 transition-colors duration-150 hover:text-blue-800 dark:hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 rounded-[4px] cursor-pointer"
                 >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Download CV (PDF)</span>
-                </a>
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Preview CV</span>
+                </button>
+                <span aria-hidden="true" className="text-wood-default dark:text-slate-700">
+                  ·
+                </span>
+                <AssetDownloadButton
+                  assetPath={PROFILE.links.cvPdf}
+                  filename="MD_Ibtashamur_Rahman_CV.pdf"
+                  label="Download CV (PDF)"
+                  variant="inline"
+                />
+                <span aria-hidden="true" className="text-wood-default dark:text-slate-700">
+                  ·
+                </span>
+                <AssetDownloadButton
+                  assetPath={PROFILE.links.cvDocx}
+                  filename="MD_Ibtashamur_Rahman_CV.docx"
+                  label="Word (.docx)"
+                  variant="inline"
+                />
                 <span aria-hidden="true" className="text-wood-default dark:text-slate-700">
                   ·
                 </span>
@@ -210,7 +226,7 @@ export function HeroSection() {
             <SurfaceCard className="flex h-full flex-col justify-between gap-3.5 p-4">
               {/* Professional Individual Portrait */}
               <figure className="space-y-2">
-                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#060b16]">
+                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#151a24]">
                   <img
                     src={PROFILE.profilePhoto}
                     alt={`Formal portrait of ${PROFILE.name}`}
@@ -240,7 +256,7 @@ export function HeroSection() {
         {/* Verified Proof Strip */}
         <div
           aria-label="Verified academic, research, competition, and leadership credentials"
-          className="mt-7 overflow-hidden rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#0b1222]"
+          className="mt-7 overflow-hidden rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#11151f]"
         >
           <div className="grid grid-cols-1 divide-y divide-wood-subtle dark:divide-slate-800/80 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             {PROOF_ITEMS.map((item, idx) => (

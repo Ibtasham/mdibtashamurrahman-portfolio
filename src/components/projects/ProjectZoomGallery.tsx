@@ -152,7 +152,7 @@ export function ProjectZoomGallery({
                     onZoom={() => openAt(idx)}
                   />
                 ) : (
-                  <div className="overflow-hidden rounded-[10px] border border-dashed border-wood-default dark:border-slate-700/80 bg-wood-inset dark:bg-[#060b16]">
+                  <div className="overflow-hidden rounded-[10px] border border-dashed border-wood-default dark:border-slate-700/80 bg-wood-inset dark:bg-[#151a24]">
                     <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 p-6 text-center">
                       <ImageIcon className="h-6 w-6 text-wood-muted dark:text-slate-500" aria-hidden="true" />
                       <span className="font-mono text-xs font-medium text-wood-walnut dark:text-slate-300">
@@ -163,7 +163,7 @@ export function ProjectZoomGallery({
                           'Reserved for verified application screenshots or empirical benchmark figures.'}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between gap-2 border-t border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#0b1222] px-3 py-1.5 font-mono text-[10.5px] text-wood-muted dark:text-slate-400">
+                    <div className="flex items-center justify-between gap-2 border-t border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#11151f] px-3 py-1.5 font-mono text-[10.5px] text-wood-muted dark:text-slate-400">
                       <span>◌ Pending Capture Attachment</span>
                       <button
                         type="button"
@@ -203,7 +203,7 @@ export function ProjectZoomGallery({
             ref={dialogRef}
             tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[16px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] shadow-2xl focus:outline-none"
+            className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[16px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] shadow-2xl focus:outline-none"
           >
             {/* Header Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-wood-subtle dark:border-slate-800/80 px-5 py-3.5">
@@ -224,7 +224,7 @@ export function ProjectZoomGallery({
                   <div
                     role="group"
                     aria-label="Image zoom controls"
-                    className="flex items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] p-1"
+                    className="flex items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] p-1"
                   >
                     <button
                       type="button"
@@ -281,7 +281,7 @@ export function ProjectZoomGallery({
                   type="button"
                   onClick={closeViewer}
                   aria-label="Close zoom viewer"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] text-wood-walnut dark:text-slate-300 hover:border-blue-500/60 hover:text-wood-ink dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] text-wood-walnut dark:text-slate-300 hover:border-blue-500/60 hover:text-wood-ink dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -289,7 +289,7 @@ export function ProjectZoomGallery({
             </div>
 
             {/* Viewport Stage */}
-            <div className="relative flex-1 overflow-auto bg-wood-inset dark:bg-[#050914] p-4 sm:p-6">
+            <div className="relative flex-1 overflow-auto bg-wood-inset dark:bg-[#090b10] p-4 sm:p-6">
               {activeShot.useGeneratedPreview || activeShot.imageUrl ? (
                 <div className="min-h-[300px] w-full overflow-auto">
                   <img
@@ -319,7 +319,7 @@ export function ProjectZoomGallery({
                   />
                 </div>
               ) : (
-                <div className="flex min-h-[280px] flex-col items-center justify-center gap-3 rounded-[10px] border border-dashed border-wood-default dark:border-slate-700 bg-wood-surface dark:bg-[#060b16] p-8 text-center">
+                <div className="flex min-h-[280px] flex-col items-center justify-center gap-3 rounded-[10px] border border-dashed border-wood-default dark:border-slate-700 bg-wood-surface dark:bg-[#151a24] p-8 text-center">
                   <ImageIcon className="h-8 w-8 text-wood-muted dark:text-slate-500" aria-hidden="true" />
                   <p className="font-mono text-xs font-semibold text-wood-ink dark:text-slate-200">
                     {activeShot.kind}
@@ -347,7 +347,7 @@ export function ProjectZoomGallery({
                   <button
                     type="button"
                     onClick={stepPrev}
-                    className="inline-flex min-h-[34px] items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] px-3 py-1.5 font-mono text-xs text-wood-walnut dark:text-slate-300 hover:border-blue-500/60 cursor-pointer"
+                    className="inline-flex min-h-[34px] items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] px-3 py-1.5 font-mono text-xs text-wood-walnut dark:text-slate-300 hover:border-blue-500/60 cursor-pointer"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Prev</span>
@@ -355,7 +355,7 @@ export function ProjectZoomGallery({
                   <button
                     type="button"
                     onClick={stepNext}
-                    className="inline-flex min-h-[34px] items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] px-3 py-1.5 font-mono text-xs text-wood-walnut dark:text-slate-300 hover:border-blue-500/60 cursor-pointer"
+                    className="inline-flex min-h-[34px] items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] px-3 py-1.5 font-mono text-xs text-wood-walnut dark:text-slate-300 hover:border-blue-500/60 cursor-pointer"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

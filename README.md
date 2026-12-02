@@ -14,11 +14,11 @@ Second-year Industrial & Production Engineering student at Shahjalal University 
 | :--- | :--- | :--- |
 | **Engineering & Software Projects** | **3** Featured Systems (FactoryMind, ForgeMind AI, TikaTrack) | `src/data/projects.ts` |
 | **Research Manuscripts (Unpublished)** | **3** Active Studies (Public Benchmarks & Simulation) | `src/data/research.ts` |
-| **Leadership & Campus Outreach** | **28** Roles (**14** Current · **7** Executive · **17** Ambassador/Lead) | `src/data/experience.ts` |
-| **Honors & Recognitions** | **13** Verified Academic, Competition & Speaking Records | `src/data/awardsAndSkills.ts` |
+| **Leadership & Campus Outreach** | **31** Roles (**15** Current · **7** Executive · **18** Ambassador/Lead) | `src/data/experience.ts` |
+| **Honors & Recognitions** | **12** Verified Academic, Competition & Speaking Records | `src/data/awardsAndSkills.ts` |
 | **Certificates & Verification** | **10** Records (**8** Verified Attachments) | `src/data/awardsAndSkills.ts` |
-| **Visual Achievement Archive** | **52** Media Items (7 Archive Certificates · 16 Posters) | `src/data/visualArchive.ts` |
-| **Innovation & Prototyping** | **6** Prototypes & Venture Tracks | `src/data/innovation.ts` |
+| **Visual Achievement Archive** | **53** Media Items (7 Archive Certificates · 17 Posters) | `src/data/visualArchive.ts` |
+| **Innovation & Prototyping** | **5** Prototypes & Venture Tracks | `src/data/innovation.ts` |
 | **Technical Skill Domains** | **6** Structured Tracks | `src/data/awardsAndSkills.ts` |
 
 ---
@@ -67,7 +67,7 @@ Three connected unpublished research studies connecting predictive modelling wit
 
 ## Leadership, Executive Governance & Outreach
 
-Active across **14** current mandates (out of **28** documented roles):
+Active across **15** current mandates (out of **31** documented roles):
 
 | Role | Organization | Period | Category |
 | :--- | :--- | :--- | :--- |
@@ -76,6 +76,7 @@ Active across **14** current mandates (out of **28** documented roles):
 | **Assistant Organizing Secretary** | Noakhali Association, SUST (3rd Executive Committee) | Aug 2026 – Present | Executive Committee |
 | **Assistant Office Secretary** | Engineer's Association, SUST | Current Term (Start date not recorded) | Executive Committee |
 | **IPE Department Representative** | Notre Dame College Association, SUST | Current Term (Start date not recorded) | Department & Club |
+| **Official Campus Ambassador** | Huawei Bangladesh | 2026 – Present | Organizations |
 | **Campus Lead** | Linked Community Bangladesh | Nov 2026 – Present | Organizations |
 | **Campus Ambassador** | CaraLox | 2026 – Present | Organizations |
 | **Campus Ambassador** | MyTravaly Bangladesh | 2026 – Present | Organizations |
@@ -99,8 +100,7 @@ Active across **14** current mandates (out of **28** documented roles):
 | **Case Quest 2.0** | Finalist | IPE Association, SUST | 2026 |
 | **ShowCase 1.0: National Business Case Competition** | Semi-Finalist | AIBA Business Club, Sylhet · Lifeline Welfare Organisation | 2026 |
 | **Unilever Sparks Campus Ambassador Program** | Top 3 Candidate (Whole SUST) | Unilever Bangladesh · SUST Campus Selection | 2026 |
-| **Hult Prize — SUST Campus Round** | Semi-Finalist | Hult Prize at SUST | 2026 |
-| **iNIT 3.0 — Volunteering Certificate of Excellence** | Certificate of Excellence | Notre Dame Information Technology Club (at IUB) | Mar 2024 |
+| **iNIT 3.0 — Volunteering Certificate of Excellence** | Certificate of Excellence | Notre Dame Information Technology Club (Notre Dame College, Dhaka) | Mar 2024 |
 | **Research Odyssey 2.0 — Campus Ambassador Recognition** | Certificate of Achievement | AUST Research and Publication Club (AUSTRPC) | Aug 2026 |
 | **CreateX 2.0 — Campus Ambassador Appreciation** | Certificate of Appreciation | The Trailblazers · BUBT TAFE | 2026 |
 | **Notre Dame College — Perfect Attendance Distinction** | Perfect Attendance (#12404016) | Notre Dame College, Dhaka | 30 May 2024 |

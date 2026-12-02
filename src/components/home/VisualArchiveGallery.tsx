@@ -7,14 +7,17 @@ import {
   Calendar,
   Expand,
   FileBadge2,
+  Film,
   FolderKanban,
+  FolderOpen,
   Images,
   LayoutGrid,
+  Play,
   RotateCcw,
   Search,
-  Sparkles,
 } from 'lucide-react';
 import { VISUAL_ARCHIVE } from '../../data/portfolio';
+import { resolvePublicAssetUrl } from '../../utils/virtualGuide';
 import { DESIGN_TOKENS } from '../../styles/designSystem';
 import type { VisualArchiveItem } from '../../types/portfolio';
 import {
@@ -162,10 +165,22 @@ export function VisualArchiveGallery() {
   const isFiltered =
     selectedCategory !== 'All' || selectedKind !== 'All' || query.trim().length > 0;
 
+  const featuredFoggVideo = useMemo(
+    () => VISUAL_ARCHIVE.find((item) => item.id === 'va-fogg-squad-video'),
+    [],
+  );
+
+  const showFoggSpotlight =
+    Boolean(featuredFoggVideo) &&
+    query.trim().length === 0 &&
+    (selectedCategory === 'All' ||
+      selectedCategory === 'Campus ambassador experiences') &&
+    (selectedKind === 'All' || selectedKind === 'Video Submission');
+
   return (
     <section
       aria-label="Visual Achievement Archive Gallery"
-      className="border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#050914] py-10 sm:py-14"
+      className="border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#090b10] py-10 sm:py-14"
     >
       <div className={`${DESIGN_TOKENS.spacing.container} space-y-8`}>
         {/* Interactive Archival Summary Strip */}
@@ -176,7 +191,7 @@ export function VisualArchiveGallery() {
             className={`group rounded-[14px] border p-4 text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
               !isFiltered && viewMode === 'grid'
                 ? 'border-blue-600/70 bg-blue-50/80 dark:border-blue-500/60 dark:bg-blue-600/15'
-                : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] hover:border-blue-500/50'
+                : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] hover:border-blue-500/50'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
@@ -189,7 +204,7 @@ export function VisualArchiveGallery() {
               {VISUAL_ARCHIVE.length}
             </p>
             <p className="mt-0.5 font-mono text-[10px] text-blue-700 dark:text-cyan-300">
-              Verified photos, certificates &amp; media
+              Photographs, certificates &amp; media
             </p>
           </button>
 
@@ -202,7 +217,7 @@ export function VisualArchiveGallery() {
             className={`group rounded-[14px] border p-4 text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
               selectedKind === 'Certificate'
                 ? 'border-blue-600/70 bg-blue-50/80 dark:border-blue-500/60 dark:bg-blue-600/15'
-                : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] hover:border-blue-500/50'
+                : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] hover:border-blue-500/50'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
@@ -228,7 +243,7 @@ export function VisualArchiveGallery() {
             className={`group rounded-[14px] border p-4 text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
               selectedKind === 'Official Poster' || selectedKind === 'Appointment Letter'
                 ? 'border-blue-600/70 bg-blue-50/80 dark:border-blue-500/60 dark:bg-blue-600/15'
-                : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] hover:border-blue-500/50'
+                : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] hover:border-blue-500/50'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
@@ -251,7 +266,7 @@ export function VisualArchiveGallery() {
             className={`group rounded-[14px] border p-4 text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
               viewMode === 'events'
                 ? 'border-blue-600/70 bg-blue-50/80 dark:border-blue-500/60 dark:bg-blue-600/15'
-                : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] hover:border-blue-500/50'
+                : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] hover:border-blue-500/50'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
@@ -270,14 +285,14 @@ export function VisualArchiveGallery() {
         </div>
 
         {/* Controls Toolbar */}
-        <div className="space-y-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#0b1222] p-4 sm:p-5">
+        <div className="space-y-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#11151f] p-4 sm:p-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             {/* Gallery Grid vs Event Groupings Switcher + Live Counter */}
             <div className="flex flex-wrap items-center gap-3">
               <div
                 role="group"
                 aria-label="Archive display layout"
-                className="flex items-center rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] p-1"
+                className="flex items-center rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] p-1"
               >
                 <button
                   type="button"
@@ -338,7 +353,7 @@ export function VisualArchiveGallery() {
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
                 placeholder="Search event, certificate, date, or caption..."
-                className="h-9 w-full rounded-[10px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#060b16] pr-3 pl-9 text-xs text-wood-ink dark:text-slate-100 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 transition-colors duration-150 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
+                className="h-9 w-full rounded-[10px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#151a24] pr-3 pl-9 text-xs text-wood-ink dark:text-slate-100 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 transition-colors duration-150 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
               />
             </div>
           </div>
@@ -364,7 +379,7 @@ export function VisualArchiveGallery() {
                     className={`min-h-[34px] shrink-0 rounded-[8px] border px-2.5 py-1 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap cursor-pointer ${
                       active
                         ? 'border-cyan-600 bg-cyan-50 text-cyan-800 dark:border-cyan-500/80 dark:bg-cyan-500/15 dark:text-cyan-200'
-                        : 'border-wood-subtle bg-wood-inset text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#060b16] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                        : 'border-wood-subtle bg-wood-inset text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#151a24] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
                     }`}
                   >
                     {kind === 'All' ? 'All Media' : kind} ({kindCounts[kind]})
@@ -397,7 +412,7 @@ export function VisualArchiveGallery() {
                     className={`min-h-[38px] sm:min-h-[34px] shrink-0 rounded-[10px] border px-3 py-1.5 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap cursor-pointer ${
                       active
                         ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500/80 dark:bg-blue-600/20 dark:text-cyan-200'
-                        : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#0b1222] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                        : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#11151f] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
                     }`}
                   >
                     {cat} ({categoryCounts[cat]})
@@ -410,18 +425,86 @@ export function VisualArchiveGallery() {
 
         {/* Manual Confirmation Transparency Banner */}
         {pendingConfirmationCount > 0 && (
-          <div className="flex items-start gap-2.5 rounded-[12px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] px-4 py-3 text-xs text-wood-muted dark:text-slate-400">
+          <div className="flex items-start gap-2.5 rounded-[12px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] px-4 py-3 text-xs text-wood-muted dark:text-slate-400">
             <AlertCircle
               className="mt-0.5 h-4 w-4 shrink-0 text-blue-700 dark:text-blue-400"
               aria-hidden="true"
             />
             <p className="leading-relaxed">
               <strong className="font-semibold text-wood-ink dark:text-slate-200">
-                Verification Integrity:
+                Record Accuracy:
               </strong>{' '}
               {pendingConfirmationCount} item{pendingConfirmationCount === 1 ? '' : 's'} in the current view carry a manual confirmation note where an exact event name, tenure confirmation, or certificate date was not asserted without source proof.
             </p>
           </div>
+        )}
+
+        {/* Featured Self-Produced Video Submission Spotlight (The FOGG Squad) */}
+        {showFoggSpotlight && featuredFoggVideo && (
+          <SurfaceCard
+            variant="accent"
+            className="overflow-hidden border-cyan-600/35 dark:border-cyan-400/35 p-4 sm:p-6"
+          >
+            <div className="grid gap-5 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7 overflow-hidden rounded-[12px] border border-wood-subtle dark:border-slate-700/80 bg-slate-950 shadow-sm">
+                <video
+                  src={resolvePublicAssetUrl(featuredFoggVideo.src)}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label={featuredFoggVideo.alt}
+                  className="aspect-video w-full object-contain bg-slate-950"
+                >
+                  Your browser does not support embedded video playback.
+                </video>
+              </div>
+
+              <div className="min-w-0 space-y-3 lg:col-span-5">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-cyan-800 dark:text-cyan-300">
+                    <Film className="h-3 w-3" aria-hidden="true" />
+                    <span>Featured Campaign Film</span>
+                  </span>
+                  <span aria-hidden="true" className="text-wood-muted/60 dark:text-slate-600">
+                    ·
+                  </span>
+                  <span className="text-wood-muted dark:text-slate-400 tabular-nums">
+                    {featuredFoggVideo.date}
+                  </span>
+                </div>
+
+                <h2 className="font-display text-lg font-semibold leading-snug text-wood-ink dark:text-slate-50 sm:text-xl">
+                  FOGG × The FOGG Squad: “Bold Moments” — Round 02 (SUST)
+                </h2>
+
+                <p className="text-xs leading-relaxed text-wood-walnut dark:text-slate-300 sm:text-sm">
+                  {featuredFoggVideo.caption}
+                </p>
+
+                <p className="font-mono text-[11px] text-blue-700 dark:text-cyan-300">
+                  Produced, Filmed &amp; Edited by MD Ibtashamur Rahman (SUST Representative)
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setActiveItem(featuredFoggVideo)}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                    <span>Theater Lightbox</span>
+                  </button>
+                  <Link
+                    to={featuredFoggVideo.linkedRoute ?? '/experience/fogg-squad-ca'}
+                    className="inline-flex min-h-[40px] items-center gap-1 rounded-[10px] border border-wood-default bg-wood-surface px-3.5 py-2 font-mono text-xs font-medium text-wood-ink transition-colors hover:border-blue-500/60 hover:text-blue-700 dark:border-slate-700 dark:bg-[#11151f] dark:text-slate-200 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300"
+                  >
+                    <span>Role Dossier</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </SurfaceCard>
         )}
 
         {/* Archive Content View */}
@@ -454,9 +537,9 @@ export function VisualArchiveGallery() {
           <div className="space-y-10">
             {/* Quick-Jump Index for Event Groups */}
             {eventGroups.length > 1 && (
-              <div className="rounded-[12px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] p-4 space-y-2.5">
+              <div className="rounded-[12px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] p-4 space-y-2.5">
                 <p className="inline-flex items-center gap-1.5 font-mono text-[11px] text-cyan-700 dark:text-cyan-400">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <FolderOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Jump to Event Collection ({eventGroups.length} Groups)</span>
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -471,7 +554,7 @@ export function VisualArchiveGallery() {
                             .getElementById(targetId)
                             ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                         }}
-                        className="rounded-[7px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] px-2.5 py-1 text-left font-mono text-[11px] text-wood-walnut dark:text-slate-300 transition-colors hover:border-blue-500/60 hover:text-blue-700 dark:hover:text-cyan-300 cursor-pointer"
+                        className="rounded-[7px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] px-2.5 py-1 text-left font-mono text-[11px] text-wood-walnut dark:text-slate-300 transition-colors hover:border-blue-500/60 hover:text-blue-700 dark:hover:text-cyan-300 cursor-pointer"
                       >
                         {group.eventGroup} ({group.items.length})
                       </button>
@@ -570,7 +653,7 @@ function ArchiveItemCard({
           {item.mediaType !== 'video' && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-[6px] border border-wood-default/80 dark:border-slate-700/80 bg-wood-surface/92 dark:bg-[#050914]/88 px-2 py-0.5 font-mono text-[10px] font-medium text-wood-ink dark:text-slate-200 backdrop-blur-sm"
+              className="pointer-events-none absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-[6px] border border-wood-default/80 dark:border-slate-700/80 bg-wood-surface/92 dark:bg-[#090b10]/88 px-2 py-0.5 font-mono text-[10px] font-medium text-wood-ink dark:text-slate-200 backdrop-blur-sm"
             >
               {item.kind === 'Certificate' && (
                 <Award className="h-2.5 w-2.5 text-cyan-700 dark:text-cyan-400" />
@@ -581,7 +664,7 @@ function ArchiveItemCard({
 
           <span
             aria-hidden="true"
-            className="absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-wood-default/80 dark:border-slate-700/80 bg-wood-surface/92 dark:bg-[#050914]/92 text-wood-ink dark:text-slate-200 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+            className="absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-wood-default/80 dark:border-slate-700/80 bg-wood-surface/92 dark:bg-[#090b10]/92 text-wood-ink dark:text-slate-200 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
           >
             <Expand className="h-3.5 w-3.5" />
           </span>
@@ -611,7 +694,7 @@ function ArchiveItemCard({
           </p>
 
           {item.needsConfirmation && (
-            <p className="flex items-start gap-1.5 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] p-2.5 text-[11px] leading-relaxed text-wood-muted dark:text-slate-400">
+            <p className="flex items-start gap-1.5 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] p-2.5 text-[11px] leading-relaxed text-wood-muted dark:text-slate-400">
               <AlertCircle
                 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-700 dark:text-blue-400"
                 aria-hidden="true"

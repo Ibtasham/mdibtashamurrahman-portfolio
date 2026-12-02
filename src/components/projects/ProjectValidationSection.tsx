@@ -79,7 +79,7 @@ export function ProjectValidationSection({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#060b16] font-mono text-[11px] text-wood-muted dark:text-slate-400">
+              <tr className="border-b border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#151a24] font-mono text-[11px] text-wood-muted dark:text-slate-400">
                 <th scope="col" className="px-5 py-3 font-medium">
                   Method / Protocol
                 </th>
@@ -184,7 +184,7 @@ export function ProjectValidationSection({
                   className={`min-h-[32px] rounded-[8px] border px-2.5 py-1 font-mono text-[11px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     stageFilter === item.id
                       ? 'border-blue-600/80 dark:border-cyan-400/70 bg-blue-50 dark:bg-blue-600/20 text-blue-900 dark:text-cyan-200'
-                      : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#060b16] text-wood-muted dark:text-slate-400 hover:text-wood-ink dark:hover:text-slate-200'
+                      : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#151a24] text-wood-muted dark:text-slate-400 hover:text-wood-ink dark:hover:text-slate-200'
                   }`}
                 >
                   {item.label}
@@ -204,7 +204,7 @@ export function ProjectValidationSection({
               return (
                 <div
                   key={exp.id}
-                  className="rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset/80 dark:bg-[#060b16] p-4 space-y-2"
+                  className="rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset/80 dark:bg-[#151a24] p-4 space-y-2"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
                     <span className="text-cyan-700 dark:text-cyan-400">
@@ -241,7 +241,7 @@ export function ProjectValidationSection({
                 {relevantDatasets.map((ds) => (
                   <div
                     key={ds.id}
-                    className="rounded-[8px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#0b1222] p-3 space-y-1"
+                    className="rounded-[8px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#11151f] p-3 space-y-1"
                   >
                     <p className="font-mono text-xs font-semibold text-wood-ink dark:text-slate-100">
                       {ds.name}

@@ -164,9 +164,9 @@ export function ProjectCaseStudyPage() {
   const isSourcePending = project.developmentStage === 'Developing Concept';
 
   return (
-    <article className="bg-wood-canvas dark:bg-[#050914]">
+    <article className="bg-wood-canvas dark:bg-[#090b10]">
       {/* Hero Banner */}
-      <header className="relative overflow-hidden border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#050914] bg-blueprint-grid py-12 sm:py-16">
+      <header className="relative overflow-hidden border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#090b10] bg-blueprint-grid py-12 sm:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 ambient-hero-light"
@@ -284,7 +284,7 @@ export function ProjectCaseStudyPage() {
                 <div
                   role="group"
                   aria-label="Case study hero visualization mode"
-                  className="inline-flex rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] p-1"
+                  className="inline-flex rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] p-1"
                 >
                   <button
                     type="button"
@@ -319,7 +319,7 @@ export function ProjectCaseStudyPage() {
               (project.id === 'factorymind' || project.id === 'forgemind-ai') ? (
                 <Suspense
                   fallback={
-                    <div className="flex h-[390px] sm:h-[430px] w-full items-center justify-center rounded-[16px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#050914] font-mono text-xs text-wood-muted">
+                    <div className="flex h-[390px] sm:h-[430px] w-full items-center justify-center rounded-[16px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#090b10] font-mono text-xs text-wood-muted">
                       Loading interactive 3D engineering rig...
                     </div>
                   }
@@ -631,7 +631,7 @@ export function ProjectCaseStudyPage() {
                       className={`min-h-[38px] rounded-[10px] border px-3 py-2 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap shrink-0 cursor-pointer ${
                         active
                           ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500/80 dark:bg-blue-600/20 dark:text-cyan-200'
-                          : 'border-wood-subtle bg-wood-inset text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#060b16] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                          : 'border-wood-subtle bg-wood-inset text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#151a24] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
                       {mod.name}
@@ -723,7 +723,7 @@ export function ProjectCaseStudyPage() {
                       className={`min-h-[34px] rounded-[8px] border px-3 py-1 font-mono text-[11px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         featureFilter === item.id
                           ? 'border-blue-600/80 dark:border-cyan-400/70 bg-blue-50 dark:bg-blue-600/20 text-blue-900 dark:text-cyan-200'
-                          : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] text-wood-muted dark:text-slate-400 hover:text-wood-ink dark:hover:text-slate-200'
+                          : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] text-wood-muted dark:text-slate-400 hover:text-wood-ink dark:hover:text-slate-200'
                       }`}
                     >
                       {item.label}

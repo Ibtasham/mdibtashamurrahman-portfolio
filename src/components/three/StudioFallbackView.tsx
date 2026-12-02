@@ -44,7 +44,7 @@ export function StudioFallbackView({
     <div
       role="region"
       aria-label="2D Interactive Engineering Schematic Fallback"
-      className="flex h-full w-full flex-col overflow-y-auto bg-[#070d1b] p-4 sm:p-6 text-slate-100"
+      className="flex h-full w-full flex-col overflow-y-auto bg-[#151a24] p-4 sm:p-6 text-slate-100"
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
         {/* Notice Banner */}
@@ -194,7 +194,7 @@ export function StudioFallbackView({
                     {activeSub.ipeConcepts.map((c) => (
                       <span
                         key={c}
-                        className="rounded-[6px] border border-slate-700 bg-[#070d1b] px-2 py-0.5 font-mono text-[10px] text-slate-200"
+                        className="rounded-[6px] border border-slate-700 bg-[#151a24] px-2 py-0.5 font-mono text-[10px] text-slate-200"
                       >
                         {c}
                       </span>
@@ -207,7 +207,7 @@ export function StudioFallbackView({
                 <button
                   type="button"
                   onClick={() => onTourStepChange(walkthrough.stepIndex - 1)}
-                  className="inline-flex min-h-[38px] sm:min-h-[34px] items-center gap-1 rounded-[7px] border border-slate-700 bg-[#070d1b] px-2.5 py-1 text-xs font-medium text-slate-200 cursor-pointer"
+                  className="inline-flex min-h-[38px] sm:min-h-[34px] items-center gap-1 rounded-[7px] border border-slate-700 bg-[#151a24] px-2.5 py-1 text-xs font-medium text-slate-200 cursor-pointer"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Prev Walkthrough Step</span>

@@ -125,11 +125,11 @@ export function FeaturedProjectVisual({
       FACTORY_MODES.find((m) => m.id === factoryFocus) ?? FACTORY_MODES[0];
 
     return (
-      <div className="group/vis relative overflow-hidden rounded-[14px] border border-emerald-500/30 bg-[#060d12] text-slate-100 shadow-lg">
+      <div className="group/vis relative overflow-hidden rounded-[14px] border border-emerald-700/25 dark:border-emerald-500/30 bg-gradient-to-br from-[#eaf3ed] via-[#f6f1e6] to-[#e4f0ec] dark:from-[#04100d] dark:via-[#060d12] dark:to-[#041216] text-wood-ink dark:text-slate-100 shadow-lg">
         {/* Subtle blueprint texture */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-25"
+          className="pointer-events-none absolute inset-0 opacity-20 dark:opacity-25"
           style={{
             backgroundImage:
               'linear-gradient(to right, rgba(16,185,129,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,185,129,0.14) 1px, transparent 1px)',
@@ -138,16 +138,16 @@ export function FeaturedProjectVisual({
         />
 
         {/* Top Header */}
-        <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/20 bg-[#04090d]/90 px-4 py-2.5">
-          <div className="flex items-center gap-2 font-mono text-[11px] text-emerald-300">
-            <Cpu className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+        <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-emerald-700/15 dark:border-emerald-500/20 bg-[#f6f1e6]/85 dark:bg-[#04090d]/90 px-4 py-2.5 backdrop-blur-sm">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-emerald-800 dark:text-emerald-300">
+            <Cpu className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
             <span>Operations Engine · TS + Three.js</span>
           </div>
 
           <div
             role="group"
             aria-label="FactoryMind preview mode"
-            className="inline-flex rounded-[8px] border border-emerald-500/25 bg-[#0a141c] p-0.5"
+            className="inline-flex rounded-[8px] border border-emerald-700/20 dark:border-emerald-500/25 bg-[#e3ede6]/90 dark:bg-[#0a141c] p-0.5"
           >
             <button
               type="button"
@@ -155,8 +155,8 @@ export function FeaturedProjectVisual({
               onClick={() => setViewMode('schematic')}
               className={`inline-flex items-center gap-1 rounded-[6px] px-2.5 py-1 font-mono text-[10.5px] transition-colors cursor-pointer ${
                 viewMode === 'schematic'
-                  ? 'bg-emerald-500 text-slate-950 font-semibold'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold'
+                  : 'text-wood-walnut dark:text-slate-300 hover:text-wood-ink dark:hover:text-white'
               }`}
             >
               <Layers className="h-3 w-3" aria-hidden="true" />
@@ -168,8 +168,8 @@ export function FeaturedProjectVisual({
               onClick={() => setViewMode('screenshot')}
               className={`inline-flex items-center gap-1 rounded-[6px] px-2.5 py-1 font-mono text-[10.5px] transition-colors cursor-pointer ${
                 viewMode === 'screenshot'
-                  ? 'bg-emerald-500 text-slate-950 font-semibold'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-emerald-700 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold'
+                  : 'text-wood-walnut dark:text-slate-300 hover:text-wood-ink dark:hover:text-white'
               }`}
             >
               <Eye className="h-3 w-3" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function FeaturedProjectVisual({
 
         {/* Visual Canvas */}
         {viewMode === 'screenshot' && liveScreenshot && !imgFailed ? (
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#04080c]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f6f1e6] dark:bg-[#04080c]">
             <img
               src={liveScreenshot}
               alt={previewAlt}
@@ -191,9 +191,9 @@ export function FeaturedProjectVisual({
               onError={() => setImgFailed(true)}
               className="h-full w-full object-cover object-top transition-transform duration-500 group-hover/vis:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover/vis:scale-100"
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#04090d] via-[#04090d]/80 to-transparent px-4 py-2.5 font-mono text-[10.5px]">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-transparent px-4 py-2.5 font-mono text-[10.5px]">
               <span className="text-emerald-300">● Verified Live App Capture</span>
-              <span className="text-slate-300">ibtasham.github.io/FactoryMind</span>
+              <span className="text-slate-200">ibtasham.github.io/FactoryMind</span>
             </div>
           </div>
         ) : (
@@ -203,11 +203,11 @@ export function FeaturedProjectVisual({
               viewBox="0 0 640 272"
               role="img"
               aria-label={`Interactive technical diagram for ${title}: 17-SKU catalog flowing into MRP, 12-model forecast, 5 line-balancing solvers, SPC charts, binary-heap DES, and Three.js 3D twin`}
-              className="w-full h-auto rounded-[10px] border border-emerald-500/20 bg-[#040a0e]"
+              className="w-full h-auto rounded-[10px] border border-emerald-700/20 dark:border-emerald-500/20 bg-[#f8f4ec] dark:bg-[#040a0e]"
             >
               <defs>
                 <linearGradient id="fm-glow" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#10b981" stopOpacity="0.22" />
+                  <stop offset="0%" stopColor="#10b981" stopOpacity="0.16" />
                   <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.06" />
                 </linearGradient>
                 <marker
@@ -219,7 +219,7 @@ export function FeaturedProjectVisual({
                   markerHeight="5"
                   orient="auto"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
                 </marker>
               </defs>
 
@@ -230,7 +230,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 164 136 C 192 136, 195 62, 224 62"
                 fill="none"
-                stroke="#10b981"
+                stroke="#059669"
                 strokeWidth="1.6"
                 strokeOpacity={factoryFocus === 'forecast' ? '1' : '0.45'}
                 className={shouldReduceMotion ? '' : 'animate-svg-flow'}
@@ -239,7 +239,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 164 136 L 224 136"
                 fill="none"
-                stroke="#10b981"
+                stroke="#059669"
                 strokeWidth="1.8"
                 strokeOpacity={factoryFocus === 'mrp' ? '1' : '0.5'}
                 className={shouldReduceMotion ? '' : 'animate-svg-flow'}
@@ -248,7 +248,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 164 136 C 192 136, 195 210, 224 210"
                 fill="none"
-                stroke="#22d3ee"
+                stroke="#0891b2"
                 strokeWidth="1.8"
                 strokeOpacity={factoryFocus === 'des' ? '1' : '0.5'}
                 className={shouldReduceMotion ? '' : 'animate-svg-flow'}
@@ -259,7 +259,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 418 62 C 446 62, 446 136, 474 136"
                 fill="none"
-                stroke="#10b981"
+                stroke="#059669"
                 strokeWidth="1.5"
                 strokeOpacity="0.65"
                 className={shouldReduceMotion ? '' : 'animate-svg-flow-slow'}
@@ -268,7 +268,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 418 136 L 474 136"
                 fill="none"
-                stroke="#10b981"
+                stroke="#059669"
                 strokeWidth="1.5"
                 strokeOpacity="0.7"
                 className={shouldReduceMotion ? '' : 'animate-svg-flow-slow'}
@@ -277,7 +277,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 418 210 C 446 210, 446 136, 474 136"
                 fill="none"
-                stroke="#22d3ee"
+                stroke="#0891b2"
                 strokeWidth="1.5"
                 strokeOpacity="0.8"
                 className={shouldReduceMotion ? '' : 'animate-svg-flow'}
@@ -291,27 +291,27 @@ export function FeaturedProjectVisual({
                 width="144"
                 height="148"
                 rx="10"
-                fill="#09151d"
-                stroke="#10b981"
-                strokeOpacity="0.45"
+                fill="var(--ds-svg-node)"
+                stroke="#059669"
+                strokeOpacity="0.55"
                 strokeWidth="1.4"
               />
-              <text x="26" y="88" fill="#34d399" fontSize="9.5" fontFamily="monospace">
+              <text x="26" y="88" className="fill-emerald-700 dark:fill-emerald-400" fontSize="9.5" fontFamily="monospace" fontWeight="600">
                 Seeded Catalog
               </text>
-              <text x="26" y="110" fill="#f8fafc" fontSize="13.5" fontWeight="700" fontFamily="sans-serif">
+              <text x="26" y="110" fill="var(--ds-svg-text)" fontSize="13.5" fontWeight="700" fontFamily="sans-serif">
                 17 Plant SKUs
               </text>
-              <text x="26" y="132" fill="#94a3b8" fontSize="10" fontFamily="monospace">
+              <text x="26" y="132" fill="var(--ds-svg-subtext)" fontSize="10" fontFamily="monospace">
                 • 5 Multi-Level BOMs
               </text>
-              <text x="26" y="150" fill="#94a3b8" fontSize="10" fontFamily="monospace">
+              <text x="26" y="150" fill="var(--ds-svg-subtext)" fontSize="10" fontFamily="monospace">
                 • 34 Ledger Moves
               </text>
-              <text x="26" y="168" fill="#94a3b8" fontSize="10" fontFamily="monospace">
+              <text x="26" y="168" fill="var(--ds-svg-subtext)" fontSize="10" fontFamily="monospace">
                 • $82,828 Demo Stock
               </text>
-              <text x="26" y="190" fill="#22d3ee" fontSize="9.5" fontFamily="monospace">
+              <text x="26" y="190" className="fill-cyan-700 dark:fill-cyan-300" fontSize="9.5" fontFamily="monospace">
                 + CSV/JSON Import
               </text>
 
@@ -326,14 +326,17 @@ export function FeaturedProjectVisual({
                   width="206"
                   height="58"
                   rx="8"
-                  fill={factoryFocus === 'forecast' ? '#0f2724' : '#09151d'}
-                  stroke={factoryFocus === 'forecast' ? '#34d399' : '#1e3a3a'}
+                  className={
+                    factoryFocus === 'forecast'
+                      ? 'fill-[#dff2ea] dark:fill-[#0f2724] stroke-emerald-600 dark:stroke-emerald-400'
+                      : 'fill-[var(--ds-svg-node)] stroke-emerald-700/30 dark:stroke-[#1e3a3a]'
+                  }
                   strokeWidth={factoryFocus === 'forecast' ? '2' : '1.2'}
                 />
-                <text x="232" y="54" fill="#f8fafc" fontSize="12" fontWeight="600" fontFamily="sans-serif">
+                <text x="232" y="54" fill="var(--ds-svg-text)" fontSize="12" fontWeight="600" fontFamily="sans-serif">
                   EOQ / EPQ &amp; 12-Model CV
                 </text>
-                <text x="232" y="73" fill="#6ee7b7" fontSize="9.5" fontFamily="monospace">
+                <text x="232" y="73" className="fill-emerald-800 dark:fill-emerald-300" fontSize="9.5" fontFamily="monospace">
                   OLS ROP · Croston · Holt-Winters
                 </text>
               </g>
@@ -348,14 +351,17 @@ export function FeaturedProjectVisual({
                   width="206"
                   height="58"
                   rx="8"
-                  fill={factoryFocus === 'mrp' ? '#0f2724' : '#09151d'}
-                  stroke={factoryFocus === 'mrp' ? '#34d399' : '#1e3a3a'}
+                  className={
+                    factoryFocus === 'mrp'
+                      ? 'fill-[#dff2ea] dark:fill-[#0f2724] stroke-emerald-600 dark:stroke-emerald-400'
+                      : 'fill-[var(--ds-svg-node)] stroke-emerald-700/30 dark:stroke-[#1e3a3a]'
+                  }
                   strokeWidth={factoryFocus === 'mrp' ? '2' : '1.2'}
                 />
-                <text x="232" y="129" fill="#f8fafc" fontSize="12" fontWeight="600" fontFamily="sans-serif">
+                <text x="232" y="129" fill="var(--ds-svg-text)" fontSize="12" fontWeight="600" fontFamily="sans-serif">
                   MRP &amp; 5-Solver Balance
                 </text>
-                <text x="232" y="148" fill="#6ee7b7" fontSize="9.5" fontFamily="monospace">
+                <text x="232" y="148" className="fill-emerald-800 dark:fill-emerald-300" fontSize="9.5" fontFamily="monospace">
                   L4L/POQ · RPW · Branch &amp; Bound
                 </text>
               </g>
@@ -370,14 +376,17 @@ export function FeaturedProjectVisual({
                   width="206"
                   height="58"
                   rx="8"
-                  fill={factoryFocus === 'des' ? '#0d222e' : '#09151d'}
-                  stroke={factoryFocus === 'des' ? '#22d3ee' : '#1e3a3a'}
+                  className={
+                    factoryFocus === 'des'
+                      ? 'fill-[#dceff4] dark:fill-[#0d222e] stroke-cyan-600 dark:stroke-cyan-400'
+                      : 'fill-[var(--ds-svg-node)] stroke-emerald-700/30 dark:stroke-[#1e3a3a]'
+                  }
                   strokeWidth={factoryFocus === 'des' ? '2' : '1.2'}
                 />
-                <text x="232" y="204" fill="#f8fafc" fontSize="12" fontWeight="600" fontFamily="sans-serif">
+                <text x="232" y="204" fill="var(--ds-svg-text)" fontSize="12" fontWeight="600" fontFamily="sans-serif">
                   DES Workstations &amp; SPC
                 </text>
-                <text x="232" y="223" fill="#67e8f9" fontSize="9.5" fontFamily="monospace">
+                <text x="232" y="223" className="fill-cyan-800 dark:fill-cyan-300" fontSize="9.5" fontFamily="monospace">
                   Heap DES · EWMA/CUSUM · M/M/c
                 </text>
               </g>
@@ -389,15 +398,15 @@ export function FeaturedProjectVisual({
                 width="146"
                 height="180"
                 rx="10"
-                fill="#09151d"
-                stroke="#22d3ee"
-                strokeOpacity="0.5"
+                fill="var(--ds-svg-node)"
+                stroke="#0891b2"
+                strokeOpacity="0.55"
                 strokeWidth="1.4"
               />
-              <text x="492" y="72" fill="#22d3ee" fontSize="9.5" fontFamily="monospace">
+              <text x="492" y="72" className="fill-cyan-700 dark:fill-cyan-300" fontSize="9.5" fontFamily="monospace" fontWeight="600">
                 Output Workbench
               </text>
-              <text x="492" y="94" fill="#f8fafc" fontSize="13" fontWeight="700" fontFamily="sans-serif">
+              <text x="492" y="94" fill="var(--ds-svg-text)" fontSize="13" fontWeight="700" fontFamily="sans-serif">
                 3D Twin &amp; Lab
               </text>
 
@@ -407,32 +416,32 @@ export function FeaturedProjectVisual({
                   points="0,-18 18,-8 0,2 -18,-8"
                   fill="#10b981"
                   fillOpacity="0.24"
-                  stroke="#34d399"
+                  stroke="#059669"
                   strokeWidth="1.2"
                 />
                 <polygon
                   points="-18,-8 0,2 0,20 -18,10"
                   fill="#06b6d4"
-                  fillOpacity="0.18"
-                  stroke="#22d3ee"
+                  fillOpacity="0.2"
+                  stroke="#0891b2"
                   strokeWidth="1.2"
                 />
                 <polygon
                   points="18,-8 0,2 0,20 18,10"
-                  fill="#0f172a"
+                  className="fill-[#cfe6df] dark:fill-[#0f172a]"
                   fillOpacity="0.7"
-                  stroke="#34d399"
+                  stroke="#059669"
                   strokeWidth="1.2"
                 />
               </g>
 
-              <text x="492" y="172" fill="#cbd5e1" fontSize="9.5" fontFamily="monospace">
+              <text x="492" y="172" fill="var(--ds-svg-subtext)" fontSize="9.5" fontFamily="monospace">
                 ✓ Approval Gates
               </text>
-              <text x="492" y="190" fill="#cbd5e1" fontSize="9.5" fontFamily="monospace">
+              <text x="492" y="190" fill="var(--ds-svg-subtext)" fontSize="9.5" fontFamily="monospace">
                 ✓ jsPDF &amp; CSV Export
               </text>
-              <text x="492" y="208" fill="#34d399" fontSize="9.5" fontFamily="monospace">
+              <text x="492" y="208" className="fill-emerald-700 dark:fill-emerald-400" fontSize="9.5" fontFamily="monospace" fontWeight="600">
                 ✓ 12 tsx Test Suites
               </text>
             </svg>
@@ -452,17 +461,19 @@ export function FeaturedProjectVisual({
                     onClick={() => setFactoryFocus(mode.id)}
                     className={`rounded-[8px] border px-2.5 py-1 font-mono text-[10.5px] transition-colors cursor-pointer ${
                       factoryFocus === mode.id
-                        ? 'border-emerald-400/70 bg-emerald-500/15 text-emerald-200'
-                        : 'border-emerald-500/20 bg-[#09151d] text-slate-300 hover:border-emerald-500/45'
+                        ? 'border-emerald-700/70 bg-emerald-700 text-white dark:border-emerald-400/70 dark:bg-emerald-500/20 dark:text-emerald-200'
+                        : 'border-emerald-700/20 dark:border-emerald-500/20 bg-[#f8f4ec] dark:bg-[#09151d] text-wood-walnut dark:text-slate-300 hover:border-emerald-700/45 dark:hover:border-emerald-500/45'
                     }`}
                   >
                     {mode.label}
                   </button>
                 ))}
               </div>
-              <div className="rounded-[8px] border border-emerald-500/20 bg-[#040a0e] px-3 py-2 text-xs">
-                <p className="font-mono text-[10.5px] text-emerald-300">{activeMode.metric}</p>
-                <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-300">
+              <div className="rounded-[8px] border border-emerald-700/20 dark:border-emerald-500/20 bg-[#f8f4ec] dark:bg-[#040a0e] px-3 py-2 text-xs">
+                <p className="font-mono text-[10.5px] font-semibold text-emerald-800 dark:text-emerald-300">
+                  {activeMode.metric}
+                </p>
+                <p className="mt-0.5 text-[11.5px] leading-relaxed text-wood-walnut dark:text-slate-300">
                   {activeMode.detail}
                 </p>
               </div>
@@ -478,11 +489,11 @@ export function FeaturedProjectVisual({
       FORGEMIND_MODES.find((m) => m.id === forgeFocus) ?? FORGEMIND_MODES[0];
 
     return (
-      <div className="group/vis relative overflow-hidden rounded-[14px] border border-cyan-500/35 bg-[#050b16] text-slate-100 shadow-lg">
+      <div className="group/vis relative overflow-hidden rounded-[14px] border border-cyan-700/25 dark:border-cyan-500/35 bg-gradient-to-br from-[#e7eef6] via-[#f5f0e4] to-[#e8edf6] dark:from-[#040a15] dark:via-[#050b16] dark:to-[#070f1d] text-wood-ink dark:text-slate-100 shadow-lg">
         {/* Blueprint micro-grid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-25"
+          className="pointer-events-none absolute inset-0 opacity-20 dark:opacity-25"
           style={{
             backgroundImage:
               'linear-gradient(to right, rgba(34,211,238,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(34,211,238,0.14) 1px, transparent 1px)',
@@ -491,16 +502,16 @@ export function FeaturedProjectVisual({
         />
 
         {/* Top Bar */}
-        <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/20 bg-[#040812]/90 px-4 py-2.5">
-          <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300">
-            <Activity className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+        <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-cyan-700/15 dark:border-cyan-500/20 bg-[#f5f0e4]/85 dark:bg-[#040812]/90 px-4 py-2.5 backdrop-blur-sm">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-800 dark:text-cyan-300">
+            <Activity className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
             <span>Prognostics Workbench · D3 3D + Conformal</span>
           </div>
 
           <div
             role="group"
             aria-label="ForgeMind AI preview mode"
-            className="inline-flex rounded-[8px] border border-cyan-500/25 bg-[#091326] p-0.5"
+            className="inline-flex rounded-[8px] border border-cyan-700/20 dark:border-cyan-500/25 bg-[#e2ebf3]/90 dark:bg-[#091326] p-0.5"
           >
             <button
               type="button"
@@ -508,8 +519,8 @@ export function FeaturedProjectVisual({
               onClick={() => setViewMode('schematic')}
               className={`inline-flex items-center gap-1 rounded-[6px] px-2.5 py-1 font-mono text-[10.5px] transition-colors cursor-pointer ${
                 viewMode === 'schematic'
-                  ? 'bg-cyan-400 text-slate-950 font-semibold'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-cyan-700 text-white dark:bg-cyan-400 dark:text-slate-950 font-semibold'
+                  : 'text-wood-walnut dark:text-slate-300 hover:text-wood-ink dark:hover:text-white'
               }`}
             >
               <Layers className="h-3 w-3" aria-hidden="true" />
@@ -521,8 +532,8 @@ export function FeaturedProjectVisual({
               onClick={() => setViewMode('screenshot')}
               className={`inline-flex items-center gap-1 rounded-[6px] px-2.5 py-1 font-mono text-[10.5px] transition-colors cursor-pointer ${
                 viewMode === 'screenshot'
-                  ? 'bg-cyan-400 text-slate-950 font-semibold'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-cyan-700 text-white dark:bg-cyan-400 dark:text-slate-950 font-semibold'
+                  : 'text-wood-walnut dark:text-slate-300 hover:text-wood-ink dark:hover:text-white'
               }`}
             >
               <Eye className="h-3 w-3" aria-hidden="true" />
@@ -532,7 +543,7 @@ export function FeaturedProjectVisual({
         </div>
 
         {viewMode === 'screenshot' && liveScreenshot && !imgFailed ? (
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#040812]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5f0e4] dark:bg-[#040812]">
             <img
               src={liveScreenshot}
               alt={previewAlt}
@@ -543,9 +554,9 @@ export function FeaturedProjectVisual({
               onError={() => setImgFailed(true)}
               className="h-full w-full object-cover object-top transition-transform duration-500 group-hover/vis:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover/vis:scale-100"
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#040812] via-[#040812]/80 to-transparent px-4 py-2.5 font-mono text-[10.5px]">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-transparent px-4 py-2.5 font-mono text-[10.5px]">
               <span className="text-cyan-300">● Verified Vercel Deployment</span>
-              <span className="text-slate-300">FD002 · Histogram GBDT</span>
+              <span className="text-slate-200">FD002 · Histogram GBDT</span>
             </div>
           </div>
         ) : (
@@ -555,12 +566,12 @@ export function FeaturedProjectVisual({
               viewBox="0 0 640 272"
               role="img"
               aria-label={`Interactive prognostics diagram for ${title}: synthetic FD001-FD004 turbofan telemetry through 4 TS surrogates, RUL-binned conformal bands, and 5-policy D3 3D cost optimization`}
-              className="w-full h-auto rounded-[10px] border border-cyan-500/20 bg-[#040914]"
+              className="w-full h-auto rounded-[10px] border border-cyan-700/20 dark:border-cyan-500/20 bg-[#f6f3eb] dark:bg-[#040914]"
             >
               <defs>
                 <linearGradient id="fg-glow" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.2" />
-                  <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.08" />
+                  <stop offset="0%" stopColor="#0891b2" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="#d97706" stopOpacity="0.08" />
                 </linearGradient>
                 <marker
                   id="fg-arrow"
@@ -571,7 +582,7 @@ export function FeaturedProjectVisual({
                   markerHeight="5"
                   orient="auto"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2" />
                 </marker>
               </defs>
 
@@ -581,7 +592,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 164 136 C 192 136, 195 62, 224 62"
                 fill="none"
-                stroke="#22d3ee"
+                stroke="#0891b2"
                 strokeWidth="1.6"
                 strokeOpacity={forgeFocus === 'surrogates' ? '1' : '0.45'}
                 className={shouldReduceMotion ? '' : 'animate-svg-flow'}
@@ -590,7 +601,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 164 136 L 224 136"
                 fill="none"
-                stroke="#38bdf8"
+                stroke="#0284c7"
                 strokeWidth="1.8"
                 strokeOpacity={forgeFocus === 'conformal' ? '1' : '0.55'}
                 className={shouldReduceMotion ? '' : 'animate-svg-flow'}
@@ -599,7 +610,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 164 136 C 192 136, 195 210, 224 210"
                 fill="none"
-                stroke="#f59e0b"
+                stroke="#d97706"
                 strokeWidth="1.8"
                 strokeOpacity={forgeFocus === 'policy' ? '1' : '0.5'}
                 className={shouldReduceMotion ? '' : 'animate-svg-flow'}
@@ -609,7 +620,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 418 62 C 446 62, 446 136, 474 136"
                 fill="none"
-                stroke="#22d3ee"
+                stroke="#0891b2"
                 strokeWidth="1.5"
                 strokeOpacity="0.68"
                 className={shouldReduceMotion ? '' : 'animate-svg-flow-slow'}
@@ -618,7 +629,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 418 136 L 474 136"
                 fill="none"
-                stroke="#38bdf8"
+                stroke="#0284c7"
                 strokeWidth="1.6"
                 strokeOpacity="0.75"
                 className={shouldReduceMotion ? '' : 'animate-svg-flow'}
@@ -627,7 +638,7 @@ export function FeaturedProjectVisual({
               <path
                 d="M 418 210 C 446 210, 446 136, 474 136"
                 fill="none"
-                stroke="#f59e0b"
+                stroke="#d97706"
                 strokeWidth="1.6"
                 strokeOpacity="0.82"
                 className={shouldReduceMotion ? '' : 'animate-svg-flow'}
@@ -641,30 +652,30 @@ export function FeaturedProjectVisual({
                 width="144"
                 height="160"
                 rx="10"
-                fill="#091528"
-                stroke="#22d3ee"
-                strokeOpacity="0.45"
+                fill="var(--ds-svg-node)"
+                stroke="#0891b2"
+                strokeOpacity="0.55"
                 strokeWidth="1.4"
               />
-              <text x="26" y="82" fill="#22d3ee" fontSize="9.5" fontFamily="monospace">
+              <text x="26" y="82" className="fill-cyan-700 dark:fill-cyan-300" fontSize="9.5" fontFamily="monospace" fontWeight="600">
                 Synthetic Cohorts
               </text>
-              <text x="26" y="104" fill="#f8fafc" fontSize="13.5" fontWeight="700" fontFamily="sans-serif">
+              <text x="26" y="104" fill="var(--ds-svg-text)" fontSize="13.5" fontWeight="700" fontFamily="sans-serif">
                 FD001 – FD004
               </text>
-              <text x="26" y="126" fill="#94a3b8" fontSize="10" fontFamily="monospace">
+              <text x="26" y="126" fill="var(--ds-svg-subtext)" fontSize="10" fontFamily="monospace">
                 • 48 Units / Subset
               </text>
-              <text x="26" y="144" fill="#94a3b8" fontSize="10" fontFamily="monospace">
+              <text x="26" y="144" fill="var(--ds-svg-subtext)" fontSize="10" fontFamily="monospace">
                 • 21 Sensors (s1–s21)
               </text>
-              <text x="26" y="162" fill="#94a3b8" fontSize="10" fontFamily="monospace">
+              <text x="26" y="162" fill="var(--ds-svg-subtext)" fontSize="10" fontFamily="monospace">
                 • OS1–OS3 k-Means
               </text>
-              <text x="26" y="182" fill="#fbbf24" fontSize="9.5" fontFamily="monospace">
+              <text x="26" y="182" className="fill-amber-700 dark:fill-amber-300" fontSize="9.5" fontFamily="monospace" fontWeight="600">
                 45 / 20 / 15 / 20%
               </text>
-              <text x="26" y="200" fill="#38bdf8" fontSize="9" fontFamily="monospace">
+              <text x="26" y="200" className="fill-sky-700 dark:fill-sky-300" fontSize="9" fontFamily="monospace">
                 Zero Unit Leakage
               </text>
 
@@ -676,14 +687,17 @@ export function FeaturedProjectVisual({
                   width="206"
                   height="58"
                   rx="8"
-                  fill={forgeFocus === 'surrogates' ? '#0e253b' : '#081326'}
-                  stroke={forgeFocus === 'surrogates' ? '#22d3ee' : '#1e3a5f'}
+                  className={
+                    forgeFocus === 'surrogates'
+                      ? 'fill-[#dceef6] dark:fill-[#0e253b] stroke-cyan-600 dark:stroke-cyan-400'
+                      : 'fill-[var(--ds-svg-node)] stroke-cyan-700/30 dark:stroke-[#1e3a5f]'
+                  }
                   strokeWidth={forgeFocus === 'surrogates' ? '2' : '1.2'}
                 />
-                <text x="232" y="54" fill="#f8fafc" fontSize="12" fontWeight="600" fontFamily="sans-serif">
+                <text x="232" y="54" fill="var(--ds-svg-text)" fontSize="12" fontWeight="600" fontFamily="sans-serif">
                   4 TS RUL Surrogates
                 </text>
-                <text x="232" y="73" fill="#67e8f9" fontSize="9.5" fontFamily="monospace">
+                <text x="232" y="73" className="fill-cyan-800 dark:fill-cyan-300" fontSize="9.5" fontFamily="monospace">
                   Ridge · RF · HistGBDT · Seq ELM
                 </text>
               </g>
@@ -695,14 +709,17 @@ export function FeaturedProjectVisual({
                   width="206"
                   height="58"
                   rx="8"
-                  fill={forgeFocus === 'conformal' ? '#0e253b' : '#081326'}
-                  stroke={forgeFocus === 'conformal' ? '#38bdf8' : '#1e3a5f'}
+                  className={
+                    forgeFocus === 'conformal'
+                      ? 'fill-[#dceef6] dark:fill-[#0e253b] stroke-sky-600 dark:stroke-sky-400'
+                      : 'fill-[var(--ds-svg-node)] stroke-cyan-700/30 dark:stroke-[#1e3a5f]'
+                  }
                   strokeWidth={forgeFocus === 'conformal' ? '2' : '1.2'}
                 />
-                <text x="232" y="129" fill="#f8fafc" fontSize="12" fontWeight="600" fontFamily="sans-serif">
+                <text x="232" y="129" fill="var(--ds-svg-text)" fontSize="12" fontWeight="600" fontFamily="sans-serif">
                   Split Conformal [L, U]
                 </text>
-                <text x="232" y="148" fill="#7dd3fc" fontSize="9.5" fontFamily="monospace">
+                <text x="232" y="148" className="fill-sky-800 dark:fill-sky-300" fontSize="9.5" fontFamily="monospace">
                   RUL-Binned q̂ · (1 - α) Coverage
                 </text>
               </g>
@@ -714,14 +731,17 @@ export function FeaturedProjectVisual({
                   width="206"
                   height="58"
                   rx="8"
-                  fill={forgeFocus === 'policy' ? '#261e0c' : '#081326'}
-                  stroke={forgeFocus === 'policy' ? '#f59e0b' : '#1e3a5f'}
+                  className={
+                    forgeFocus === 'policy'
+                      ? 'fill-[#f9eed6] dark:fill-[#261e0c] stroke-amber-600 dark:stroke-amber-400'
+                      : 'fill-[var(--ds-svg-node)] stroke-cyan-700/30 dark:stroke-[#1e3a5f]'
+                  }
                   strokeWidth={forgeFocus === 'policy' ? '2' : '1.2'}
                 />
-                <text x="232" y="204" fill="#f8fafc" fontSize="12" fontWeight="600" fontFamily="sans-serif">
+                <text x="232" y="204" fill="var(--ds-svg-text)" fontSize="12" fontWeight="600" fontFamily="sans-serif">
                   5-Policy Episode Replay
                 </text>
-                <text x="232" y="223" fill="#fcd34d" fontSize="9.5" fontFamily="monospace">
+                <text x="232" y="223" className="fill-amber-800 dark:fill-amber-300" fontSize="9.5" fontFamily="monospace">
                   ŷ - q̂_bin &lt;= τ · Cp vs. Cf
                 </text>
               </g>
@@ -733,15 +753,15 @@ export function FeaturedProjectVisual({
                 width="146"
                 height="180"
                 rx="10"
-                fill="#091528"
-                stroke="#f59e0b"
-                strokeOpacity="0.52"
+                fill="var(--ds-svg-node)"
+                stroke="#d97706"
+                strokeOpacity="0.55"
                 strokeWidth="1.4"
               />
-              <text x="492" y="72" fill="#fbbf24" fontSize="9.5" fontFamily="monospace">
+              <text x="492" y="72" className="fill-amber-700 dark:fill-amber-300" fontSize="9.5" fontFamily="monospace" fontWeight="600">
                 Decision Workbench
               </text>
-              <text x="492" y="94" fill="#f8fafc" fontSize="13" fontWeight="700" fontFamily="sans-serif">
+              <text x="492" y="94" fill="var(--ds-svg-text)" fontSize="13" fontWeight="700" fontFamily="sans-serif">
                 10 Live Modules
               </text>
 
@@ -749,26 +769,26 @@ export function FeaturedProjectVisual({
               <path
                 d="M 494 148 Q 532 138 558 118 T 612 108"
                 fill="none"
-                stroke="#22d3ee"
+                stroke="#0891b2"
                 strokeWidth="1.8"
               />
               <path
                 d="M 494 156 Q 532 150 558 134 T 612 128"
                 fill="none"
-                stroke="#f59e0b"
+                stroke="#d97706"
                 strokeWidth="1.4"
                 strokeDasharray="3 3"
               />
-              <circle cx="558" cy="118" r="3.5" fill="#22d3ee" />
-              <circle cx="558" cy="134" r="3.5" fill="#f59e0b" />
+              <circle cx="558" cy="118" r="3.5" fill="#0891b2" />
+              <circle cx="558" cy="134" r="3.5" fill="#d97706" />
 
-              <text x="492" y="174" fill="#cbd5e1" fontSize="9.5" fontFamily="monospace">
+              <text x="492" y="174" fill="var(--ds-svg-subtext)" fontSize="9.5" fontFamily="monospace">
                 ✓ D3 3D Cost Surface
               </text>
-              <text x="492" y="192" fill="#cbd5e1" fontSize="9.5" fontFamily="monospace">
+              <text x="492" y="192" fill="var(--ds-svg-subtext)" fontSize="9.5" fontFamily="monospace">
                 ✓ 3-Page jsPDF Report
               </text>
-              <text x="492" y="210" fill="#22d3ee" fontSize="9.5" fontFamily="monospace">
+              <text x="492" y="210" className="fill-cyan-700 dark:fill-cyan-300" fontSize="9.5" fontFamily="monospace" fontWeight="600">
                 ✓ 32 tsx Engine Tests
               </text>
             </svg>
@@ -788,17 +808,19 @@ export function FeaturedProjectVisual({
                     onClick={() => setForgeFocus(mode.id)}
                     className={`rounded-[8px] border px-2.5 py-1 font-mono text-[10.5px] transition-colors cursor-pointer ${
                       forgeFocus === mode.id
-                        ? 'border-cyan-400/75 bg-cyan-500/15 text-cyan-200'
-                        : 'border-cyan-500/20 bg-[#081326] text-slate-300 hover:border-cyan-400/45'
+                        ? 'border-cyan-700/75 bg-cyan-700 text-white dark:border-cyan-400/75 dark:bg-cyan-500/20 dark:text-cyan-200'
+                        : 'border-cyan-700/20 dark:border-cyan-500/20 bg-[#f6f3eb] dark:bg-[#081326] text-wood-walnut dark:text-slate-300 hover:border-cyan-700/45 dark:hover:border-cyan-400/45'
                     }`}
                   >
                     {mode.label}
                   </button>
                 ))}
               </div>
-              <div className="rounded-[8px] border border-cyan-500/20 bg-[#040914] px-3 py-2 text-xs">
-                <p className="font-mono text-[10.5px] text-amber-300">{activeForgeMode.metric}</p>
-                <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-300">
+              <div className="rounded-[8px] border border-cyan-700/20 dark:border-cyan-500/20 bg-[#f6f3eb] dark:bg-[#040914] px-3 py-2 text-xs">
+                <p className="font-mono text-[10.5px] font-semibold text-amber-800 dark:text-amber-300">
+                  {activeForgeMode.metric}
+                </p>
+                <p className="mt-0.5 text-[11.5px] leading-relaxed text-wood-walnut dark:text-slate-300">
                   {activeForgeMode.detail}
                 </p>
               </div>

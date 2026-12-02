@@ -18,6 +18,7 @@ import {
   dampScalar,
   MATERIAL_FINISHES,
   projectNdcPointToViewport,
+  resolveAnnotationCollisions,
   STUDIO_MODELS,
   type CameraPose,
   type CameraPresetId,
@@ -630,7 +631,12 @@ export class ThreeStudioEngine {
         visible: screen.visible,
       });
     }
-    this.callbacks.onAnnotationsUpdate(projected);
+    const separated = resolveAnnotationCollisions(
+      projected,
+      this.lastWidth,
+      this.lastHeight,
+    );
+    this.callbacks.onAnnotationsUpdate(separated);
   }
 
   private readonly onContextLost = (e: Event) => {

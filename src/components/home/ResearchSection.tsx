@@ -12,6 +12,7 @@ import {
   Compass,
   Copy,
   Database,
+  Download,
   FileText,
   FlaskConical,
   ShieldCheck,
@@ -32,6 +33,10 @@ import {
 import { DESIGN_TOKENS } from '../../styles/designSystem';
 import { resolveStudioModelId } from '../../three/studioConfig';
 import type { ExperimentStage, ResearchManuscript } from '../../types/portfolio';
+import {
+  researchStudiesToCsv,
+  triggerTextFileDownload,
+} from '../../utils/portfolioDataExport';
 import {
   buildManuscriptBibTeX,
   countResearchExperimentsByStage,
@@ -136,16 +141,11 @@ export function ResearchSection({ expanded = false }: ResearchSectionProps) {
   return (
     <section
       id="research"
-      className={`relative border-b border-wood-subtle dark:border-slate-800/80 bg-wood-alt dark:bg-[#080e1c] ${
-        expanded ? 'py-10 sm:py-14' : DESIGN_TOKENS.spacing.sectionY
+      className={`relative border-b border-wood-subtle dark:border-slate-800/80 bg-wood-alt dark:bg-[#0e121a] ${
+        expanded ? 'py-10 sm:py-12' : DESIGN_TOKENS.spacing.sectionY
       }`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 ambient-section-light"
-      />
-
-      <div className={`relative ${DESIGN_TOKENS.spacing.container} space-y-10`}>
+      <div className={`relative ${DESIGN_TOKENS.spacing.container} space-y-8`}>
         {!expanded && (
           <SectionHeading
             index="03"
@@ -158,9 +158,9 @@ export function ResearchSection({ expanded = false }: ResearchSectionProps) {
         )}
 
         {/* Academic Integrity & Unpublished Scope Notice */}
-        <div className="flex items-start gap-3 rounded-[12px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#0b1222] px-4 py-3.5 text-xs text-wood-muted dark:text-slate-400">
+        <div className="flex items-start gap-3 rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#11151f] px-4 py-3 text-xs text-wood-muted dark:text-slate-400">
           <ShieldCheck
-            className="mt-0.5 h-4 w-4 shrink-0 text-cyan-700 dark:text-cyan-400"
+            className="mt-0.5 h-4 w-4 shrink-0 text-blue-700 dark:text-cyan-400"
             aria-hidden="true"
           />
           <p className="leading-relaxed">
@@ -171,52 +171,98 @@ export function ResearchSection({ expanded = false }: ResearchSectionProps) {
           </p>
         </div>
 
-        {/* Research Profile at a Glance (3 Connected Threads) */}
+        {/* Comparative Research & Benchmark Matrix Table */}
         <SurfaceCard className="overflow-hidden p-0">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#060b16] px-5 py-3">
-            <span className="font-mono text-xs font-semibold text-wood-ink dark:text-slate-100">
-              Research Profile at a Glance · Three Connected Threads
-            </span>
-            <span className="font-mono text-[11px] text-cyan-700 dark:text-cyan-400">
-              {RESEARCH_MANUSCRIPTS.length} Unpublished Studies · {RESEARCH_PUBLISHED_RECORDS.length} Published Papers
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-wood-subtle dark:border-slate-800/80 bg-wood-inset/60 dark:bg-[#151a24] px-5 py-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="font-mono text-xs font-semibold text-wood-ink dark:text-slate-100">
+                Comparative Research &amp; Benchmark Matrix
+              </span>
+              <span className="font-mono text-[11px] text-blue-700 dark:text-cyan-400 tabular-nums">
+                {RESEARCH_MANUSCRIPTS.length} Unpublished Studies · {RESEARCH_PUBLISHED_RECORDS.length} Published
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                triggerTextFileDownload(
+                  researchStudiesToCsv(RESEARCH_MANUSCRIPTS),
+                  'ibtashamur_research_studies_matrix.csv',
+                )
+              }
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-[7px] border border-wood-default dark:border-slate-700 bg-wood-surface dark:bg-[#11151f] px-2.5 py-1 font-mono text-[11px] font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-600/60 hover:text-blue-700 dark:hover:text-cyan-300 cursor-pointer"
+            >
+              <Download className="h-3 w-3" aria-hidden="true" />
+              <span>Export CSV</span>
+            </button>
           </div>
-          <div className="divide-y divide-wood-subtle dark:divide-slate-800/70">
-            {RESEARCH_MANUSCRIPTS.map((study, idx) => (
-              <div
-                key={study.id}
-                className="grid gap-3 px-5 py-3.5 md:grid-cols-12 md:items-center"
-              >
-                <div className="md:col-span-3 space-y-0.5">
-                  <p className="font-mono text-[10px] text-cyan-700 dark:text-cyan-400">
-                    THREAD 0{idx + 1} · {study.status.toUpperCase()}
-                  </p>
-                  <p className="text-xs font-semibold text-wood-ink dark:text-slate-100">
-                    {study.domain}
-                  </p>
-                </div>
-                <p className="text-xs text-wood-walnut dark:text-slate-300 md:col-span-5">
-                  {study.centralQuestion ?? study.researchQuestions?.[0]}
-                </p>
-                <div className="flex flex-wrap items-center justify-between gap-2 md:col-span-4 md:justify-end">
-                  <span className="font-mono text-[11px] text-wood-muted dark:text-slate-400">
-                    {study.methods.slice(0, 4).join(' · ')}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleOpenOverview(study, 'summary')}
-                    className="font-mono text-[11px] font-medium text-blue-700 dark:text-cyan-300 hover:underline cursor-pointer"
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[740px] text-left text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-wood-subtle dark:border-slate-800/70 font-mono text-[10.5px] text-wood-muted dark:text-slate-400">
+                  <th className="py-2.5 pl-5 pr-3 font-medium">Thread</th>
+                  <th className="py-2.5 px-3 font-medium">Study &amp; Central Question</th>
+                  <th className="py-2.5 px-3 font-medium">Benchmarks / Data</th>
+                  <th className="py-2.5 px-3 font-medium">Core Methods</th>
+                  <th className="py-2.5 px-3 font-medium">Status</th>
+                  <th className="py-2.5 pl-3 pr-5 text-right font-medium">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-wood-subtle dark:divide-slate-800/70">
+                {RESEARCH_MANUSCRIPTS.map((study, idx) => (
+                  <tr
+                    key={study.id}
+                    className="align-top transition-colors hover:bg-wood-hover/55 dark:hover:bg-[#151a24]/60"
                   >
-                    Overview →
-                  </button>
-                </div>
-              </div>
-            ))}
+                    <td className="py-3 pl-5 pr-3 font-mono text-[11px] font-semibold text-blue-700 dark:text-cyan-400 whitespace-nowrap tabular-nums">
+                      0{idx + 1} · {study.domain.split('&')[0]?.trim()}
+                    </td>
+                    <td className="py-3 px-3 max-w-xs">
+                      <Link
+                        to={`/research/${study.id}`}
+                        className="font-semibold text-wood-ink dark:text-slate-100 hover:text-blue-700 dark:hover:text-cyan-300"
+                      >
+                        {study.cardTitle ?? study.title}
+                      </Link>
+                      <p className="mt-0.5 text-[11.5px] leading-snug text-wood-muted dark:text-slate-400">
+                        {study.centralQuestion ?? study.researchQuestions?.[0]}
+                      </p>
+                    </td>
+                    <td className="py-3 px-3 font-mono text-[11px] text-wood-walnut dark:text-slate-300 max-w-[180px]">
+                      {study.datasetsOrBenchmarks}
+                    </td>
+                    <td className="py-3 px-3 font-mono text-[11px] text-wood-muted dark:text-slate-400 max-w-[180px]">
+                      {study.methods.slice(0, 4).join(' · ')}
+                    </td>
+                    <td className="py-3 px-3 font-mono text-[11px] text-wood-muted dark:text-slate-400 whitespace-nowrap">
+                      {study.status}
+                    </td>
+                    <td className="py-3 pl-3 pr-5 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-3 font-mono text-[11px]">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenOverview(study, 'summary')}
+                          className="font-medium text-blue-700 dark:text-cyan-300 hover:underline cursor-pointer"
+                        >
+                          Overview
+                        </button>
+                        <Link
+                          to={`/studio?model=${resolveStudioModelId(study.id)}`}
+                          className="text-wood-muted dark:text-slate-400 hover:text-blue-700 dark:hover:text-cyan-300"
+                        >
+                          3D ↗
+                        </Link>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </SurfaceCard>
 
         {/* Three Individual Research Cards */}
-        <div className="space-y-6">
+        <div className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1">
               <p className="font-mono text-xs text-cyan-700 dark:text-cyan-400">
@@ -247,7 +293,7 @@ export function ResearchSection({ expanded = false }: ResearchSectionProps) {
                       className={`min-h-[38px] rounded-[10px] border px-3.5 py-2 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap shrink-0 cursor-pointer ${
                         active
                           ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500/80 dark:bg-blue-600/20 dark:text-cyan-200'
-                          : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#0b1222] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                          : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#11151f] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
                       {domain}
@@ -286,9 +332,9 @@ export function ResearchSection({ expanded = false }: ResearchSectionProps) {
                       <div className="space-y-2">
                         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
                           <span className="text-cyan-700 dark:text-cyan-400 font-semibold">
-                            STUDY 0{idx + 1} · {paper.domain}
+                            Study 0{idx + 1} · {paper.domain}
                           </span>
-                          <span className="rounded-[6px] border border-wood-default dark:border-slate-700/80 bg-wood-inset dark:bg-[#060b16] px-2 py-0.5 text-[10px] font-semibold text-wood-walnut dark:text-slate-300">
+                          <span className="text-[10.5px] font-medium text-wood-muted dark:text-slate-400">
                             {paper.status}
                           </span>
                         </div>
@@ -307,21 +353,14 @@ export function ResearchSection({ expanded = false }: ResearchSectionProps) {
                         {paper.abstract}
                       </p>
 
-                      {/* Technical Approach Tags */}
-                      <div className="space-y-1.5">
+                      {/* Technical Approach Summary */}
+                      <div className="space-y-1">
                         <p className="font-mono text-[10px] text-wood-muted dark:text-slate-500">
-                          TECHNICAL APPROACH &amp; BENCHMARKS
+                          Technical Approach &amp; Benchmarks
                         </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {paper.methods.map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-[6px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] px-2 py-0.5 font-mono text-[10px] text-wood-walnut dark:text-slate-300"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
+                        <p className="font-mono text-[11px] leading-relaxed text-wood-walnut dark:text-slate-300">
+                          {paper.methods.join(' · ')}
+                        </p>
                       </div>
 
                       {/* Structured Quick-View Details + Expandable Limitations/Directions */}
@@ -532,7 +571,7 @@ export function ResearchSection({ expanded = false }: ResearchSectionProps) {
                       className={`min-h-[40px] sm:min-h-[38px] rounded-[10px] border px-3.5 py-2 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap shrink-0 cursor-pointer ${
                         active
                           ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500/80 dark:bg-blue-600/20 dark:text-cyan-200'
-                          : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#0b1222] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                          : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#11151f] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
                       {tab.label} ({experimentCounts[tab.id]})
@@ -856,7 +895,7 @@ export function ResearchSection({ expanded = false }: ResearchSectionProps) {
                     className={`min-h-[36px] rounded-[8px] border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                       active
                         ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-cyan-400/70 dark:bg-blue-600/20 dark:text-cyan-200'
-                        : 'border-wood-subtle bg-wood-inset text-wood-muted hover:text-wood-ink dark:border-slate-800 dark:bg-[#060b16] dark:text-slate-400 dark:hover:text-slate-200'
+                        : 'border-wood-subtle bg-wood-inset text-wood-muted hover:text-wood-ink dark:border-slate-800 dark:bg-[#151a24] dark:text-slate-400 dark:hover:text-slate-200'
                     }`}
                   >
                     {tab.label}
@@ -868,7 +907,7 @@ export function ResearchSection({ expanded = false }: ResearchSectionProps) {
             {overviewTab === 'summary' && (
               <div className="space-y-4">
                 {activePaper.workingTitle && (
-                  <div className="rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] p-3.5 space-y-1">
+                  <div className="rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] p-3.5 space-y-1">
                     <p className="font-mono text-[10px] text-wood-muted dark:text-slate-500">
                       WORKING MANUSCRIPT TITLE · {activePaper.status.toUpperCase()}
                     </p>
@@ -927,7 +966,7 @@ export function ResearchSection({ expanded = false }: ResearchSectionProps) {
                     {activePaper.methods.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-[6px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] px-2.5 py-1 font-mono text-[11px] text-wood-walnut dark:text-slate-300"
+                        className="rounded-[6px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] px-2.5 py-1 font-mono text-[11px] text-wood-walnut dark:text-slate-300"
                       >
                         {tag}
                       </span>
@@ -943,7 +982,7 @@ export function ResearchSection({ expanded = false }: ResearchSectionProps) {
                     {(activePaper.methodologySteps ?? []).map((step, i) => (
                       <li
                         key={step}
-                        className="rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] p-3"
+                        className="rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] p-3"
                       >
                         <span className="font-mono text-[11px] font-semibold text-cyan-700 dark:text-cyan-400 mr-2">
                           0{i + 1}.

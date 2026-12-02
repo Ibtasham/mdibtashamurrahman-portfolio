@@ -32,6 +32,7 @@ test('all referenced public assets exist on disk with non-zero file size', () =>
     PROFILE.guidePortrait,
     PROFILE.hologramPortrait,
     PROFILE.links.cvPdf,
+    PROFILE.links.cvDocx,
     PROFILE.links.researchOdysseyCertificate,
     ABOUT_STORY.portrait.src,
   ]);

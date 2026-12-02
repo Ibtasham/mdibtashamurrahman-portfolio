@@ -6,7 +6,6 @@ import {
   ChevronUp,
   Compass,
   Cpu,
-  Download,
   GraduationCap,
   Images,
   Layers,
@@ -32,7 +31,7 @@ import {
 import { ArchiveLightboxModal } from '../ui/ArchiveLightboxModal';
 import { ArchiveMediaFrame } from '../ui/ArchiveMediaFrame';
 import { Badge } from '../ui/Badge';
-import { ExternalLinkButton } from '../ui/Button';
+import { CvActionBar } from '../ui/CvDownloadActions';
 import { SectionHeading } from '../ui/SectionHeading';
 import { SectionReveal } from '../ui/SectionReveal';
 import { SurfaceCard } from '../ui/SurfaceCard';
@@ -71,7 +70,7 @@ export function AboutPreview({ expanded = false }: AboutPreviewProps) {
     <section
       id="about"
       className={`border-b border-wood-subtle dark:border-slate-800/80 ${
-        expanded ? 'bg-wood-canvas dark:bg-[#050914]' : 'bg-wood-alt dark:bg-[#080e1c]'
+        expanded ? 'bg-wood-canvas dark:bg-[#090b10]' : 'bg-wood-alt dark:bg-[#0e121a]'
       } ${DESIGN_TOKENS.spacing.sectionY}`}
     >
       <div className={`${DESIGN_TOKENS.spacing.container} ${DESIGN_TOKENS.spacing.sectionStack}`}>
@@ -92,7 +91,7 @@ export function AboutPreview({ expanded = false }: AboutPreviewProps) {
               {expanded && (
                 <SurfaceCard className="overflow-hidden p-2.5">
                   <figure className="space-y-3">
-                    <div className="aspect-[4/5] w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#060b16]">
+                    <div className="aspect-[4/5] w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset dark:bg-[#151a24]">
                       <img
                         src={ABOUT_STORY.portrait.src}
                         alt={ABOUT_STORY.portrait.alt}
@@ -116,25 +115,25 @@ export function AboutPreview({ expanded = false }: AboutPreviewProps) {
               )}
 
               <SurfaceCard className="grid grid-cols-2 gap-px overflow-hidden bg-wood-subtle dark:bg-slate-800/60">
-                <div className="bg-wood-surface dark:bg-[#0b1222] p-3.5">
+                <div className="bg-wood-surface dark:bg-[#11151f] p-3.5">
                   <p className="font-mono text-[11px] text-wood-muted dark:text-slate-400">Standing</p>
                   <p className="mt-1 text-xs font-medium text-wood-ink dark:text-slate-100">
                     {PROFILE.academicStanding}
                   </p>
                 </div>
-                <div className="bg-wood-surface dark:bg-[#0b1222] p-3.5">
+                <div className="bg-wood-surface dark:bg-[#11151f] p-3.5">
                   <p className="font-mono text-[11px] text-wood-muted dark:text-slate-400">Session</p>
                   <p className="mt-1 font-mono text-xs font-medium text-cyan-700 dark:text-cyan-300 tabular-nums">
                     {PROFILE.session} · B.Sc. IPE
                   </p>
                 </div>
-                <div className="bg-wood-surface dark:bg-[#0b1222] p-3.5">
+                <div className="bg-wood-surface dark:bg-[#11151f] p-3.5">
                   <p className="font-mono text-[11px] text-wood-muted dark:text-slate-400">Origin</p>
                   <p className="mt-1 text-xs font-medium text-wood-ink dark:text-slate-200">
                     Begumganj, Noakhali
                   </p>
                 </div>
-                <div className="bg-wood-surface dark:bg-[#0b1222] p-3.5">
+                <div className="bg-wood-surface dark:bg-[#11151f] p-3.5">
                   <p className="font-mono text-[11px] text-wood-muted dark:text-slate-400">Languages</p>
                   <p className="mt-1 text-xs font-medium text-wood-ink dark:text-slate-200">
                     Bengali · English
@@ -142,25 +141,53 @@ export function AboutPreview({ expanded = false }: AboutPreviewProps) {
                 </div>
               </SurfaceCard>
 
-              <div className="flex flex-wrap gap-3">
-                <ExternalLinkButton
-                  href={PROFILE.links.cvPdf}
-                  download="MD_Ibtashamur_Rahman_CV.pdf"
-                  variant="secondary"
-                  size="sm"
-                  className="w-full"
-                >
-                  <Download className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
-                  <span>Download Verified CV (PDF)</span>
-                </ExternalLinkButton>
-              </div>
+              <CvActionBar layout="grid" showPreview />
+
+              {!expanded && (
+                <SurfaceCard className="overflow-hidden p-0">
+                  <div className="flex items-center justify-between border-b border-wood-subtle dark:border-slate-800/80 bg-wood-inset/60 dark:bg-[#151a24] px-4 py-2.5">
+                    <span className="font-mono text-[11px] font-semibold text-wood-ink dark:text-slate-100">
+                      Academic Ledger Summary
+                    </span>
+                    <span className="font-mono text-[10.5px] text-wood-muted dark:text-slate-400 tabular-nums">
+                      {EDUCATION.length} Stages
+                    </span>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs border-collapse">
+                      <thead>
+                        <tr className="border-b border-wood-subtle dark:border-slate-800/70 font-mono text-[10px] text-wood-muted dark:text-slate-400">
+                          <th className="py-2 pl-4 pr-2 font-medium">Institution</th>
+                          <th className="py-2 px-2 font-medium">Credential</th>
+                          <th className="py-2 pl-2 pr-4 text-right font-medium">Period</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-wood-subtle dark:divide-slate-800/70">
+                        {EDUCATION.map((edu) => (
+                          <tr key={edu.id} className="hover:bg-wood-hover/60 dark:hover:bg-[#151a24]/60">
+                            <td className="py-2 pl-4 pr-2 font-medium text-wood-ink dark:text-slate-100">
+                              {edu.institution.split(',')[0]}
+                            </td>
+                            <td className="py-2 px-2 font-mono text-[11px] text-blue-700 dark:text-cyan-300 tabular-nums">
+                              {edu.status === 'Current' ? 'B.Sc. IPE' : edu.grade}
+                            </td>
+                            <td className="py-2 pl-2 pr-4 text-right font-mono text-[10.5px] text-wood-muted dark:text-slate-400 whitespace-nowrap tabular-nums">
+                              {edu.period}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </SurfaceCard>
+              )}
             </div>
 
             {/* Introduction, Biography & Four Dimensions */}
-            <div className="min-w-0 space-y-6 lg:col-span-7">
-              <SurfaceCard variant="accent" className="p-6 space-y-3">
+            <div className="min-w-0 space-y-5 lg:col-span-7">
+              <SurfaceCard variant="accent" className="p-5 sm:p-6 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                  <span className="text-cyan-700 dark:text-cyan-400">
+                  <span className="text-blue-700 dark:text-cyan-400 font-medium">
                     Personal Introduction
                   </span>
                   <span className="text-wood-muted dark:text-slate-400">
@@ -172,14 +199,14 @@ export function AboutPreview({ expanded = false }: AboutPreviewProps) {
                 </p>
               </SurfaceCard>
 
-              <SurfaceCard className="p-6 space-y-4">
-                <div className="flex items-center gap-2 border-b border-wood-subtle dark:border-slate-800/80 pb-3">
+              <SurfaceCard className="p-5 sm:p-6 space-y-3.5">
+                <div className="flex items-center gap-2 border-b border-wood-subtle dark:border-slate-800/80 pb-2.5">
                   <Layers className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                   <h3 className="text-sm font-semibold text-wood-ink dark:text-slate-100">
                     Professional Biography
                   </h3>
                 </div>
-                <div className="space-y-3.5">
+                <div className="space-y-3">
                   {ABOUT_STORY.biographyParagraphs.map((paragraph, index) => (
                     <p
                       key={index}
@@ -257,7 +284,7 @@ export function AboutPreview({ expanded = false }: AboutPreviewProps) {
                         className={`min-h-[40px] sm:min-h-[34px] rounded-[8px] border px-3 sm:px-2.5 py-1.5 sm:py-1 text-xs sm:text-[11px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 ${
                           active
                             ? 'border-blue-600/80 dark:border-blue-500/80 bg-blue-50 dark:bg-blue-600/20 text-blue-900 dark:text-cyan-200'
-                            : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] text-wood-muted dark:text-slate-400 hover:border-wood-default dark:hover:border-slate-700 hover:text-wood-ink dark:hover:text-slate-200'
+                            : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] text-wood-muted dark:text-slate-400 hover:border-wood-default dark:hover:border-slate-700 hover:text-wood-ink dark:hover:text-slate-200'
                         }`}
                       >
                         {tab.label}
@@ -277,8 +304,8 @@ export function AboutPreview({ expanded = false }: AboutPreviewProps) {
                         aria-hidden="true"
                         className={`absolute top-5 -left-6 h-3.5 w-3.5 rounded-[3px] border ${
                           edu.status === 'Current'
-                            ? 'border-cyan-600 dark:border-cyan-300 bg-wood-surface dark:bg-[#050914] shadow-[0_0_0_3px_rgba(14,116,144,0.14)] dark:shadow-[0_0_0_3px_rgba(34,211,238,0.14)]'
-                            : 'border-blue-600/70 dark:border-blue-500/70 bg-wood-surface dark:bg-[#0b1222]'
+                            ? 'border-cyan-600 dark:border-cyan-300 bg-wood-surface dark:bg-[#090b10] shadow-[0_0_0_3px_rgba(14,116,144,0.14)] dark:shadow-[0_0_0_3px_rgba(34,211,238,0.14)]'
+                            : 'border-blue-600/70 dark:border-blue-500/70 bg-wood-surface dark:bg-[#11151f]'
                         }`}
                       />
                       <SurfaceCard className="p-5 space-y-2.5">
@@ -342,7 +369,7 @@ export function AboutPreview({ expanded = false }: AboutPreviewProps) {
                                         setLightboxState({ item: photo, items: eduPhotos })
                                       }
                                       aria-label={`Inspect photograph: ${photo.associatedRecord}`}
-                                      className="group overflow-hidden rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] text-left transition-colors hover:border-blue-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
+                                      className="group overflow-hidden rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] text-left transition-colors hover:border-blue-500/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
                                     >
                                       <ArchiveMediaFrame
                                         src={photo.src}
@@ -375,7 +402,7 @@ export function AboutPreview({ expanded = false }: AboutPreviewProps) {
                       Technical &amp; Operational Capabilities
                     </h3>
                     <span className={DESIGN_TOKENS.typography.monoMicro}>
-                      Verified Toolkit
+                      Engineering Toolkit
                     </span>
                   </div>
 

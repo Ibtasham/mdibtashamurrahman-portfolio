@@ -406,3 +406,31 @@ test('primeBrowserAudioOutput fails gracefully in SSR and headless Node contexts
   });
 });
 
+test('computeAmbientHero25DWave produces smooth bounded oscillation and honors reduced motion', async () => {
+  const { computeAmbientHero25DWave } = await import('./virtualGuide');
+
+  const waveA = computeAmbientHero25DWave(1.25, false);
+  const waveB = computeAmbientHero25DWave(2.8, false);
+  assert.ok(Math.abs(waveA.normX) > 0 && Math.abs(waveA.normX) <= 0.45);
+  assert.ok(Math.abs(waveA.normY) > 0 && Math.abs(waveA.normY) <= 0.35);
+  assert.notDeepEqual(waveA, waveB);
+
+  assert.deepEqual(computeAmbientHero25DWave(1.25, true), { normX: 0, normY: 0 });
+  assert.deepEqual(computeAmbientHero25DWave(Number.NaN, false), { normX: 0, normY: 0 });
+});
+
+test('tour steps reflect updated projects/CV copy and splitNarrationIntoChunks subdivides extra-long sentences', async () => {
+  const { splitNarrationIntoChunks } = await import('./virtualGuide');
+
+  const projectsStep = VIRTUAL_GUIDE_TOUR_STEPS[1];
+  const contactStep = VIRTUAL_GUIDE_TOUR_STEPS[7];
+  assert.ok(projectsStep.speech.includes('TypeScript'));
+  assert.ok(projectsStep.speech.includes('Discrete-Event Simulation'));
+  assert.ok(projectsStep.speech.includes('Three.js'));
+  assert.ok(contactStep.speech.includes('PDF or Word CV'));
+
+  const projectChunks = splitNarrationIntoChunks(projectsStep.speech);
+  assert.equal(projectChunks.length, 2);
+  assert.ok(projectChunks.every((chunk) => chunk.length > 40 && chunk.length < 240));
+});
+

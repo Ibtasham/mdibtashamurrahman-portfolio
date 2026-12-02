@@ -389,13 +389,16 @@ export function IndustrialStudioViewport({
   const activeChip = isLightSurface
     ? 'border-blue-600 bg-blue-600 text-white'
     : 'border-cyan-400 bg-cyan-500/20 text-cyan-200';
+  const toggleActiveChip = isLightSurface
+    ? 'border-blue-700/65 bg-blue-50 text-blue-800 shadow-sm'
+    : 'border-cyan-400/70 bg-cyan-500/18 text-cyan-200 shadow-sm';
 
   const wrapperClassName =
     mode === 'fullscreen'
-      ? 'relative flex h-[100dvh] w-screen flex-col lg:flex-row overflow-hidden select-none bg-wood-inset dark:bg-[#050914]'
+      ? 'relative flex h-[100dvh] w-screen flex-col lg:flex-row overflow-hidden select-none bg-wood-inset dark:bg-[#090b10]'
       : `relative flex flex-col md:flex-row ${
           heightClassName ?? 'min-h-[520px] md:h-[560px]'
-        } w-full overflow-hidden rounded-[16px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#050914]`;
+        } w-full overflow-hidden rounded-[16px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#090b10]`;
 
   if (webglError) {
     return (
@@ -406,8 +409,8 @@ export function IndustrialStudioViewport({
         data-model={activeModel}
         className={
           mode === 'fullscreen'
-            ? 'h-[100dvh] w-screen overflow-hidden bg-[#070d1b]'
-            : `w-full overflow-hidden rounded-[16px] border border-slate-800 bg-[#070d1b] ${
+            ? 'h-[100dvh] w-screen overflow-hidden bg-[#151a24]'
+            : `w-full overflow-hidden rounded-[16px] border border-slate-800 bg-[#151a24] ${
                 heightClassName ?? 'min-h-[520px]'
               }`
         }
@@ -468,7 +471,7 @@ export function IndustrialStudioViewport({
 
         {/* Lazy-loaded Engine Spinner before First Frame */}
         {!engineReady && (
-          <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2.5 bg-[#050914] text-slate-200">
+          <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2.5 bg-[#090b10] text-slate-200">
             <Loader2 className="h-6 w-6 animate-spin motion-reduce:animate-none text-cyan-400" aria-hidden="true" />
             <p className="font-mono text-xs text-slate-300">
               Loading 3D Engineering Laboratory · {modelSpec.shortTitle}
@@ -478,7 +481,7 @@ export function IndustrialStudioViewport({
 
         {/* Drag-and-drop highlight border */}
         {dragActive && (
-          <div className="pointer-events-none absolute inset-3 z-20 flex items-center justify-center rounded-[14px] border-2 border-dashed border-cyan-400 bg-[#050914]/90 text-center">
+          <div className="pointer-events-none absolute inset-3 z-20 flex items-center justify-center rounded-[14px] border-2 border-dashed border-cyan-400 bg-[#090b10]/90 text-center">
             <p className="font-mono text-sm font-semibold text-cyan-200">
               Drop .GLB, .GLTF, or .STL file to inspect on the studio plinth
             </p>
@@ -487,7 +490,7 @@ export function IndustrialStudioViewport({
 
         {/* CAD Loading Overlay (No backdrop-blur over WebGL) */}
         {customLoading && (
-          <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-[#050914]/88">
+          <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-[#090b10]/88">
             <Loader2 className="h-6 w-6 animate-spin motion-reduce:animate-none text-cyan-400" aria-hidden="true" />
             <p className="font-mono text-xs text-slate-200">
               Normalizing geometry onto rotary plinth...
@@ -523,7 +526,7 @@ export function IndustrialStudioViewport({
                         : 'border-cyan-300 bg-[#0284c7] text-white font-semibold shadow-md'
                       : isLightSurface
                         ? 'border-wood-default bg-wood-surface/95 text-wood-ink hover:border-blue-600'
-                        : 'border-slate-700 bg-[#081022]/96 text-slate-100 hover:border-cyan-400'
+                        : 'border-slate-700 bg-[#11151f]/96 text-slate-100 hover:border-cyan-400'
                   }`}
                 >
                   <span
@@ -635,7 +638,7 @@ export function IndustrialStudioViewport({
                 title="Toggle 3D callout labels (L)"
                 aria-label="Toggle 3D technical labels"
                 className={`inline-flex h-[38px] sm:h-[36px] items-center gap-1.5 rounded-[10px] border px-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                  showAnnotations ? activeChip : overlaySurface
+                  showAnnotations ? toggleActiveChip : overlaySurface
                 }`}
               >
                 <Tag className="h-3.5 w-3.5" aria-hidden="true" />
@@ -653,7 +656,7 @@ export function IndustrialStudioViewport({
                   : 'Open educational engineering guide'
               }
               className={`inline-flex h-[38px] sm:h-[36px] items-center gap-1.5 rounded-[10px] border px-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
-                inspectorOpen ? activeChip : overlaySurface
+                inspectorOpen ? toggleActiveChip : overlaySurface
               }`}
             >
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -735,7 +738,7 @@ export function IndustrialStudioViewport({
           {!dockCollapsed && (
             <div
               id="studio-bottom-dock"
-              className={`pointer-events-auto max-h-[42vh] sm:max-h-[38vh] overflow-y-auto w-full max-w-[940px] rounded-[14px] border p-2.5 sm:p-3 transition-transform duration-200 ${overlaySurface}`}
+              className={`pointer-events-auto max-h-[42vh] sm:max-h-[38vh] overflow-y-auto w-full max-w-[1040px] rounded-[14px] border p-2.5 sm:px-3.5 sm:py-2.5 transition-transform duration-200 ${overlaySurface}`}
             >
               <div className="flex flex-col gap-2">
                 {/* Row 1: Model Switchers + Upload + Explode + Kinematics */}
@@ -851,7 +854,7 @@ export function IndustrialStudioViewport({
                 </div>
 
                 {/* Row 2: Camera Presets + Zoom +/- + PBR Material Finish + Lighting Rig */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-current/12 pt-2">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-current/12 pt-2">
                   <div className="flex flex-wrap items-center gap-1">
                     <span className="font-mono text-[10px] opacity-65 mr-0.5">
                       Cam:
@@ -861,7 +864,7 @@ export function IndustrialStudioViewport({
                         key={view.id}
                         type="button"
                         onClick={() => engineRef.current?.setCameraPreset(view.id)}
-                        className={`min-h-[36px] sm:min-h-[32px] rounded-[6px] border px-2.5 sm:px-2 py-0.5 font-mono text-[10px] sm:text-[11px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${subtleChip}`}
+                        className={`min-h-[34px] sm:min-h-[30px] rounded-[6px] border px-2 py-0.5 font-mono text-[10px] sm:text-[10.5px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${subtleChip}`}
                       >
                         {view.label}
                       </button>
@@ -871,7 +874,7 @@ export function IndustrialStudioViewport({
                       onClick={() => engineRef.current?.zoomByFactor(0.82)}
                       aria-label="Zoom in"
                       title="Zoom in"
-                      className={`inline-flex h-[36px] w-[36px] sm:h-[32px] sm:w-[32px] items-center justify-center rounded-[6px] border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${subtleChip}`}
+                      className={`inline-flex h-[34px] w-[34px] sm:h-[30px] sm:w-[30px] items-center justify-center rounded-[6px] border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${subtleChip}`}
                     >
                       <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -880,7 +883,7 @@ export function IndustrialStudioViewport({
                       onClick={() => engineRef.current?.zoomByFactor(1.22)}
                       aria-label="Zoom out"
                       title="Zoom out"
-                      className={`inline-flex h-[36px] w-[36px] sm:h-[32px] sm:w-[32px] items-center justify-center rounded-[6px] border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${subtleChip}`}
+                      className={`inline-flex h-[34px] w-[34px] sm:h-[30px] sm:w-[30px] items-center justify-center rounded-[6px] border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${subtleChip}`}
                     >
                       <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -901,7 +904,7 @@ export function IndustrialStudioViewport({
                           aria-label={`Apply ${spec.label} finish`}
                           title={spec.label}
                           onClick={() => setActiveFinish(finishId)}
-                          className={`inline-flex h-[36px] sm:h-[32px] items-center gap-1.5 rounded-[6px] border px-2.5 sm:px-2 text-[11px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                          className={`inline-flex h-[34px] sm:h-[30px] items-center gap-1.5 rounded-[6px] border px-2 text-[10.5px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                             active ? activeChip : subtleChip
                           }`}
                         >
@@ -928,7 +931,7 @@ export function IndustrialStudioViewport({
                           type="button"
                           aria-pressed={active}
                           onClick={() => setActiveLighting(preset.id)}
-                          className={`min-h-[36px] sm:min-h-[32px] rounded-[6px] border px-2.5 sm:px-2 py-0.5 font-mono text-[10px] sm:text-[11px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
+                          className={`min-h-[34px] sm:min-h-[30px] rounded-[6px] border px-2 py-0.5 font-mono text-[10px] sm:text-[10.5px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 ${
                             active ? activeChip : subtleChip
                           }`}
                         >

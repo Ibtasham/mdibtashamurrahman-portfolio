@@ -64,11 +64,12 @@ export function StudioEducationalPanel({
 
   const shellSurface = isLightSurface
     ? 'bg-wood-surface text-wood-ink border-wood-subtle'
-    : 'bg-[#080f1f] text-slate-100 border-slate-800';
+    : 'bg-[#11151f] text-slate-100 border-slate-800';
   const cardSurface = isLightSurface
     ? 'bg-wood-inset/75 border-wood-subtle text-wood-walnut'
     : 'bg-[#0d172c] border-slate-800/90 text-slate-200';
   const mutedText = isLightSurface ? 'text-wood-muted' : 'text-slate-400';
+  const headingText = isLightSurface ? '!text-wood-ink' : '!text-slate-100';
   const accentText = isLightSurface ? 'text-blue-700' : 'text-cyan-300';
   const btnSubtle = isLightSurface
     ? 'border-wood-default bg-wood-surface text-wood-walnut hover:border-blue-500 hover:text-wood-ink'
@@ -201,7 +202,7 @@ export function StudioEducationalPanel({
               <p className={`font-mono text-[11px] font-medium ${accentText}`}>
                 Imported User Geometry
               </p>
-              <h3 className="mt-1 font-display text-base font-semibold">
+              <h3 className={`mt-1 font-display text-base font-semibold ${headingText}`}>
                 {customFileName}
               </h3>
               <p className={`mt-2 text-xs leading-relaxed ${mutedText}`}>
@@ -273,7 +274,7 @@ export function StudioEducationalPanel({
                     <p className={`font-mono text-[11px] font-medium ${accentText}`}>
                       {selectedSubsystem.stageTag}
                     </p>
-                    <h3 className="mt-0.5 font-display text-base font-semibold leading-snug">
+                    <h3 className={`mt-0.5 font-display text-base font-semibold leading-snug ${headingText}`}>
                       {selectedSubsystem.name}
                     </h3>
                   </div>
@@ -323,7 +324,7 @@ export function StudioEducationalPanel({
                           className={`rounded-[6px] border px-2 py-0.5 font-mono text-[10px] ${
                             isLightSurface
                               ? 'border-wood-default bg-wood-surface text-wood-walnut'
-                              : 'border-slate-700 bg-[#080f1f] text-slate-200'
+                              : 'border-slate-700 bg-[#11151f] text-slate-200'
                           }`}
                         >
                           {concept}
@@ -360,7 +361,7 @@ export function StudioEducationalPanel({
               <div className={`rounded-[12px] border p-4 space-y-2.5 ${cardSurface}`}>
                 <div className="flex items-center gap-2">
                   <Compass className={`h-4 w-4 ${accentText}`} aria-hidden="true" />
-                  <h3 className="font-display text-sm font-semibold">
+                  <h3 className={`font-display text-sm font-semibold ${headingText}`}>
                     Select a Component to Inspect
                   </h3>
                 </div>
@@ -390,7 +391,7 @@ export function StudioEducationalPanel({
                 </span>
               </div>
 
-              <h3 className="font-display text-base font-semibold leading-snug">
+              <h3 className={`font-display text-base font-semibold leading-snug ${headingText}`}>
                 {activeStep.title}
               </h3>
 
@@ -473,7 +474,7 @@ export function StudioEducationalPanel({
             <div className={`rounded-[12px] border p-4 space-y-3 ${cardSurface}`}>
               <div className="flex items-center gap-2">
                 <Factory className={`h-4 w-4 ${accentText}`} aria-hidden="true" />
-                <h3 className="font-display text-sm font-semibold">
+                <h3 className={`font-display text-sm font-semibold ${headingText}`}>
                   Industrial &amp; Production Engineering Lens
                 </h3>
               </div>
@@ -492,7 +493,7 @@ export function StudioEducationalPanel({
                       className={`rounded-[6px] border px-2 py-0.5 font-mono text-[10px] ${
                         isLightSurface
                           ? 'border-wood-default bg-wood-surface text-wood-walnut'
-                          : 'border-slate-700 bg-[#080f1f] text-slate-200'
+                          : 'border-slate-700 bg-[#11151f] text-slate-200'
                       }`}
                     >
                       {domain}

@@ -44,6 +44,7 @@ export const PROFILE = {
     tikaTrackDemo: 'https://ibtasham.github.io/TikaTrack/',
     researchOdysseyCertificate: '/assets/aistudio/Ibtashamur_Rahman_31aca808.pdf',
     cvPdf: '/assets/MD_Ibtashamur_Rahman_CV.pdf',
+    cvDocx: '/assets/MD_Ibtashamur_Rahman_CV.docx',
   },
   memberships: [
     'SUST Speakers Club (SUSC)',
@@ -79,7 +80,7 @@ export const ABOUT_STORY: AboutStory = {
   biographyParagraphs: [
     'Originally from Begumganj, Noakhali and now based in Sylhet as a 2nd Year, 1st Semester undergraduate at Shahjalal University of Science & Technology (SUST, Session 2024–25), my foundation was shaped by consistent academic focus—earning a Government of Bangladesh Talent Pool Scholarship in JSC (2019) and achieving a perfect GPA 5.00 across JSC, SSC at Nasirabad Govt. High School, Chattogram, and HSC at Notre Dame College, Dhaka.',
     'At Notre Dame College, early exposure to debating ideas and organizing events as Group Representative of the Notre Dame English Club, alongside winning 1st Place in the IT Olympiad and volunteering at iNIT 3.0, taught me to pair technical curiosity with clear communication. That dual track deepened at SUST, where I built FactoryMind—an open-source TypeScript & Three.js Industrial Engineering workbench—and TikaTrack—a bilingual offline-first immunization PWA—while authoring three unpublished research manuscripts.',
-    'Beyond laboratories and codebases, I invest heavily in building student ecosystems—serving on executive committees for SUST Science Arena (21st EC), Graduate Development Network (GDN-SUST, 11th EC), Noakhali Association (3rd EC), and Engineer’s Association, serving as Campus Lead at Linked Community Bangladesh (from November 2026) alongside Campus Director and Ambassador roles including Elevetr AI, CaraLox, MyTravaly Bangladesh, and STechNest, and placing among the Top 3 candidates across whole SUST in the Unilever Sparks Campus Ambassador Program.',
+    'Beyond laboratories and codebases, I invest heavily in building student ecosystems—serving on executive committees for SUST Science Arena (21st EC), Graduate Development Network (GDN-SUST, 11th EC), Noakhali Association (3rd EC), and Engineer’s Association, representing Huawei Bangladesh as an Official Campus Ambassador alongside Campus Lead at Linked Community Bangladesh and ambassador roles with CaraLox, MyTravaly Bangladesh, Elevetr AI, and STechNest, and placing among the Top 3 candidates across whole SUST in the Unilever Sparks Campus Ambassador Program.',
   ],
   personalDevelopmentNarrative:
     'From early merit scholarships in Chattogram to college leadership in Dhaka and applied operations research, national case finals, and executive governance at SUST, each stage has strengthened a core habit: breaking complex systems into structured decisions and mobilizing people around clear execution.',
@@ -214,9 +215,9 @@ export const DIMENSIONS: DimensionPillar[] = [
     title: 'Leadership',
     subtitle: 'Executive Governance & Campus Outreach',
     summary:
-      'Coordinating student organizations, inter-university events, and national outreach programs—including Campus Lead at Linked Community Bangladesh, Top 3 SUST candidate in Unilever Sparks, and executive committees.',
+      'Coordinating student organizations, inter-university events, and national outreach programs—including Official Campus Ambassador for Huawei Bangladesh, Campus Lead at Linked Community Bangladesh, Top 3 SUST candidate in Unilever Sparks, and executive committees.',
     highlights: [
-      'Campus Lead — Linked Community Bangladesh (Nov 2026 – Present)',
+      'Official Campus Ambassador — Huawei Bangladesh · Campus Lead — Linked Community BD',
       'Asst. Organizing Secretary — SUST Science Arena · GDN-SUST (11th EC)',
       'Top 3 Candidate (Whole SUST) — Unilever Sparks · 200+ Community (DS360)',
     ],
@@ -322,7 +323,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     detail:
       'Transitioned to Dhaka for higher secondary studies, combining a perfect HSC GPA 5.00 with technology competition success and club coordination.',
     highlights: [
-      '1st Place in IT Olympiad at iNIT 3.0; Volunteer Certificate of Excellence at iNIT 3.0 (Mar 2024, IUB).',
+      '1st Place in IT Olympiad at iNIT 3.0; Volunteer Certificate of Excellence at iNIT 3.0 (Mar 2024, Notre Dame College, Dhaka).',
       'Group Representative at Notre Dame English Club (Feb 2023 – Nov 2023); member of Science, Math, and IT Clubs.',
     ],
     takeaway: 'Learned how communication and teamwork multiply individual technical ability.',
@@ -365,7 +366,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
       'Tested analytical problem-solving and persuasive delivery under time pressure across business case competitions, entrepreneurship rounds, and extempore speaking.',
     highlights: [
       'Speak Up 2026 (18 Sep 2026): 4th Overall Finalist and 1st in 2024–25 Session.',
-      'Innovesta 3.0 Top 10 Finalist (Sep 2026), Case Quest 2.0 Finalist, ShowCase 1.0 National Semi-Finalist, Hult Prize SUST Semi-Finalist, and Top 3 Candidate (Whole SUST) in Unilever Sparks Campus Ambassador Program.',
+      'Innovesta 3.0 Top 10 Finalist (Sep 2026), Case Quest 2.0 Finalist, ShowCase 1.0 National Semi-Finalist, and Top 3 Candidate (Whole SUST) in Unilever Sparks Campus Ambassador Program.',
     ],
     takeaway: 'Sharpened structured problem-framing and clear presentation under competition pressure.',
   },

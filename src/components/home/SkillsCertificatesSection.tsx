@@ -12,13 +12,20 @@ import {
   Eye,
   FileCheck2,
   FileClock,
+  LayoutGrid,
   Search,
   Sigma,
+  Table2,
   Users,
 } from 'lucide-react';
 import { CERTIFICATES, SKILL_CATEGORIES } from '../../data/portfolio';
 import { DESIGN_TOKENS } from '../../styles/designSystem';
 import type { CertificateAttachment, SkillCategoryId } from '../../types/portfolio';
+import {
+  certificatesToCsv,
+  skillsMatrixToCsv,
+  triggerTextFileDownload,
+} from '../../utils/portfolioDataExport';
 import {
   countCertificatesByCategory,
   filterCertificates,
@@ -28,6 +35,7 @@ import {
   type SkillFilter,
 } from '../../utils/portfolioFilters';
 import { ArchiveMediaFrame } from '../ui/ArchiveMediaFrame';
+import { AssetDownloadButton } from '../ui/CvDownloadActions';
 import { Badge } from '../ui/Badge';
 import { Button, LinkButton } from '../ui/Button';
 import { CertificateModal } from '../ui/CertificateModal';
@@ -72,11 +80,13 @@ export function SkillsCertificatesSection({
 }: SkillsCertificatesSectionProps) {
   const [skillFilter, setSkillFilter] = useState<SkillFilter>('all');
   const [skillQuery, setSkillQuery] = useState('');
+  const [skillViewMode, setSkillViewMode] = useState<'cards' | 'table'>('cards');
 
   const [certCategory, setCertCategory] =
     useState<CertificateCategoryFilter>('All');
   const [certStatus, setCertStatus] = useState<CertificateStatusFilter>('all');
   const [certQuery, setCertQuery] = useState('');
+  const [certViewMode, setCertViewMode] = useState<'cards' | 'table'>('cards');
   const [activeCertificate, setActiveCertificate] =
     useState<CertificateAttachment | null>(null);
 
@@ -105,15 +115,15 @@ export function SkillsCertificatesSection({
       id="skills"
       className={`border-b border-wood-subtle dark:border-slate-800/80 ${
         expanded
-          ? 'bg-wood-canvas dark:bg-[#050914] py-10 sm:py-14'
-          : `bg-wood-alt dark:bg-[#080e1c] ${DESIGN_TOKENS.spacing.sectionY}`
+          ? 'bg-wood-canvas dark:bg-[#090b10] py-10 sm:py-14'
+          : `bg-wood-alt dark:bg-[#0e121a] ${DESIGN_TOKENS.spacing.sectionY}`
       }`}
     >
-      <div className={`${DESIGN_TOKENS.spacing.container} space-y-12`}>
+      <div className={`${DESIGN_TOKENS.spacing.container} space-y-8`}>
         {!expanded && (
           <SectionHeading
             index="07"
-            eyebrow="Skills & Verification"
+            eyebrow="Skills & Certificates"
             title="Engineering, Computing, OR & Research Matrix"
             description="Evidence-linked capability matrix across Industrial Engineering, Software, Machine Learning, Operations Research, Research Methods, and Leadership alongside the searchable certificate gallery."
             actionLabel="Full Skills & Certificate Gallery"
@@ -122,19 +132,64 @@ export function SkillsCertificatesSection({
         )}
 
         {/* Part A: Evidence-Linked Skill Categories */}
-        <div className="space-y-6">
+        <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-wood-subtle dark:border-slate-800/80 pb-3">
             <div className="space-y-0.5">
               <h3 className="text-sm font-semibold text-wood-ink dark:text-slate-100">
                 Core Technical &amp; Professional Capabilities
               </h3>
               <p className="font-mono text-[11px] text-wood-muted dark:text-slate-500">
-                Zero arbitrary numeric percentages — every skill traces directly to projects, manuscripts, coursework, or verified roles
+                Zero arbitrary numeric percentages — every skill traces directly to projects, manuscripts, coursework, or leadership roles
               </p>
             </div>
-            <span className={DESIGN_TOKENS.typography.monoMicro}>
-              6 Core Tracks · Evidence-Linked Matrix
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div
+                role="group"
+                aria-label="Skills view mode"
+                className="flex items-center rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] p-1"
+              >
+                <button
+                  type="button"
+                  onClick={() => setSkillViewMode('cards')}
+                  aria-pressed={skillViewMode === 'cards'}
+                  className={`inline-flex items-center gap-1.5 rounded-[7px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    skillViewMode === 'cards'
+                      ? 'bg-[#2563eb] text-white'
+                      : 'text-wood-muted hover:text-wood-ink dark:text-slate-400 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Tracks</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSkillViewMode('table')}
+                  aria-pressed={skillViewMode === 'table'}
+                  className={`inline-flex items-center gap-1.5 rounded-[7px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    skillViewMode === 'table'
+                      ? 'bg-[#2563eb] text-white'
+                      : 'text-wood-muted hover:text-wood-ink dark:text-slate-400 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <Table2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Matrix Table</span>
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  triggerTextFileDownload(
+                    skillsMatrixToCsv(visibleSkillGroups),
+                    'ibtashamur-skills-matrix.csv',
+                  )
+                }
+                disabled={visibleSkillGroups.length === 0}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] px-3 py-1 font-mono text-xs font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-600/60 hover:text-blue-700 dark:hover:text-cyan-300 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Export CSV</span>
+              </button>
+            </div>
           </div>
 
           <div className="space-y-3">
@@ -155,7 +210,7 @@ export function SkillsCertificatesSection({
                       className={`min-h-[40px] sm:min-h-[36px] rounded-[10px] border px-2.5 py-1.5 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap shrink-0 cursor-pointer ${
                         active
                           ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500/80 dark:bg-blue-600/20 dark:text-cyan-200'
-                          : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#0b1222] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                          : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#11151f] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
                       {tab.label}
@@ -178,7 +233,7 @@ export function SkillsCertificatesSection({
                   value={skillQuery}
                   onChange={(e) => setSkillQuery(e.target.value)}
                   placeholder="Search (e.g., OR-Tools, SPC)..."
-                  className="h-9 w-full rounded-[10px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#060b16] pr-3 pl-9 text-xs text-wood-ink dark:text-slate-100 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 transition-colors duration-150 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
+                  className="h-9 w-full rounded-[10px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#151a24] pr-3 pl-9 text-xs text-wood-ink dark:text-slate-100 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 transition-colors duration-150 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
                 />
               </div>
             </div>
@@ -194,8 +249,61 @@ export function SkillsCertificatesSection({
                 setSkillQuery('');
               }}
             />
+          ) : skillViewMode === 'table' ? (
+            <SurfaceCard className="overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[760px] border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-wood-subtle dark:border-slate-800/80 bg-wood-inset/60 dark:bg-[#0d111a] font-mono text-[10.5px] uppercase tracking-[0.06em] text-wood-muted dark:text-slate-400">
+                      <th className="px-4 py-3 font-medium">Track</th>
+                      <th className="px-4 py-3 font-medium">Skill / Method</th>
+                      <th className="px-4 py-3 font-medium">Qualifier</th>
+                      <th className="px-4 py-3 font-medium">Application Scope</th>
+                      <th className="px-4 py-3 font-medium">Traceable Evidence</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-wood-subtle dark:divide-slate-800/70">
+                    {visibleSkillGroups.flatMap((group) =>
+                      group.items.map((skill) => (
+                        <tr
+                          key={`sktbl-${group.id}-${skill.name}`}
+                          className="align-top hover:bg-wood-inset/35 dark:hover:bg-[#141925]/70 transition-colors"
+                        >
+                          <td className="px-4 py-3 whitespace-nowrap font-mono text-[11px] text-wood-muted dark:text-slate-400">
+                            {group.title}
+                          </td>
+                          <td className="px-4 py-3 font-semibold text-wood-ink dark:text-slate-100">
+                            {skill.name}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap font-mono text-[11px] text-cyan-700 dark:text-cyan-300">
+                            {skill.proficiency ?? 'Evidence-Linked'}
+                          </td>
+                          <td className="px-4 py-3 max-w-[260px] text-[11px] leading-relaxed text-wood-muted dark:text-slate-400">
+                            {skill.detail ?? group.summary}
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="flex flex-wrap gap-2">
+                              {(skill.evidenceLinks ?? []).map((ev) => (
+                                <Link
+                                  key={`tbl-${skill.name}-${ev.to}-${ev.label}`}
+                                  to={ev.to}
+                                  className="inline-flex items-center gap-1 font-mono text-[11px] text-blue-700 dark:text-cyan-300 hover:underline"
+                                >
+                                  <span>{ev.kind}: {ev.label}</span>
+                                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                                </Link>
+                              ))}
+                            </div>
+                          </td>
+                        </tr>
+                      )),
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </SurfaceCard>
           ) : (
-            <div className={`grid ${DESIGN_TOKENS.spacing.gridGap} md:grid-cols-2`}>
+            <div className={`grid ${DESIGN_TOKENS.spacing.gridGap} md:grid-cols-2 items-stretch`}>
               {visibleSkillGroups.map((group) => {
                 const Icon = CATEGORY_ICONS[group.id];
                 const trackIndex =
@@ -209,7 +317,7 @@ export function SkillsCertificatesSection({
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-3 border-b border-wood-subtle dark:border-slate-800/80 pb-3.5">
                         <div className="flex items-start gap-3 min-w-0">
-                          <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-blue-500/40 bg-blue-50 dark:bg-[#060b16] text-cyan-700 dark:text-cyan-400">
+                          <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-blue-500/40 bg-blue-50 dark:bg-[#151a24] text-cyan-700 dark:text-cyan-400">
                             <Icon className="h-4 w-4" aria-hidden="true" />
                           </div>
                           <div className="min-w-0">
@@ -280,7 +388,7 @@ export function SkillsCertificatesSection({
         {expanded ? (
           <div
             id="certificates-gallery"
-            className="space-y-6 border-t border-wood-subtle dark:border-slate-800/80 pt-10"
+            className="space-y-5 border-t border-wood-subtle dark:border-slate-800/80 pt-8"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-wood-subtle dark:border-slate-800/80 pb-3">
               <div className="flex items-center gap-2">
@@ -291,10 +399,60 @@ export function SkillsCertificatesSection({
                 <h3 className="text-sm font-semibold text-wood-ink dark:text-slate-100">
                   Certificate Gallery &amp; Credential Records
                 </h3>
+                <span className={DESIGN_TOKENS.typography.monoMicro}>
+                  ({verifiedCount} Attached · {pendingCount} Pending)
+                </span>
               </div>
-              <span className={DESIGN_TOKENS.typography.monoMicro}>
-                {verifiedCount} Verified Attached · {pendingCount} Pending Upload
-              </span>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div
+                  role="group"
+                  aria-label="Credentials view mode"
+                  className="flex items-center rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] p-1"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setCertViewMode('cards')}
+                    aria-pressed={certViewMode === 'cards'}
+                    className={`inline-flex items-center gap-1.5 rounded-[7px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                      certViewMode === 'cards'
+                        ? 'bg-[#2563eb] text-white'
+                        : 'text-wood-muted hover:text-wood-ink dark:text-slate-400 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Gallery</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCertViewMode('table')}
+                    aria-pressed={certViewMode === 'table'}
+                    className={`inline-flex items-center gap-1.5 rounded-[7px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                      certViewMode === 'table'
+                        ? 'bg-[#2563eb] text-white'
+                        : 'text-wood-muted hover:text-wood-ink dark:text-slate-400 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <Table2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Credentials Ledger</span>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    triggerTextFileDownload(
+                      certificatesToCsv(visibleCertificates),
+                      'ibtashamur-credentials-ledger.csv',
+                    )
+                  }
+                  disabled={visibleCertificates.length === 0}
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] px-3 py-1 font-mono text-xs font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-600/60 hover:text-blue-700 dark:hover:text-cyan-300 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Export CSV</span>
+                </button>
+              </div>
             </div>
 
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -314,7 +472,7 @@ export function SkillsCertificatesSection({
                       className={`min-h-[40px] sm:min-h-[38px] rounded-[10px] border px-3.5 py-2 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap cursor-pointer ${
                         active
                           ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500/80 dark:bg-blue-600/20 dark:text-cyan-200'
-                          : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#0b1222] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                          : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#11151f] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
                       {cat} ({certCounts[cat]})
@@ -327,12 +485,12 @@ export function SkillsCertificatesSection({
                 <div
                   role="group"
                   aria-label="Filter certificates by verification status"
-                  className="flex items-center rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] p-1"
+                  className="flex items-center rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] p-1"
                 >
                   {(
                     [
                       { id: 'all', label: 'All' },
-                      { id: 'verified', label: 'Verified' },
+                      { id: 'verified', label: 'Attached' },
                       { id: 'pending', label: 'Pending' },
                     ] as const
                   ).map((item) => (
@@ -366,7 +524,7 @@ export function SkillsCertificatesSection({
                     value={certQuery}
                     onChange={(e) => setCertQuery(e.target.value)}
                     placeholder="Search certificates or issuers..."
-                    className="h-9 w-full rounded-[10px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#060b16] pr-3 pl-9 text-xs text-wood-ink dark:text-slate-100 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 transition-colors duration-150 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
+                    className="h-9 w-full rounded-[10px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#151a24] pr-3 pl-9 text-xs text-wood-ink dark:text-slate-100 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 transition-colors duration-150 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
                   />
                 </div>
               </div>
@@ -383,8 +541,69 @@ export function SkillsCertificatesSection({
                   setCertQuery('');
                 }}
               />
+            ) : certViewMode === 'table' ? (
+              <SurfaceCard className="overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[740px] border-collapse text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-wood-subtle dark:border-slate-800/80 bg-wood-inset/60 dark:bg-[#0d111a] font-mono text-[10.5px] uppercase tracking-[0.06em] text-wood-muted dark:text-slate-400">
+                        <th className="px-4 py-3 font-medium">Credential Title</th>
+                        <th className="px-4 py-3 font-medium">Issuer</th>
+                        <th className="px-4 py-3 font-medium">Category</th>
+                        <th className="px-4 py-3 font-medium">Date</th>
+                        <th className="px-4 py-3 font-medium">Attachment</th>
+                        <th className="px-4 py-3 font-medium text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-wood-subtle dark:divide-slate-800/70">
+                      {visibleCertificates.map((cert) => {
+                        const isVerified = cert.status === 'Verified Attachment';
+                        return (
+                          <tr
+                            key={`ctbl-${cert.id}`}
+                            className="align-top hover:bg-wood-inset/35 dark:hover:bg-[#141925]/70 transition-colors"
+                          >
+                            <td className="px-4 py-3 font-semibold text-wood-ink dark:text-slate-100">
+                              {cert.title}
+                            </td>
+                            <td className="px-4 py-3 text-[11px] font-medium text-blue-700 dark:text-blue-300">
+                              {cert.issuer}
+                            </td>
+                            <td className="px-4 py-3 whitespace-nowrap font-mono text-[11px] text-wood-walnut dark:text-slate-300">
+                              {cert.category}
+                            </td>
+                            <td className="px-4 py-3 whitespace-nowrap font-mono text-[11px] text-wood-muted dark:text-slate-400 tabular-nums">
+                              {cert.date}
+                            </td>
+                            <td className="px-4 py-3 whitespace-nowrap font-mono text-[11px]">
+                              <span
+                                className={
+                                  isVerified
+                                    ? 'font-semibold text-cyan-700 dark:text-cyan-300'
+                                    : 'text-wood-muted dark:text-slate-400'
+                                }
+                              >
+                                {isVerified ? 'Attached' : 'Pending Upload'}
+                              </span>
+                            </td>
+                            <td className="px-4 py-3 whitespace-nowrap text-right">
+                              <button
+                                type="button"
+                                onClick={() => setActiveCertificate(cert)}
+                                className="font-mono text-[11px] font-medium text-cyan-700 hover:underline dark:text-cyan-300 cursor-pointer"
+                              >
+                                {isVerified ? 'Preview' : 'Details'}
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </SurfaceCard>
             ) : (
-              <div className={`grid ${DESIGN_TOKENS.spacing.gridGap} md:grid-cols-2 lg:grid-cols-3`}>
+              <div className={`grid ${DESIGN_TOKENS.spacing.gridGap} md:grid-cols-2 lg:grid-cols-3 items-stretch`}>
                 {visibleCertificates.map((cert) => {
                   const isVerified = cert.status === 'Verified Attachment';
                   return (
@@ -400,7 +619,7 @@ export function SkillsCertificatesSection({
                             type="button"
                             onClick={() => setActiveCertificate(cert)}
                             aria-label={`Preview certificate scan: ${cert.title}`}
-                            className="block w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] cursor-pointer"
+                            className="block w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] cursor-pointer"
                           >
                             <ArchiveMediaFrame
                               src={cert.fileUrl}
@@ -427,7 +646,7 @@ export function SkillsCertificatesSection({
                                 ) : (
                                   <FileClock className="h-3 w-3" aria-hidden="true" />
                                 )}
-                                <span>{cert.status}</span>
+                                <span>{isVerified ? 'Attached' : 'Pending Upload'}</span>
                               </Badge>
                               <Badge tone="blue">{cert.category}</Badge>
                             </div>
@@ -438,8 +657,8 @@ export function SkillsCertificatesSection({
                           {cert.title}
                         </h4>
 
-                        <div className="space-y-1.5 rounded-[10px] border border-wood-subtle dark:border-slate-800/70 bg-wood-inset dark:bg-[#060b16] p-3 text-xs">
-                          <div className="flex items-baseline justify-between gap-2">
+                        <div className="divide-y divide-wood-subtle dark:divide-slate-800/70 border-y border-wood-subtle dark:border-slate-800/70 text-xs">
+                          <div className="flex items-baseline justify-between gap-2 py-1.5">
                             <span className="font-mono text-[10px] text-wood-muted dark:text-slate-500">
                               Issuer
                             </span>
@@ -447,7 +666,7 @@ export function SkillsCertificatesSection({
                               {cert.issuer}
                             </span>
                           </div>
-                          <div className="flex items-baseline justify-between gap-2">
+                          <div className="flex items-baseline justify-between gap-2 py-1.5">
                             <span className="font-mono text-[10px] text-wood-muted dark:text-slate-500">
                               Issue Date
                             </span>
@@ -455,7 +674,7 @@ export function SkillsCertificatesSection({
                               {cert.date}
                             </span>
                           </div>
-                          <div className="flex items-baseline justify-between gap-2">
+                          <div className="flex items-baseline justify-between gap-2 py-1.5">
                             <span className="font-mono text-[10px] text-wood-muted dark:text-slate-500">
                               Verify URL
                             </span>
@@ -476,7 +695,7 @@ export function SkillsCertificatesSection({
                             )}
                           </div>
                           {cert.credentialId && (
-                            <div className="flex items-baseline justify-between gap-2">
+                            <div className="flex items-baseline justify-between gap-2 py-1.5">
                               <span className="font-mono text-[10px] text-wood-muted dark:text-slate-500">
                                 Credential ID
                               </span>
@@ -507,14 +726,11 @@ export function SkillsCertificatesSection({
                         </Button>
 
                         {cert.fileUrl && (
-                          <a
-                            href={cert.fileUrl}
-                            download
-                            className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-1 py-1.5 sm:py-0 font-mono text-xs font-semibold text-cyan-700 hover:text-cyan-800 dark:text-cyan-300 transition-colors dark:hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 rounded-[4px]"
-                          >
-                            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Download</span>
-                          </a>
+                          <AssetDownloadButton
+                            assetPath={cert.fileUrl}
+                            label="Download"
+                            variant="inline"
+                          />
                         )}
                       </div>
                     </SurfaceCard>
@@ -524,14 +740,14 @@ export function SkillsCertificatesSection({
             )}
           </div>
         ) : (
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#0b1222] px-5 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-wood-subtle dark:border-slate-800/80 bg-wood-surface dark:bg-[#11151f] px-5 py-4">
             <div className="flex items-center gap-2.5 text-xs text-wood-muted dark:text-slate-400">
               <Award
                 className="h-4 w-4 text-cyan-700 dark:text-cyan-400 shrink-0"
                 aria-hidden="true"
               />
               <span>
-                Searchable Certificate Gallery &amp; Credential Records ({verifiedCount} Verified Attached · {pendingCount} Archival Slots)
+                Searchable Certificate Gallery &amp; Credential Records ({verifiedCount} Attached · {pendingCount} Archival Slots)
               </span>
             </div>
             <LinkButton to="/skills#certificates-gallery" variant="secondary" size="sm">

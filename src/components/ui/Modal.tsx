@@ -132,7 +132,7 @@ export function Modal({ open, onClose, title, subtitle, children }: ModalProps) 
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="inline-flex h-11 w-11 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] text-wood-walnut dark:text-slate-300 transition-colors duration-150 hover:border-blue-500/60 hover:text-wood-ink dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
+            className="inline-flex h-11 w-11 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] text-wood-walnut dark:text-slate-300 transition-colors duration-150 hover:border-blue-500/60 hover:text-wood-ink dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>

@@ -117,32 +117,6 @@ export const INNOVATION_ENTRIES: InnovationEntry[] = [
     ],
   },
   {
-    id: 'inn-hult-prize',
-    title: 'Hult Prize SUST — Social Venture Concept',
-    category: 'Innovation Competition',
-    stage: 'idea',
-    stageLabel: 'Idea & Concept',
-    period: '2026',
-    teamContext: 'Hult Prize at SUST · Campus Venture Team',
-    problemIdentified:
-      'Social and sustainability challenge framed under the Hult Prize campus prompt (specific venture problem brief and SDG alignment pending manual entry).',
-    targetUsers:
-      'Impact beneficiaries and campus/community stakeholders targeted by the competition pitch (exact segment details pending pitch upload).',
-    proposedSolution:
-      'Social-entrepreneurship venture concept structured around sustainable operations impact, problem-solution fit, and measurable delivery feasibility.',
-    innovationApproach:
-      'Translating Industrial Engineering systems thinking and unit-feasibility framing into a socially focused student venture pitch.',
-    currentDevelopmentStage:
-      'Early-stage social venture concept presented at the Hult Prize SUST Campus Round (Semi-Finalist stage).',
-    validationStatus:
-      'Campus jury selection to Semi-Finalist stage (2026). No seed capital, investors, legal entity, or active customers claimed.',
-    futureRoadmap:
-      'Attach social venture title, pitch overview, and semi-finalist documentation; evaluate whether any operational tooling component merits prototyping.',
-    missingInfo: [
-      'Venture name, exact campus round date, and pitch summary pending manual completion.',
-    ],
-  },
-  {
     id: 'inn-rmg-copilot',
     title: 'Exploratory Concept: SME Apparel Line-Balancing & Scheduling Copilot',
     category: 'Startup Exploration',
@@ -177,7 +151,7 @@ export const INNOVATION_TIMELINE: InnovationTimelineItem[] = [
     kind: 'Competition Track',
     organizationOrContext: 'Notre Dame IT Club · Dhaka',
     summary:
-      'Won 1st Place in the IT Olympiad segment and earned a Volunteer Certificate of Excellence at iNIT 3.0 (hosted at IUB), strengthening technical problem-solving under competitive time constraints.',
+      'Won 1st Place in the IT Olympiad segment and earned a Volunteer Certificate of Excellence at iNIT 3.0 at Notre Dame College, Dhaka, strengthening technical problem-solving under competitive time constraints.',
     statusNote: 'Verified Competition & Event Record',
   },
   {
@@ -207,12 +181,12 @@ export const INNOVATION_TIMELINE: InnovationTimelineItem[] = [
   {
     id: 'tl-2026-cases',
     period: '2026',
-    title: 'Hult Prize SUST, Case Quest 2.0, ShowCase 1.0 & Innovesta 3.0',
+    title: 'Case Quest 2.0, ShowCase 1.0 & Innovesta 3.0',
     stage: 'idea',
     kind: 'Competition Track',
     organizationOrContext: 'SUST · GDN-SUST · IPE Assoc. · AIBA Sylhet',
     summary:
-      'Competed across entrepreneurship and business strategy rounds: Innovesta 3.0 Top 10 Finalist (Team "The Unbound", Sep 2026), Case Quest 2.0 Finalist, ShowCase 1.0 National Semi-Finalist, and Hult Prize SUST Semi-Finalist.',
+      'Competed across entrepreneurship and business strategy rounds: Innovesta 3.0 Top 10 Finalist (Team "The Unbound", Sep 2026), Case Quest 2.0 Finalist, and ShowCase 1.0 National Semi-Finalist.',
     statusNote: 'Idea & Case Strategy Stage · Verified Placements',
     linkedInnovationId: 'inn-innovesta-unbound',
   },
@@ -268,7 +242,7 @@ export const PROBLEM_SOLVING_FRAMEWORK: ProblemSolvingStep[] = [
     title: 'Team Critique & Pitch Storytelling',
     question: 'Can the problem, solution feasibility, and operational value survive live jury scrutiny?',
     methods: ['Team Case Synthesis', 'Structured Slide Narratives', 'Extempore Q&A Defense'],
-    appliedTo: 'Team "The Unbound" (Innovesta 3.0 Top 10), Hult Prize SUST rounds, and Speak Up 2026 delivery.',
+    appliedTo: 'Team "The Unbound" (Innovesta 3.0 Top 10), ShowCase 1.0 & Case Quest 2.0, and Speak Up 2026 delivery.',
   },
   {
     step: '05',
@@ -291,17 +265,6 @@ export const INNOVATION_COMPETITIONS: InnovationCompetitionRecord[] = [
     problemSolvingFocus:
       'Collaborated with teammates to structure an innovative business solution and defend feasibility in the Top 10 final round.',
     missingInfo: 'Case prompt details and final pitch deck summary ready for manual upload.',
-  },
-  {
-    id: 'comp-hult',
-    title: 'Hult Prize — SUST Campus Round',
-    organizer: 'Hult Prize at SUST',
-    placement: 'Semi-Finalist',
-    year: '2026',
-    domain: 'Social Entrepreneurship & Impact Venture',
-    problemSolvingFocus:
-      'Developed and pitched an early-stage social impact concept aligned with the annual Hult Prize challenge framework.',
-    missingInfo: 'Social venture name and pitch brief pending manual addition.',
   },
   {
     id: 'comp-casequest',

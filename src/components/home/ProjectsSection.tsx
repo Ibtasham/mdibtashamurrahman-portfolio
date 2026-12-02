@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -7,7 +8,9 @@ import {
   Cpu,
   ExternalLink,
   Layers,
+  LayoutGrid,
   Search,
+  Table2,
 } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolio';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
@@ -19,6 +22,7 @@ import {
   filterProjects,
   type ProjectCategoryFilter,
 } from '../../utils/portfolioFilters';
+import { EngineeringMiniLab } from '../projects/EngineeringMiniLab';
 import { FeaturedProjectVisual } from '../projects/FeaturedProjectVisual';
 import { ExternalLinkButton, LinkButton } from '../ui/Button';
 import { EmptyState } from '../ui/EmptyState';
@@ -56,6 +60,7 @@ export function ProjectsSection({ expanded = false }: ProjectsSectionProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<ProjectCategoryFilter>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const { shouldReduceMotion } = useMotionPreference();
 
   const categoryCounts = useMemo(() => countProjectsByCategory(PROJECTS), []);
@@ -93,24 +98,24 @@ export function ProjectsSection({ expanded = false }: ProjectsSectionProps) {
   return (
     <section
       id="projects"
-      className={`border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#050914] ${
-        expanded ? 'py-10 sm:py-14' : DESIGN_TOKENS.spacing.sectionY
+      className={`border-b border-wood-subtle dark:border-slate-800/80 bg-wood-canvas dark:bg-[#090b10] ${
+        expanded ? 'py-10 sm:py-12' : DESIGN_TOKENS.spacing.sectionY
       }`}
     >
-      <div className={`${DESIGN_TOKENS.spacing.container} space-y-10`}>
+      <div className={`${DESIGN_TOKENS.spacing.container} space-y-8`}>
         {!expanded && (
           <SectionHeading
             index="02"
             eyebrow="Featured Projects"
             title="Engineering, Research & Software Showcase"
-            description="Verified engineering software builds and prognostics research—featuring the FactoryMind industrial engineering workbench, the TikaTrack bilingual immunization PWA, and ForgeMind AI reliability studies."
+            description="Production engineering builds and prognostics research—featuring the FactoryMind industrial engineering workbench, the TikaTrack bilingual immunization PWA, and ForgeMind AI reliability studies."
             actionLabel="Open Full Laboratory"
             actionTo="/projects"
           />
         )}
 
-        {/* Category Filter Controls + Project Search */}
-        <div className="space-y-3 border-b border-wood-subtle dark:border-slate-800/80 pb-5">
+        {/* Category Filter Controls + Search + View Switcher */}
+        <div className="space-y-3 border-b border-wood-subtle dark:border-slate-800/80 pb-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div
               role="group"
@@ -125,10 +130,10 @@ export function ProjectsSection({ expanded = false }: ProjectsSectionProps) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedCategory(category)}
-                    className={`min-h-[38px] rounded-[10px] border px-3.5 py-2 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`min-h-[38px] rounded-[9px] border px-3 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'border-blue-600/80 dark:border-blue-500/80 bg-blue-50 dark:bg-blue-600/20 text-blue-900 dark:text-cyan-200'
-                        : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] text-wood-muted dark:text-slate-400 hover:border-wood-default dark:hover:border-slate-700 hover:text-wood-ink dark:hover:text-slate-200'
+                        : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] text-wood-muted dark:text-slate-400 hover:border-wood-default dark:hover:border-slate-700 hover:text-wood-ink dark:hover:text-slate-200'
                     }`}
                   >
                     {category} ({categoryCounts[category]})
@@ -137,8 +142,8 @@ export function ProjectsSection({ expanded = false }: ProjectsSectionProps) {
               })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="relative w-full sm:w-64">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="relative w-full sm:w-56">
                 <Search
                   className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-wood-muted dark:text-slate-500"
                   aria-hidden="true"
@@ -152,17 +157,47 @@ export function ProjectsSection({ expanded = false }: ProjectsSectionProps) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search projects or stack..."
-                  className="h-[38px] w-full rounded-[10px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#0b1222] pr-3 pl-9 text-xs text-wood-ink dark:text-slate-100 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 transition-colors duration-150 focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400"
+                  className="h-[38px] w-full rounded-[9px] border border-wood-default dark:border-slate-800 bg-wood-input dark:bg-[#11151f] pr-3 pl-9 text-xs text-wood-ink dark:text-slate-100 placeholder:text-wood-muted/70 dark:placeholder:text-slate-500 transition-colors duration-150 focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-cyan-400"
                 />
               </div>
-              <p className={`${DESIGN_TOKENS.typography.monoMicro} shrink-0`}>
-                Showing {visibleProjects.length} of {PROJECTS.length} Projects
-              </p>
+
+              <div
+                role="group"
+                aria-label="Project presentation format"
+                className="inline-flex items-center rounded-[9px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] p-0.5 shrink-0"
+              >
+                <button
+                  type="button"
+                  aria-pressed={viewMode === 'cards'}
+                  onClick={() => setViewMode('cards')}
+                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-[7px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    viewMode === 'cards'
+                      ? 'bg-[#1d4ed8] dark:bg-[#2563eb] text-white'
+                      : 'text-wood-muted hover:text-wood-ink dark:text-slate-400 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Showcase</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={viewMode === 'table'}
+                  onClick={() => setViewMode('table')}
+                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-[7px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    viewMode === 'table'
+                      ? 'bg-[#1d4ed8] dark:bg-[#2563eb] text-white'
+                      : 'text-wood-muted hover:text-wood-ink dark:text-slate-400 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <Table2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Spec Table</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Showcase Project Cards */}
+        {/* Showcase Project Cards or Structured Specification Matrix */}
         {visibleProjects.length === 0 ? (
           <EmptyState
             title="No Matching Projects"
@@ -173,8 +208,92 @@ export function ProjectsSection({ expanded = false }: ProjectsSectionProps) {
               setSearchQuery('');
             }}
           />
+        ) : viewMode === 'table' ? (
+          <SurfaceCard className="overflow-hidden p-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-wood-subtle dark:border-slate-800/80 bg-wood-inset/60 dark:bg-[#151a24] px-5 py-3">
+              <span className="font-mono text-xs font-semibold text-wood-ink dark:text-slate-100">
+                Systems Architecture &amp; Deployment Ledger ({visibleProjects.length})
+              </span>
+              <span className="font-mono text-[11px] text-wood-muted dark:text-slate-400 tabular-nums">
+                Showing {visibleProjects.length} of {PROJECTS.length} builds
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[720px] text-left text-xs border-collapse">
+                <thead>
+                  <tr className="border-b border-wood-subtle dark:border-slate-800/80 font-mono text-[10.5px] text-wood-muted dark:text-slate-400">
+                    <th className="py-3 pl-5 pr-3 font-medium">System</th>
+                    <th className="py-3 px-3 font-medium">Domain &amp; Scope</th>
+                    <th className="py-3 px-3 font-medium">Modules</th>
+                    <th className="py-3 px-3 font-medium">Core Stack</th>
+                    <th className="py-3 px-3 font-medium">Stage</th>
+                    <th className="py-3 pl-3 pr-5 text-right font-medium">Links</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-wood-subtle dark:divide-slate-800/70">
+                  {visibleProjects.map((project) => (
+                    <tr
+                      key={project.id}
+                      className="align-top transition-colors hover:bg-wood-hover/55 dark:hover:bg-[#151a24]/60"
+                    >
+                      <td className="py-3.5 pl-5 pr-3">
+                        <Link
+                          to={`/projects/${project.id}`}
+                          className="font-display text-sm font-semibold text-wood-ink dark:text-slate-100 hover:text-blue-700 dark:hover:text-cyan-300"
+                        >
+                          {project.title}
+                        </Link>
+                        <p className="mt-0.5 text-[11.5px] text-wood-muted dark:text-slate-400 max-w-xs">
+                          {project.tagline}
+                        </p>
+                      </td>
+                      <td className="py-3.5 px-3 text-wood-walnut dark:text-slate-300">
+                        <p className="font-mono text-[11px] font-medium text-blue-700 dark:text-cyan-300">
+                          {project.categoryLabel}
+                        </p>
+                        <p className="mt-0.5 text-[11.5px] text-wood-muted dark:text-slate-400 max-w-xs">
+                          {project.oneSentenceProblem}
+                        </p>
+                      </td>
+                      <td className="py-3.5 px-3 font-mono text-xs font-semibold text-wood-ink dark:text-slate-200 tabular-nums whitespace-nowrap">
+                        {project.modules.length} core
+                      </td>
+                      <td className="py-3.5 px-3 font-mono text-[11px] text-wood-muted dark:text-slate-300 max-w-[220px]">
+                        {project.stack.slice(0, 5).join(' · ')}
+                      </td>
+                      <td className="py-3.5 px-3 font-mono text-[11px] whitespace-nowrap">
+                        <span className={getStageStatusMeta(project.developmentStage).className}>
+                          {getStageStatusMeta(project.developmentStage).glyph} {project.status}
+                        </span>
+                      </td>
+                      <td className="py-3.5 pl-3 pr-5 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-3 font-mono text-[11px]">
+                          {project.liveDemoUrl && (
+                            <a
+                              href={project.liveDemoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-blue-700 dark:text-cyan-300 hover:underline"
+                            >
+                              Demo ↗
+                            </a>
+                          )}
+                          <Link
+                            to={`/projects/${project.id}`}
+                            className="font-semibold text-wood-ink dark:text-slate-100 hover:text-blue-700 dark:hover:text-cyan-300"
+                          >
+                            Dossier →
+                          </Link>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </SurfaceCard>
         ) : (
-          <div className="space-y-8">
+          <div className="space-y-6">
             {visibleProjects.map((project, idx) => {
               const stageMeta = getStageStatusMeta(project.developmentStage);
 
@@ -188,27 +307,27 @@ export function ProjectsSection({ expanded = false }: ProjectsSectionProps) {
                 const visualOnLeft = !isForgeMind;
 
                 const cardFrameClasses = isFactoryMind
-                  ? 'border border-emerald-700/25 dark:border-emerald-500/30 bg-wood-surface dark:bg-[#070f15] shadow-sm hover:border-emerald-700/45 dark:hover:border-emerald-400/45'
+                  ? 'border border-wood-default dark:border-slate-800 border-t-2 border-t-emerald-600 dark:border-t-emerald-400 bg-wood-surface dark:bg-[#11151f] shadow-sm hover:border-emerald-700/45 dark:hover:border-emerald-400/45'
                   : isForgeMind
-                    ? 'border border-cyan-700/25 dark:border-cyan-400/30 bg-gradient-to-br from-[#e7eef3] via-[#f4ebe0] to-[#ece6da] dark:from-[#061020] dark:via-[#081529] dark:to-[#070d19] shadow-sm hover:border-cyan-700/45 dark:hover:border-cyan-400/50'
-                    : 'border border-teal-700/25 dark:border-emerald-400/25 bg-gradient-to-br from-[#e6ede0] via-[#f4ebe0] to-[#e1ece7] dark:from-[#051414] dark:via-[#071a19] dark:to-[#061118] shadow-sm hover:border-teal-700/45 dark:hover:border-emerald-400/45';
+                    ? 'border border-wood-default dark:border-slate-800 border-t-2 border-t-blue-700 dark:border-t-cyan-400 bg-wood-surface dark:bg-[#11151f] shadow-sm hover:border-blue-700/45 dark:hover:border-cyan-400/50'
+                    : 'border border-wood-default dark:border-slate-800 border-t-2 border-t-teal-700 dark:border-t-emerald-400 bg-wood-surface dark:bg-[#11151f] shadow-sm hover:border-teal-700/45 dark:hover:border-emerald-400/45';
 
                 const taglineColor = isFactoryMind
                   ? 'text-emerald-700 dark:text-emerald-300'
                   : isForgeMind
-                    ? 'text-cyan-800 dark:text-cyan-300'
+                    ? 'text-blue-700 dark:text-cyan-300'
                     : 'text-teal-700 dark:text-emerald-300';
 
                 const liveDemoBtnClass = isFactoryMind
-                  ? '!bg-emerald-600 !border-emerald-600 hover:!bg-emerald-700 !text-white dark:!bg-emerald-500 dark:!border-emerald-500 dark:hover:!bg-emerald-400 dark:!text-slate-950'
+                  ? '!bg-emerald-700 !border-emerald-700 hover:!bg-emerald-800 !text-white dark:!bg-emerald-500 dark:!border-emerald-500 dark:hover:!bg-emerald-400 dark:!text-slate-950'
                   : isForgeMind
-                    ? '!bg-cyan-700 !border-cyan-700 hover:!bg-cyan-800 !text-white dark:!bg-cyan-400 dark:!border-cyan-400 dark:hover:!bg-cyan-300 dark:!text-slate-950'
+                    ? '!bg-[#1d4ed8] !border-[#1d4ed8] hover:!bg-[#1e40af] !text-white dark:!bg-cyan-400 dark:!border-cyan-400 dark:hover:!bg-cyan-300 dark:!text-slate-950'
                     : '!bg-teal-700 !border-teal-700 hover:!bg-teal-800 !text-white dark:!bg-emerald-400 dark:!border-emerald-400 dark:hover:!bg-emerald-300 dark:!text-slate-950';
 
                 const bulletIconColor = isFactoryMind
-                  ? 'text-emerald-600 dark:text-emerald-400'
+                  ? 'text-emerald-700 dark:text-emerald-400'
                   : isForgeMind
-                    ? 'text-cyan-700 dark:text-cyan-400'
+                    ? 'text-blue-700 dark:text-cyan-400'
                     : 'text-teal-700 dark:text-emerald-400';
 
                 const scopeBannerLabel = isForgeMind
@@ -222,9 +341,9 @@ export function ProjectsSection({ expanded = false }: ProjectsSectionProps) {
                     className="min-w-0"
                   >
                     <article
-                      className={`group rounded-[16px] p-5 sm:p-6 transition-colors duration-200 ${cardFrameClasses}`}
+                      className={`group rounded-[14px] p-5 sm:p-6 transition-colors duration-200 ${cardFrameClasses}`}
                     >
-                      <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-7">
+                      <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-7">
                         {/* Interactive Project-Themed Visual */}
                         <div
                           className={`min-w-0 lg:col-span-6 ${
@@ -404,14 +523,14 @@ export function ProjectsSection({ expanded = false }: ProjectsSectionProps) {
                   <Layers className="h-4 w-4 text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
                   <span>
                     Interactive Module Workbench · {activeWorkbenchProject.title} (
-                    {activeWorkbenchProject.modules.length} Verified Modules)
+                    {activeWorkbenchProject.modules.length} Core Modules)
                   </span>
                 </div>
 
                 <div
                   role="group"
                   aria-label="Switch active workbench project"
-                  className="inline-flex rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] p-0.5"
+                  className="inline-flex rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] p-0.5"
                 >
                   {workbenchProjects.map((wp) => {
                     const isCurrent = wp.id === activeWorkbenchProject.id;
@@ -498,7 +617,7 @@ export function ProjectsSection({ expanded = false }: ProjectsSectionProps) {
                       className={`min-h-[38px] rounded-[10px] border px-3 py-2 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap shrink-0 cursor-pointer ${
                         active
                           ? 'border-blue-600/80 dark:border-blue-500/80 bg-blue-50 dark:bg-blue-600/20 text-blue-900 dark:text-cyan-200'
-                          : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#060b16] text-wood-muted dark:text-slate-400 hover:border-wood-default dark:hover:border-slate-700 hover:text-wood-ink dark:hover:text-slate-200'
+                          : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#151a24] text-wood-muted dark:text-slate-400 hover:border-wood-default dark:hover:border-slate-700 hover:text-wood-ink dark:hover:text-slate-200'
                       }`}
                     >
                       {mod.name}
@@ -556,6 +675,9 @@ export function ProjectsSection({ expanded = false }: ProjectsSectionProps) {
             </div>
           </SurfaceCard>
         )}
+
+        {/* Interactive IPE Quantitative Equation Playground (Expanded Laboratory View) */}
+        {expanded && <EngineeringMiniLab />}
       </div>
     </section>
   );

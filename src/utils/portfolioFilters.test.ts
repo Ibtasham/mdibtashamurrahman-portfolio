@@ -80,19 +80,19 @@ test('countExperiencesByCategory totals and 6-dimension grouping stay consistent
     counts.executive + counts.ambassador + counts.events_volunteering,
     counts.all,
   );
-  assert.equal(counts.ambassador, 17);
+  assert.equal(counts.ambassador, 18);
   assert.equal(counts.event_organization, 3);
-  assert.equal(counts.volunteering, 1);
+  assert.equal(counts.volunteering, 3);
 
   assert.equal(filterExperiences(EXPERIENCES, 'event_organization').length, 3);
-  assert.equal(filterExperiences(EXPERIENCES, 'volunteering').length, 1);
+  assert.equal(filterExperiences(EXPERIENCES, 'volunteering').length, 3);
 
   const grouped = groupExperiencesByDimension(EXPERIENCES);
   assert.equal(grouped.currentPositions.length + grouped.formerPositions.length, EXPERIENCES.length);
   assert.equal(grouped.executiveCommittee.length, 7);
-  assert.equal(grouped.campusAmbassador.length, 17);
+  assert.equal(grouped.campusAmbassador.length, 18);
   assert.equal(grouped.eventOrganization.length, 3);
-  assert.equal(grouped.volunteering.length, 1);
+  assert.equal(grouped.volunteering.length, 3);
 
   for (const exp of EXPERIENCES) {
     assert.ok(exp.responsibility.length > 15);
@@ -120,6 +120,25 @@ test('filterExperiences filters by category, current status, and search query', 
   const unilever = filterExperiences(EXPERIENCES, 'ambassador', 'former', 'Unilever Sparks');
   assert.equal(unilever.length, 1);
   assert.ok(unilever[0]?.role.includes('Top 3 Candidate'));
+
+  const huawei = filterExperiences(EXPERIENCES, 'ambassador', 'current', 'Huawei');
+  assert.equal(huawei.length, 1);
+  assert.equal(huawei[0]?.id, 'huawei-ca');
+  assert.equal(huawei[0]?.organization, 'Huawei Bangladesh');
+
+  const ieb = filterExperiences(EXPERIENCES, 'volunteering', 'former', 'IEB');
+  assert.equal(ieb.length, 1);
+  assert.equal(ieb[0]?.id, 'vol-ieb-election');
+  assert.equal(ieb[0]?.role, 'Sector Volunteer');
+
+  const zrf = filterExperiences(EXPERIENCES, 'volunteering', 'former', 'Ziaur Rahman');
+  assert.equal(zrf.length, 1);
+  assert.equal(zrf[0]?.id, 'vol-zrf-future-scientists');
+
+  const initVol = filterExperiences(EXPERIENCES, 'volunteering', 'former', 'iNIT');
+  assert.equal(initVol.length, 1);
+  assert.equal(initVol[0]?.id, 'vol-init-3');
+  assert.ok(initVol[0]?.location.includes('Notre Dame College, Dhaka'));
 });
 
 test('status counts, leadership ordering, certificates, and detail navigation are consistent', () => {
@@ -444,7 +463,7 @@ test('research dashboard separates experiment stages, manuscripts, and keeps zer
 });
 
 test('innovation entries include all 7 fields, separate maturity stages, and keep zero fabricated traction', () => {
-  assert.ok(INNOVATION_ENTRIES.length >= 6);
+  assert.ok(INNOVATION_ENTRIES.length >= 5);
   for (const entry of INNOVATION_ENTRIES) {
     assert.ok(entry.problemIdentified.length > 10);
     assert.ok(entry.targetUsers.length > 10);
@@ -461,7 +480,7 @@ test('innovation entries include all 7 fields, separate maturity stages, and kee
     stageCounts.all,
   );
   assert.equal(stageCounts.prototype, 3);
-  assert.equal(stageCounts.idea, 3);
+  assert.equal(stageCounts.idea, 2);
   assert.equal(stageCounts.validated, 0);
   assert.equal(stageCounts.launched, 0);
   assert.ok(INNOVATION_PROFILE_META.transparencyStatement.includes('Validated Solutions (0)'));
@@ -472,15 +491,27 @@ test('innovation entries include all 7 fields, separate maturity stages, and kee
     ['inn-factorymind', 'inn-forgemind', 'inn-tikatrack'],
   );
 
-  const searchHult = filterInnovationEntries(INNOVATION_ENTRIES, 'all', 'Hult Prize');
-  assert.equal(searchHult.length, 1);
-  assert.equal(searchHult[0]?.id, 'inn-hult-prize');
+  const searchInnovesta = filterInnovationEntries(INNOVATION_ENTRIES, 'all', 'Innovesta');
+  assert.equal(searchInnovesta.length, 1);
+  assert.equal(searchInnovesta[0]?.id, 'inn-innovesta-unbound');
+
+  assert.equal(
+    [
+      ...ACHIEVEMENTS,
+      ...INNOVATION_ENTRIES,
+      ...INNOVATION_TIMELINE,
+      ...PROBLEM_SOLVING_FRAMEWORK,
+      ...INNOVATION_COMPETITIONS,
+      ...JOURNEY_MILESTONES,
+    ].some((record) => JSON.stringify(record).toLowerCase().includes('hult')),
+    false,
+  );
 
   const prototypeTimeline = filterInnovationTimeline(INNOVATION_TIMELINE, 'prototype');
   assert.equal(prototypeTimeline.length, 2);
 
   assert.equal(PROBLEM_SOLVING_FRAMEWORK.length, 5);
-  assert.equal(INNOVATION_COMPETITIONS.length, 5);
+  assert.equal(INNOVATION_COMPETITIONS.length, 4);
   assert.ok(TEAM_COLLABORATION_HIGHLIGHTS.length >= 3);
   assert.ok(FUTURE_INNOVATION_PLANS.length >= 3);
 });
@@ -525,12 +556,13 @@ test('project search, interactive education timeline filtering, section nav mapp
   assert.equal(mapSectionIdToNavRoute(null), null);
 
   assert.equal(PROFILE.links.cvPdf, '/assets/MD_Ibtashamur_Rahman_CV.pdf');
+  assert.equal(PROFILE.links.cvDocx, '/assets/MD_Ibtashamur_Rahman_CV.docx');
 });
 
-test('visual achievement archive indexes all 52 unique assets including certificates, posters, and video submissions', () => {
-  assert.equal(VISUAL_ARCHIVE.length, 52);
+test('visual achievement archive indexes all 53 unique assets including certificates, posters, and video submissions', () => {
+  assert.equal(VISUAL_ARCHIVE.length, 53);
   const uniqueFilenames = new Set(VISUAL_ARCHIVE.map((item) => item.filename));
-  assert.equal(uniqueFilenames.size, 52);
+  assert.equal(uniqueFilenames.size, 53);
 
   for (const item of VISUAL_ARCHIVE) {
     assert.ok(item.src.startsWith('/assets/aistudio/'));
@@ -541,7 +573,7 @@ test('visual achievement archive indexes all 52 unique assets including certific
   }
 
   const counts = countVisualArchiveByCategory(VISUAL_ARCHIVE);
-  assert.equal(counts.All, 52);
+  assert.equal(counts.All, 53);
   assert.equal(counts['Academic achievements'], 7);
   assert.equal(counts['University events'], 2);
   assert.equal(counts.Volunteering, 2);
@@ -551,10 +583,10 @@ test('visual achievement archive indexes all 52 unique assets including certific
     (sum, cat) => sum + counts[cat],
     0,
   );
-  assert.equal(categorySum, 52);
+  assert.equal(categorySum, 53);
 
   const kindCounts = countVisualArchiveByKind(VISUAL_ARCHIVE);
-  assert.equal(kindCounts.All, 52);
+  assert.equal(kindCounts.All, 53);
   assert.equal(kindCounts.Certificate, 7);
   assert.equal(kindCounts['Video Submission'], 1);
 
@@ -570,7 +602,8 @@ test('visual achievement archive indexes all 52 unique assets including certific
     VISUAL_ARCHIVE,
     'Campus ambassador experiences',
   );
-  assert.equal(ambassadorMedia.length, 17);
+  assert.equal(ambassadorMedia.length, 18);
+  assert.ok(ambassadorMedia.some((i) => i.id === 'va-huawei-ambassador'));
 
   const videoSubmissions = filterVisualArchive(VISUAL_ARCHIVE, 'All', 'Video Submission');
   assert.equal(videoSubmissions.length, 1);

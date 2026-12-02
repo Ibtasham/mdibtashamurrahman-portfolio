@@ -5,11 +5,14 @@ import {
   Award,
   ChevronDown,
   ChevronUp,
+  Download,
   Expand,
   FileCheck2,
   FileClock,
   FileText,
   Images,
+  LayoutGrid,
+  Table2,
 } from 'lucide-react';
 import { ACHIEVEMENTS, CERTIFICATES, VISUAL_ARCHIVE } from '../../data/portfolio';
 import { DESIGN_TOKENS } from '../../styles/designSystem';
@@ -18,6 +21,7 @@ import type {
   CertificateAttachment,
   VisualArchiveItem,
 } from '../../types/portfolio';
+import { achievementsToCsv, triggerTextFileDownload } from '../../utils/portfolioDataExport';
 import {
   countAchievementsByCategory,
   filterAchievements,
@@ -50,6 +54,7 @@ const ACHIEVEMENT_CATEGORIES: AchievementFilter[] = [
 
 export function AchievementsSection({ expanded = false }: AchievementsSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<AchievementFilter>('All');
+  const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [activeCertificate, setActiveCertificate] =
     useState<CertificateAttachment | null>(null);
@@ -98,53 +103,101 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
       id="awards"
       className={`relative border-b border-wood-subtle dark:border-slate-800/80 ${
         expanded
-          ? 'bg-wood-alt dark:bg-[#080e1c] py-10 sm:py-14'
-          : `bg-wood-canvas dark:bg-[#050914] ${DESIGN_TOKENS.spacing.sectionY}`
+          ? 'bg-wood-alt dark:bg-[#0e121a] py-10 sm:py-14'
+          : `bg-wood-canvas dark:bg-[#090b10] ${DESIGN_TOKENS.spacing.sectionY}`
       }`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 ambient-section-light"
-      />
-      <div className={`relative ${DESIGN_TOKENS.spacing.container} space-y-12`}>
+      <div className={`relative ${DESIGN_TOKENS.spacing.container} space-y-8`}>
         {!expanded && (
           <SectionHeading
             index="06"
             eyebrow="Achievements & Honors"
             title="Awards, Competitions & Visual Proof"
-            description="Verified academic scholarships, IT Olympiad championship, business case competitions, public speaking distinctions, and recognition certificates with interactive proof inspection."
+            description="Academic scholarships, IT Olympiad championship, business case competitions, public speaking distinctions, and recognition certificates with interactive proof inspection."
             actionLabel="All Awards & Certificates"
             actionTo="/awards"
           />
         )}
 
-        {/* Category Filter Group */}
-        <div
-          role="group"
-          aria-label="Filter achievements by category"
-          className="flex flex-wrap gap-2"
-        >
-          {ACHIEVEMENT_CATEGORIES.map((cat) => {
-            const active = selectedCategory === cat;
-            return (
+        {/* Category Filter Group & Data Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            role="group"
+            aria-label="Filter achievements by category"
+            className="flex flex-wrap gap-2"
+          >
+            {ACHIEVEMENT_CATEGORIES.map((cat) => {
+              const active = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`min-h-[38px] rounded-[10px] border px-3 py-1.5 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500/80 dark:bg-blue-600/20 dark:text-cyan-200'
+                      : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#11151f] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {cat} ({categoryCounts[cat]})
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              role="group"
+              aria-label="Switch honors layout"
+              className="flex items-center rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] p-1"
+            >
               <button
-                key={cat}
                 type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedCategory(cat)}
-                className={`min-h-[40px] sm:min-h-[38px] rounded-[10px] border px-3.5 py-2 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-400 whitespace-nowrap shrink-0 cursor-pointer ${
-                  active
-                    ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500/80 dark:bg-blue-600/20 dark:text-cyan-200'
-                    : 'border-wood-subtle bg-wood-surface text-wood-muted hover:border-wood-default hover:text-wood-ink dark:border-slate-800 dark:bg-[#0b1222] dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                onClick={() => setViewMode('cards')}
+                aria-pressed={viewMode === 'cards'}
+                className={`inline-flex items-center gap-1.5 rounded-[7px] px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  viewMode === 'cards'
+                    ? 'bg-[#2563eb] text-white'
+                    : 'text-wood-muted hover:text-wood-ink dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >
-                {cat} ({categoryCounts[cat]})
+                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Cards</span>
               </button>
-            );
-          })}
+              <button
+                type="button"
+                onClick={() => setViewMode('table')}
+                aria-pressed={viewMode === 'table'}
+                className={`inline-flex items-center gap-1.5 rounded-[7px] px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  viewMode === 'table'
+                    ? 'bg-[#2563eb] text-white'
+                    : 'text-wood-muted hover:text-wood-ink dark:text-slate-400 dark:hover:text-slate-200'
+                }`}
+              >
+                <Table2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Honors Table</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                triggerTextFileDownload(
+                  achievementsToCsv(items),
+                  'ibtashamur-honors-ledger.csv',
+                )
+              }
+              disabled={items.length === 0}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] px-3 py-1.5 font-mono text-xs font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-600/60 hover:text-blue-700 dark:hover:text-cyan-300 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Export CSV</span>
+            </button>
+          </div>
         </div>
 
-        {/* Achievement Showcase Cards */}
+        {/* Achievement Showcase Cards or Honors Table */}
         <SectionReveal>
           {items.length === 0 ? (
             <EmptyState
@@ -153,8 +206,88 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
               actionLabel="Show All Achievements"
               onAction={() => setSelectedCategory('All')}
             />
+          ) : viewMode === 'table' ? (
+            <SurfaceCard className="overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[720px] border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-wood-subtle dark:border-slate-800/80 bg-wood-inset/60 dark:bg-[#0d111a] font-mono text-[10.5px] uppercase tracking-[0.06em] text-wood-muted dark:text-slate-400">
+                      <th className="px-4 py-3 font-medium">Award &amp; Organization</th>
+                      <th className="px-4 py-3 font-medium">Placement</th>
+                      <th className="px-4 py-3 font-medium">Category</th>
+                      <th className="px-4 py-3 font-medium">Year</th>
+                      <th className="px-4 py-3 font-medium">Summary</th>
+                      <th className="px-4 py-3 font-medium text-right">Evidence</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-wood-subtle dark:divide-slate-800/70">
+                    {items.map((award) => {
+                      const cert = award.certificateId
+                        ? certificateMap.get(award.certificateId)
+                        : undefined;
+                      const isAttached = cert?.status === 'Verified Attachment';
+                      const linkedPhotos = getVisualArchiveForAchievement(VISUAL_ARCHIVE, award.id);
+                      return (
+                        <tr
+                          key={`tbl-${award.id}`}
+                          className="align-top hover:bg-wood-inset/35 dark:hover:bg-[#141925]/70 transition-colors"
+                        >
+                          <td className="px-4 py-3">
+                            <p className="font-semibold text-wood-ink dark:text-slate-100">
+                              {award.title}
+                            </p>
+                            <p className="text-[11px] text-blue-700 dark:text-blue-300">
+                              {award.organization}
+                            </p>
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap font-mono text-[11px] font-semibold text-cyan-700 dark:text-cyan-300">
+                            {award.placement}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap font-mono text-[11px] text-wood-walnut dark:text-slate-300">
+                            {award.category}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap font-mono text-[11px] text-wood-muted dark:text-slate-400 tabular-nums">
+                            {award.year}
+                          </td>
+                          <td className="px-4 py-3 max-w-[260px] text-[11px] leading-relaxed text-wood-muted dark:text-slate-400">
+                            {award.details}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap text-right">
+                            <div className="inline-flex items-center justify-end gap-2">
+                              {cert && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleOpenCert(award)}
+                                  className="font-mono text-[11px] font-medium text-cyan-700 hover:underline dark:text-cyan-300 cursor-pointer"
+                                >
+                                  {isAttached ? 'Certificate' : 'Slot'}
+                                </button>
+                              )}
+                              {linkedPhotos.length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setLightboxState({
+                                      item: linkedPhotos[0],
+                                      items: linkedPhotos,
+                                    })
+                                  }
+                                  className="font-mono text-[11px] font-medium text-blue-700 hover:underline dark:text-blue-300 cursor-pointer"
+                                >
+                                  Photos ({linkedPhotos.length})
+                                </button>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </SurfaceCard>
           ) : (
-            <div className={`grid ${DESIGN_TOKENS.spacing.gridGap} md:grid-cols-2 lg:grid-cols-3`}>
+            <div className={`grid ${DESIGN_TOKENS.spacing.gridGap} md:grid-cols-2 lg:grid-cols-3 items-stretch`}>
               {items.map((award) => {
                 const isOpen = Boolean(expandedIds[award.id]);
                 const cert = award.certificateId
@@ -222,8 +355,8 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
                         <button
                           type="button"
                           onClick={() => setActiveCertificate(cert)}
-                          aria-label={`Inspect verified certificate scan for ${award.title}`}
-                          className="group relative block w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                          aria-label={`Inspect certificate scan for ${award.title}`}
+                          className="group relative block w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                         >
                           <ArchiveMediaFrame
                             src={cert.fileUrl}
@@ -234,7 +367,7 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
                           />
                           <div className="flex items-center justify-between gap-2 border-t border-wood-subtle dark:border-slate-800/80 bg-wood-surface/95 dark:bg-[#080e1d] px-3 py-1.5">
                             <span className="font-mono text-[10px] text-cyan-700 dark:text-cyan-300">
-                              Verified Certificate Scan
+                              Certificate Scan
                             </span>
                             <span className="inline-flex items-center gap-1 font-mono text-[10px] text-wood-muted dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-cyan-300">
                               <Expand className="h-3 w-3" aria-hidden="true" />
@@ -252,7 +385,7 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
                             })
                           }
                           aria-label={`Inspect ceremony photograph for ${award.title}`}
-                          className="group relative block w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                          className="group relative block w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                         >
                           <ArchiveMediaFrame
                             src={linkedPhotos[0].src}
@@ -277,10 +410,10 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
                           type="button"
                           onClick={() => setActiveCertificate(cert)}
                           aria-label={`Inspect signed digital PDF certificate for ${award.title}`}
-                          className="group flex w-full items-center justify-between gap-3 rounded-[10px] border border-blue-500/35 bg-wood-inset dark:bg-[#060b16] p-3 text-left transition-colors hover:border-cyan-500/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                          className="group flex w-full items-center justify-between gap-3 rounded-[10px] border border-blue-500/35 bg-wood-inset dark:bg-[#151a24] p-3 text-left transition-colors hover:border-cyan-500/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-cyan-600/30 dark:border-cyan-500/40 bg-wood-surface dark:bg-[#0b1222] text-cyan-700 dark:text-cyan-300">
+                            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-cyan-600/30 dark:border-cyan-500/40 bg-wood-surface dark:bg-[#11151f] text-cyan-700 dark:text-cyan-300">
                               <FileText className="h-4 w-4" aria-hidden="true" />
                             </div>
                             <div className="min-w-0">
@@ -300,7 +433,7 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
                       ) : null}
 
                       {isOpen && award.missingInfo && award.missingInfo.length > 0 && (
-                        <div className="rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] p-2.5 space-y-1">
+                        <div className="rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] p-2.5 space-y-1">
                           <p className="flex items-center gap-1.5 font-mono text-[10px] text-blue-700 dark:text-blue-300">
                             <AlertCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
                             <span>Marked for Manual Completion</span>
@@ -384,7 +517,7 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
         {/* Certificate Attachment Support Registry */}
         {expanded ? (
           <SectionReveal delay={0.05}>
-            <div className="space-y-5 border-t border-wood-subtle dark:border-slate-800/80 pt-10">
+            <div className="space-y-5 border-t border-wood-subtle dark:border-slate-800/80 pt-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-sm font-semibold text-wood-ink dark:text-slate-100">
                   <Award
@@ -394,7 +527,7 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
                   <span>Certificates &amp; Supporting Documents</span>
                 </div>
                 <span className={DESIGN_TOKENS.typography.monoMicro}>
-                  {verifiedCertCount} Verified Attached · {pendingCertCount} Pending Upload
+                  {verifiedCertCount} Attached · {pendingCertCount} Pending Upload
                 </span>
               </div>
 
@@ -414,7 +547,7 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
                             type="button"
                             onClick={() => setActiveCertificate(cert)}
                             aria-label={`Preview certificate image: ${cert.title}`}
-                            className="block w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] cursor-pointer"
+                            className="block w-full overflow-hidden rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] cursor-pointer"
                           >
                             <ArchiveMediaFrame
                               src={cert.fileUrl}
@@ -431,9 +564,9 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
                             type="button"
                             onClick={() => setActiveCertificate(cert)}
                             aria-label={`Preview digital PDF certificate: ${cert.title}`}
-                            className="flex w-full items-center gap-3 rounded-[10px] border border-blue-500/30 bg-wood-inset dark:bg-[#060b16] p-3 text-left transition-colors hover:border-cyan-500/50 cursor-pointer"
+                            className="flex w-full items-center gap-3 rounded-[10px] border border-blue-500/30 bg-wood-inset dark:bg-[#151a24] p-3 text-left transition-colors hover:border-cyan-500/50 cursor-pointer"
                           >
-                            <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-cyan-600/30 dark:border-cyan-500/40 bg-wood-surface dark:bg-[#0b1222] text-cyan-700 dark:text-cyan-300">
+                            <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-cyan-600/30 dark:border-cyan-500/40 bg-wood-surface dark:bg-[#11151f] text-cyan-700 dark:text-cyan-300">
                               <FileText className="h-4 w-4" aria-hidden="true" />
                             </div>
                             <div className="min-w-0">
@@ -454,7 +587,7 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
                             ) : (
                               <FileClock className="h-3 w-3" aria-hidden="true" />
                             )}
-                            <span>{cert.status}</span>
+                            <span>{isVerified ? 'Attached' : 'Pending Upload'}</span>
                           </Badge>
                           <span className="text-wood-muted dark:text-slate-400 tabular-nums">{cert.date}</span>
                         </div>
@@ -504,7 +637,7 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
             </div>
           </SectionReveal>
         ) : (
-          <div className="space-y-10">
+          <div className="space-y-7">
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-wood-subtle dark:border-slate-800/80 pt-6">
               <div className="flex items-center gap-2 text-xs text-wood-muted dark:text-slate-400">
                 <Award
@@ -512,7 +645,7 @@ export function AchievementsSection({ expanded = false }: AchievementsSectionPro
                   aria-hidden="true"
                 />
                 <span>
-                  {verifiedCertCount} Verified Attachments · {pendingCertCount} Archival Slots in the Full Certificate Gallery.
+                  {verifiedCertCount} Attached Certificates · {pendingCertCount} Archival Slots in the Full Certificate Gallery.
                 </span>
               </div>
               <LinkButton to="/awards" variant="secondary" size="sm">

@@ -13,8 +13,10 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { CertificateAttachment } from '../../types/portfolio';
+import { resolvePublicAssetUrl } from '../../utils/virtualGuide';
 import { ArchiveMediaFrame } from './ArchiveMediaFrame';
 import { Badge } from './Badge';
+import { AssetDownloadButton } from './CvDownloadActions';
 import { Modal } from './Modal';
 import { OrganizationMark } from './OrganizationMark';
 
@@ -66,7 +68,11 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
                 ) : (
                   <FileClock className="h-3 w-3" aria-hidden="true" />
                 )}
-                <span>{certificate.status}</span>
+                <span>
+                  {certificate.status === 'Verified Attachment'
+                    ? 'Certificate Attached'
+                    : 'Pending Upload'}
+                </span>
               </Badge>
               <span className="font-mono text-xs text-wood-muted dark:text-slate-400">
                 {certificate.category}
@@ -90,7 +96,7 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
           </p>
 
           {/* Credential & Issuer Verification Grid */}
-          <div className="grid gap-3 rounded-[12px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset/60 dark:bg-[#060b16] p-4 text-xs sm:grid-cols-2">
+          <div className="grid gap-3 rounded-[12px] border border-wood-subtle dark:border-slate-800/80 bg-wood-inset/60 dark:bg-[#151a24] p-4 text-xs sm:grid-cols-2">
             <div>
               <p className="font-mono text-[11px] text-wood-muted">
                 Issuing Organization
@@ -113,7 +119,7 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
             </div>
             <div>
               <p className="font-mono text-[11px] text-wood-muted">
-                Credential Verification URL
+                Credential Link
               </p>
               {certificate.verificationUrl ? (
                 <a
@@ -136,7 +142,7 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
           {certificate.status === 'Verified Attachment' && certificate.fileUrl ? (
             certificate.fileType === 'Image' ? (
               <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset/60 dark:bg-[#060b16] px-3 py-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-wood-subtle dark:border-slate-800 bg-wood-inset/60 dark:bg-[#151a24] px-3 py-2">
                   <span className="font-mono text-[11px] text-wood-muted dark:text-slate-400 tabular-nums">
                     Inspect Zoom · {Math.round(zoom * 100)}%
                   </span>
@@ -146,7 +152,7 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
                       disabled={zoom === 1}
                       onClick={() => setZoom((z) => (z === 2 ? 1.5 : 1))}
                       aria-label="Zoom out certificate"
-                      className="inline-flex min-h-[38px] sm:min-h-[34px] items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] px-2.5 py-1 text-xs font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-500/60 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex min-h-[38px] sm:min-h-[34px] items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] px-2.5 py-1 text-xs font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-500/60 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -159,7 +165,7 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
                         className={`min-h-[38px] sm:min-h-[34px] rounded-[8px] border px-2.5 py-1 font-mono text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
                           zoom === level
                             ? 'border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500/80 dark:bg-blue-600/20 dark:text-cyan-200'
-                            : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] text-wood-muted dark:text-slate-300 hover:border-blue-500/50'
+                            : 'border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] text-wood-muted dark:text-slate-300 hover:border-blue-500/50'
                         }`}
                       >
                         {Math.round(level * 100)}%
@@ -170,7 +176,7 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
                       disabled={zoom === 2}
                       onClick={() => setZoom((z) => (z === 1 ? 1.5 : 2))}
                       aria-label="Zoom in certificate"
-                      className="inline-flex min-h-[38px] sm:min-h-[34px] items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] px-2.5 py-1 text-xs font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-500/60 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex min-h-[38px] sm:min-h-[34px] items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] px-2.5 py-1 text-xs font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-500/60 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -178,7 +184,7 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
                       <button
                         type="button"
                         onClick={() => setZoom(1)}
-                        className="inline-flex min-h-[38px] sm:min-h-[34px] items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#0b1222] px-2.5 py-1 text-xs font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-500/60 cursor-pointer whitespace-nowrap shrink-0"
+                        className="inline-flex min-h-[38px] sm:min-h-[34px] items-center gap-1 rounded-[8px] border border-wood-subtle dark:border-slate-800 bg-wood-surface dark:bg-[#11151f] px-2.5 py-1 text-xs font-medium text-wood-ink dark:text-slate-200 transition-colors hover:border-blue-500/60 cursor-pointer whitespace-nowrap shrink-0"
                       >
                         <RotateCcw className="h-3 w-3" aria-hidden="true" />
                         <span>Reset</span>
@@ -187,7 +193,7 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
                   </div>
                 </div>
 
-                <div className="max-h-[56vh] sm:max-h-[62vh] overflow-auto touch-pan-x touch-pan-y rounded-[12px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#060b16] p-2">
+                <div className="max-h-[56vh] sm:max-h-[62vh] overflow-auto touch-pan-x touch-pan-y rounded-[12px] border border-wood-subtle dark:border-slate-800 bg-wood-inset dark:bg-[#151a24] p-2">
                   <div
                     style={{ width: widthStyle }}
                     className="mx-auto min-w-full transition-[width] duration-200"
@@ -204,19 +210,18 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
+                  <AssetDownloadButton
+                    assetPath={certificate.fileUrl}
+                    label="Download Image"
+                    variant="secondary"
+                    size="sm"
+                    className="!min-h-[42px] sm:!min-h-[40px]"
+                  />
                   <a
-                    href={certificate.fileUrl}
-                    download
-                    className="inline-flex min-h-[42px] sm:min-h-[40px] items-center justify-center gap-2 rounded-[10px] border border-wood-default dark:border-slate-700 bg-wood-surface dark:bg-[#0b1222] px-4 py-2 text-xs font-medium text-wood-ink dark:text-slate-100 transition-colors hover:border-blue-500/60 hover:bg-wood-hover dark:hover:bg-[#101a30]"
-                  >
-                    <Download className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
-                    <span>Download Image</span>
-                  </a>
-                  <a
-                    href={certificate.fileUrl}
+                    href={resolvePublicAssetUrl(certificate.fileUrl)}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-[42px] sm:min-h-[40px] items-center gap-1 font-mono text-xs font-medium text-cyan-700 dark:text-cyan-300 hover:text-cyan-800 dark:hover:text-cyan-200"
+                    className="inline-flex min-h-[42px] sm:min-h-[40px] items-center gap-1 font-mono text-xs font-medium text-blue-700 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300"
                   >
                     <span>Open Original File</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -224,9 +229,9 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
                 </div>
               </div>
             ) : (
-              <div className="rounded-[12px] border border-blue-500/35 bg-wood-inset/60 dark:bg-[#060b16] p-5 space-y-4">
+              <div className="rounded-[12px] border border-blue-500/35 bg-wood-inset/60 dark:bg-[#151a24] p-5 space-y-4">
                 <div className="flex items-start gap-3.5">
-                  <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-cyan-600/30 dark:border-cyan-500/40 bg-wood-surface dark:bg-[#0b1222] text-cyan-700 dark:text-cyan-300">
+                  <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-cyan-600/30 dark:border-cyan-500/40 bg-wood-surface dark:bg-[#11151f] text-cyan-700 dark:text-cyan-300">
                     <FileText className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 space-y-1">
@@ -241,30 +246,29 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
 
                 <div className="flex flex-wrap items-center gap-3">
                   <a
-                    href={certificate.fileUrl}
+                    href={resolvePublicAssetUrl(certificate.fileUrl)}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-[10px] bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1d4ed8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-[10px] bg-[#1d4ed8] dark:bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1e40af] dark:hover:bg-[#3b82f6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                   >
                     <span>Open Signed PDF</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
 
-                  <a
-                    href={certificate.fileUrl}
-                    download
-                    className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-[10px] border border-wood-default dark:border-slate-700 bg-wood-surface dark:bg-[#0b1222] px-4 py-2 text-xs font-medium text-wood-ink dark:text-slate-100 transition-colors hover:border-blue-500/60 hover:bg-wood-hover dark:hover:bg-[#101a30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-                  >
-                    <Download className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
-                    <span>Download Attachment</span>
-                  </a>
+                  <AssetDownloadButton
+                    assetPath={certificate.fileUrl}
+                    label="Download Attachment"
+                    variant="secondary"
+                    size="sm"
+                    className="!min-h-[40px]"
+                  />
                 </div>
               </div>
             )
           ) : (
-            <div className="rounded-[12px] border border-dashed border-wood-default dark:border-slate-700 bg-wood-inset/50 dark:bg-[#060b16] p-5 space-y-2">
+            <div className="rounded-[12px] border border-dashed border-wood-default dark:border-slate-700 bg-wood-inset/50 dark:bg-[#151a24] p-5 space-y-2">
               <p className="font-mono text-xs font-medium text-wood-ink dark:text-slate-200">
-                Verification Copy Pending Archival Upload
+                Copy Pending Archival Upload
               </p>
               <p className="text-xs leading-relaxed text-wood-muted dark:text-slate-400">
                 A digitized scan or third-party credential URL for this record has not been attached to the public gallery yet and can be provided upon direct academic or professional inquiry.
